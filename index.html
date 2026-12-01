@@ -3,80 +3,112 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HoneaDevWrx — Documentation &amp; Privacy Hub</title>
+  <title>HoneaDevWrx Documentation Portal — Business Apps &amp; Developer Tools</title>
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <img src="assets/images/ledgerstudio-icon.png" alt="LedgerStudio Logo" />
+        <img src="assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
         <span>HoneaDevWrx Docs</span>
       </a>
       <nav class="nav-links">
         <a class="active" href="index.html">Home</a>
-        <a href="ledgerstudio/index.html">LedgerStudio Guide</a>
-        <a href="ledgerstudio/privacy-policy.html">Privacy Policy</a>
-        <a href="ledgerstudio/support.html">Support</a>
-        <a href="ledgerstudio/terms.html">Terms</a>
+        <a href="#business-apps">Business Apps</a>
+        <a href="#developer-tools">Developer Tools</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="#publisher">Publisher</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-inner split">
+    <div class="hero-inner">
       <div>
-        <span class="badge">HoneaDevWrx &bull; Local-First Software Studio</span>
-        <h1>Private, Zero-Cloud Software Built to Work Offline.</h1>
+        <span class="badge">HoneaDevWrx &bull; Official Documentation Hub</span>
+        <h1>Local-First Business Apps &amp; Cross-Platform Developer Tools.</h1>
         <p>
-          Welcome to the official documentation, privacy policy, and customer support hub for software published by
-          <strong>HoneaDevWrx</strong> (Thompson's Station, Tennessee, USA).
+          Welcome to the central documentation, support, and privacy portal for software published by
+          <strong>HoneaDevWrx</strong> (Thompson's Station, Tennessee, USA). Browse documentation by product category below.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="ledgerstudio/index.html">Explore LedgerStudio Docs</a>
-          <a class="btn btn-outline" href="ledgerstudio/privacy-policy.html">Privacy Policy</a>
+          <a class="btn btn-primary" href="#business-apps">Business Apps (LedgerStudio)</a>
+          <a class="btn btn-outline" href="#developer-tools">Developer Tools (CMakeVis)</a>
         </div>
-      </div>
-      <div>
-        <img class="hero-img" src="assets/images/ledgerstudio-feature.png" alt="LedgerStudio Offline Business Studio" />
       </div>
     </div>
   </section>
 
   <main class="container">
-    <section class="section-card">
-      <h2>LedgerStudio &mdash; Offline Business, Invoicing &amp; Tax Studio</h2>
-      <p>
-        Available on <strong>Google Play (Android)</strong> (<code>com.honeadevwrx.ledgerstudio</code>) and
-        <strong>Microsoft Store (Windows 10/11)</strong> (<code>34743JMHonea.LedgerStudio</code> &middot; Store ID <code>9N5J73G62VMV</code>).
-      </p>
-      <div class="grid">
-        <div class="card">
-          <h3>User Documentation</h3>
-          <p>Step-by-step workflows for quotes, invoices, vector PDF branding, digital signatures, job timer, mileage, and <code>.lsvault</code> transfers.</p>
-          <p><a href="ledgerstudio/index.html">Read User Guide &rarr;</a></p>
-        </div>
-        <div class="card">
-          <h3>Privacy Policy</h3>
-          <p>Zero data collection, local SQLite storage, PBKDF2 + AES-256-GCM encrypted backups, and native Store billing disclosures.</p>
-          <p><a href="ledgerstudio/privacy-policy.html">Read Privacy Policy &rarr;</a></p>
-        </div>
-        <div class="card">
-          <h3>Support &amp; FAQ</h3>
-          <p>Restore your Pro lifetime unlock, transfer vaults between Windows and Android, or email developer support directly.</p>
-          <p><a href="ledgerstudio/support.html">Get Help &rarr;</a></p>
-        </div>
+    <section class="category-section" id="business-apps">
+      <div class="category-banner">
+        <h2>Business Apps</h2>
+        <span class="category-tag">Offline Commercial &amp; Tax Software</span>
       </div>
+
+      <article class="app-catalog-card">
+        <div class="app-card-header">
+          <img class="app-icon-lg" src="assets/images/ledgerstudio-icon.png" alt="LedgerStudio App Icon" />
+          <div>
+            <h3><a href="ledgerstudio/index.html">LedgerStudio</a></h3>
+            <div class="pill-row">
+              <span class="pill biz">Android &middot; Google Play (<code>com.honeadevwrx.ledgerstudio</code>)</span>
+              <span class="pill biz">Windows 10/11 &middot; Microsoft Store (<code>9N5J73G62VMV</code>)</span>
+            </div>
+          </div>
+        </div>
+        <p>
+          100% offline invoicing, quotes, live job timer, deductible expense &amp; mileage ledger, client touchscreen/mouse signature capture, P&amp;L tax exports, and PBKDF2 + AES-256-GCM encrypted cross-device <code>.lsvault</code> backups.
+        </p>
+        <div class="link-strip">
+          <a class="primary-link" href="ledgerstudio/index.html">User Documentation &rarr;</a>
+          <a href="ledgerstudio/support.html">Support &amp; FAQ</a>
+          <a href="ledgerstudio/privacy-policy.html">Privacy Policy</a>
+          <a href="ledgerstudio/terms.html">Terms of Use</a>
+        </div>
+      </article>
     </section>
 
-    <section class="section-card">
-      <h2>Publisher Details</h2>
+    <section class="category-section" id="developer-tools">
+      <div class="category-banner">
+        <h2>Developer Tools</h2>
+        <span class="category-tag dev">C++ Build Systems &amp; IDE Extensions</span>
+      </div>
+
+      <article class="app-catalog-card">
+        <div class="app-card-header">
+          <img class="app-icon-lg" src="assets/images/cmakevis-icon.svg" alt="CMakeVis App Icon" />
+          <div>
+            <h3><a href="cmakevis/index.html">CMakeVis</a></h3>
+            <div class="pill-row">
+              <span class="pill dev">Windows 10/11 &middot; WinUI 3 / MSIX (<code>34743JMHonea.CMakeVis</code>)</span>
+              <span class="pill dev">Linux &middot; GTK4 / Flatpak (<code>com.honeadevwrx.CMakeVis</code>)</span>
+              <span class="pill dev">VS Code Companion Extension</span>
+            </div>
+          </div>
+        </div>
+        <p>
+          Visual CMake build-system &amp; dependency graph designer featuring subproject organization, background <code>OBJECT</code> library collections, token-level compiler flags, Modern <code>CMakePresets.json</code> visual inheritance with dual vcpkg + Conan toolchain chaining, Qt/Python/SWIG SDK wizards, pre-flight install simulation, live auto-scrolling build console, and bi-directional VS Code CMake Tools integration.
+        </p>
+        <div class="link-strip">
+          <a class="primary-link" href="cmakevis/index.html">CMakeVis User Guide &rarr;</a>
+          <a class="primary-link" href="cmakevis/vscode-extension.html">VS Code Extension Docs &rarr;</a>
+          <a href="cmakevis/support.html">Support &amp; CLI Reference</a>
+          <a href="cmakevis/privacy-policy.html">Privacy Policy</a>
+          <a href="https://github.com/johonea4/CMakeVis">GitHub Repository</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-card" id="publisher">
+      <h2>Publisher &amp; Support Details</h2>
       <table class="meta-table">
-        <tr><th>Studio / Organization</th><td>HoneaDevWrx</td></tr>
-        <tr><th>Microsoft Store Publisher</th><td>JMHonea (<code>34743JMHonea.LedgerStudio</code> &middot; Store ID <code>9N5J73G62VMV</code>)</td></tr>
-        <tr><th>Google Play Package</th><td><code>com.honeadevwrx.ledgerstudio</code></td></tr>
+        <tr><th>Studio / Organization</th><td>HoneaDevWrx (Microsoft Store Publisher: JMHonea)</td></tr>
+        <tr><th>Business Apps</th><td><a href="ledgerstudio/index.html">LedgerStudio</a> &mdash; Android (<code>com.honeadevwrx.ledgerstudio</code>) &amp; Windows (<code>34743JMHonea.LedgerStudio</code>)</td></tr>
+        <tr><th>Developer Tools</th><td><a href="cmakevis/index.html">CMakeVis</a> &mdash; Windows (<code>34743JMHonea.CMakeVis</code>), Linux (<code>com.honeadevwrx.CMakeVis</code>) &amp; <a href="cmakevis/vscode-extension.html">VS Code Extension</a></td></tr>
         <tr><th>Location</th><td>Thompson's Station, TN, United States</td></tr>
-        <tr><th>Support Email</th><td><a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></td></tr>
+        <tr><th>Support &amp; Privacy Contact</th><td><a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></td></tr>
       </table>
     </section>
   </main>
@@ -84,7 +116,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx &middot; Thompson's Station, TN</span>
-      <span><a href="ledgerstudio/privacy-policy.html">Privacy Policy</a> &middot; <a href="ledgerstudio/terms.html">Terms</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
+      <span><a href="ledgerstudio/index.html">LedgerStudio</a> &middot; <a href="cmakevis/index.html">CMakeVis</a> &middot; <a href="cmakevis/vscode-extension.html">VS Code Extension</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
     </div>
   </footer>
 </body>

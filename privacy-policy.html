@@ -3,50 +3,57 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — HoneaDevWrx &amp; LedgerStudio</title>
+  <title>Privacy Policy — HoneaDevWrx Applications</title>
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <img src="assets/images/ledgerstudio-icon.png" alt="LedgerStudio Logo" />
+        <img src="assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
         <span>HoneaDevWrx Docs</span>
       </a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="ledgerstudio/index.html">LedgerStudio Guide</a>
-        <a class="active" href="ledgerstudio/privacy-policy.html">Privacy Policy</a>
-        <a href="ledgerstudio/support.html">Support</a>
-        <a href="ledgerstudio/terms.html">Terms</a>
+        <a href="index.html#business-apps">Business Apps</a>
+        <a href="index.html#developer-tools">Developer Tools</a>
+        <a class="active" href="privacy-policy.html">Privacy Policy</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="section-card">
-      <span class="badge">Effective Date: November 27, 2026</span>
-      <h1>HoneaDevWrx &amp; LedgerStudio Privacy Policy</h1>
+      <span class="badge">Effective Date: December 1, 2026</span>
+      <h1>HoneaDevWrx Privacy Policy</h1>
       <p>
-        <strong>HoneaDevWrx</strong> builds local-first productivity software. We believe your financial and client records belong solely to you.
+        <strong>HoneaDevWrx</strong> builds local-first business applications and cross-platform developer tools.
+        Across both product lines, HoneaDevWrx operates zero external tracking servers and does <strong>not</strong> collect, transmit, rent, or sell your personal, financial, or source-code data.
       </p>
+
       <div class="callout">
-        <strong>Summary:</strong> LedgerStudio does <strong>not</strong> collect, transmit, store on external servers, or sell any personal or business data.
-        For the dedicated product policy page, see <a href="ledgerstudio/privacy-policy.html">LedgerStudio Privacy Policy</a>.
+        <strong>Zero Telemetry Commitment:</strong> Neither <strong>LedgerStudio</strong> (Business Apps) nor <strong>CMakeVis</strong> (Developer Tools) contains advertising SDKs, third-party analytics, or cloud upload pipelines.
       </div>
-      <h2>Store Identities Covered</h2>
+
+      <h2>Covered Applications by Category</h2>
+      <table class="meta-table">
+        <tr><th>Business Apps &mdash; LedgerStudio</th><td>Google Play (<code>com.honeadevwrx.ledgerstudio</code>) &amp; Microsoft Store (<code>34743JMHonea.LedgerStudio</code> &middot; Store ID <code>9N5J73G62VMV</code>) &mdash; <a href="ledgerstudio/privacy-policy.html">Full Policy &rarr;</a></td></tr>
+        <tr><th>Developer Tools &mdash; CMakeVis</th><td>Microsoft Store (<code>34743JMHonea.CMakeVis</code>), Linux Flatpak/Snap (<code>com.honeadevwrx.CMakeVis</code>) &amp; VS Code Extension &mdash; <a href="cmakevis/privacy-policy.html">Full Policy &rarr;</a></td></tr>
+      </table>
+
+      <h2>Business Apps &mdash; LedgerStudio Summary</h2>
       <ul>
-        <li><strong>Google Play (Android):</strong> LedgerStudio (<code>com.honeadevwrx.ledgerstudio</code>)</li>
-        <li><strong>Microsoft Store (Windows):</strong> LedgerStudio by JMHonea (<code>34743JMHonea.LedgerStudio</code> &middot; Store ID <code>9N5J73G62VMV</code>)</li>
+        <li><strong>Local Storage:</strong> All business profiles, client records, quotes, invoices, signatures, time logs, expenses, and mileage entries remain in a private SQLite database on your device.</li>
+        <li><strong>Encrypted Vault Backups:</strong> Optional Pro <code>.lsvault</code> backups are encrypted locally with PBKDF2-SHA256 + AES-256-GCM before sharing.</li>
+        <li><strong>In-App Purchases:</strong> Optional lifetime Pro upgrades (<code>ledgerstudio_pro_lifetime</code>) are processed directly by Google Play Billing or Microsoft Store.</li>
       </ul>
-      <h2>Data Collection &amp; Local Storage</h2>
-      <p>
-        All business profiles, client records, quotes, invoices, signatures, time logs, expenses, and mileage entries remain exclusively in a private SQLite database on your device. No analytics, tracking, or crash telemetry SDKs are included.
-      </p>
-      <h2>In-App Purchases</h2>
-      <p>
-        Optional lifetime Pro upgrades (<code>ledgerstudio_pro_lifetime</code>) are processed securely by Google Play Billing or Microsoft Store without any external HoneaDevWrx server.
-      </p>
+
+      <h2>Developer Tools &mdash; CMakeVis &amp; VS Code Extension Summary</h2>
+      <ul>
+        <li><strong>Local Workspace Execution:</strong> CMakeVis parses <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, and <code>conanfile.txt</code> strictly inside user-selected project directories and saves app preferences locally under <code>%LocalAppData%\CMakeVis</code> (Windows) or XDG config directories (Linux).</li>
+        <li><strong>Local Toolchain &amp; Editor Invocation:</strong> Processes spawned during Configure/Build/Install (such as <code>cmake</code>, <code>ninja</code>, <code>vcpkg</code>, <code>conan</code>, compilers, or <code>code</code>) run solely on your workstation under your local environment.</li>
+      </ul>
+
       <h2>Contact Us</h2>
       <p>
         HoneaDevWrx &middot; Thompson's Station, TN, US<br />
@@ -58,7 +65,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx</span>
-      <span><a href="ledgerstudio/privacy-policy.html">LedgerStudio Policy</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
+      <span><a href="ledgerstudio/privacy-policy.html">LedgerStudio Policy</a> &middot; <a href="cmakevis/privacy-policy.html">CMakeVis Policy</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
     </div>
   </footer>
 </body>

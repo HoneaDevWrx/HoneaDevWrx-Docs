@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CMakeVis Privacy Policy — HoneaDevWrx</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/cmakevis-icon.svg" alt="CMakeVis Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">All Docs</a>
+        <a href="index.html">CMakeVis Guide</a>
+        <a href="vscode-extension.html">VS Code Extension</a>
+        <a href="support.html">Support &amp; CLI</a>
+        <a class="active" href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-card">
+      <span class="badge">HoneaDevWrx &bull; Local Developer Tool &bull; Effective December 1, 2026</span>
+      <h1>Privacy Policy for CMakeVis &amp; VS Code Extension</h1>
+      <p>
+        This Privacy Policy explains how <strong>HoneaDevWrx</strong> handles data in the <strong>CMakeVis</strong> desktop application (Windows Microsoft Store and Linux Flatpak/Snap) and the companion <strong>CMakeVis VS Code Extension</strong> (<code>cmakevis.cmakevis-vscode</code>).
+      </p>
+
+      <table class="meta-table">
+        <tr><th>Application</th><td>CMakeVis (Visual CMake Build System Designer)</td></tr>
+        <tr><th>Companion Extension</th><td><code>cmakevis.cmakevis-vscode</code> for Visual Studio Code</td></tr>
+        <tr><th>Publisher</th><td>HoneaDevWrx (Microsoft Store Publisher: JMHonea)</td></tr>
+        <tr><th>Microsoft Store Identity</th><td><code>34743JMHonea.CMakeVis</code></td></tr>
+        <tr><th>Linux App ID</th><td><code>com.honeadevwrx.CMakeVis</code></td></tr>
+        <tr><th>Location</th><td>Thompson's Station, TN, United States</td></tr>
+        <tr><th>Privacy Contact</th><td><a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></td></tr>
+      </table>
+
+      <h2>1. Zero Telemetry or Source Code Collection</h2>
+      <p>
+        CMakeVis runs <strong>100% locally on your development machine</strong>. HoneaDevWrx does <strong>not</strong> collect, inspect, upload, transmit, or sell your C/C++ source code, build configurations, environment variables, crash logs, or usage analytics.
+      </p>
+
+      <h2>2. Local Workspaces &amp; Preferences</h2>
+      <ul>
+        <li><strong>Project Files:</strong> CMakeVis only reads and writes files inside the workspace directory you choose to open or create (such as <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, local port overlay files, and <code>conanfile.txt</code>).</li>
+        <li><strong>Local Configuration:</strong> Saved tool paths (CMake, Ninja, vcpkg, Conan) and recent workspace paths are persisted locally under <code>%LocalAppData%\CMakeVis</code> on Windows or your user XDG config directory on Linux.</li>
+      </ul>
+
+      <h2>3. Local Process Invocation</h2>
+      <p>
+        When you trigger <strong>Configure</strong>, <strong>Build</strong>, <strong>Install</strong>, or <strong>Open in VS Code</strong>, CMakeVis spawns only the local developer binaries configured on your system (<code>cmake</code>, <code>ninja</code>, compilers/<code>vcvarsall.bat</code>, <code>vcpkg</code>, <code>conan</code>, or <code>code</code>). Any external network access occurs solely if a third-party package manager you configured (such as <code>vcpkg</code>, <code>conan</code>, or CMake <code>FetchContent</code>) fetches dependencies during a build.
+      </p>
+
+      <h2>4. Contact &amp; Policy Updates</h2>
+      <p>
+        Questions regarding privacy may be sent to <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx &middot; Thompson's Station, TN</span>
+      <span><a href="../index.html">All Docs</a> &middot; <a href="index.html">CMakeVis Guide</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

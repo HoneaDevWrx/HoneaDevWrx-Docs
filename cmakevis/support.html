@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CMakeVis Support, FAQ &amp; CLI Reference — HoneaDevWrx</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/cmakevis-icon.svg" alt="CMakeVis Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">All Docs</a>
+        <a href="index.html">CMakeVis Guide</a>
+        <a href="vscode-extension.html">VS Code Extension</a>
+        <a class="active" href="support.html">Support &amp; CLI</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-card">
+      <span class="badge">Developer Support &bull; CMakeVis</span>
+      <h1>CMakeVis Support, FAQ &amp; Troubleshooting</h1>
+      <div class="callout">
+        Need help or want to report a CMake parser edge case? Email <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a> or open an issue on the <a href="https://github.com/johonea4/CMakeVis">CMakeVis GitHub repository</a>.
+      </div>
+
+      <h2>Why did configuring with <code>clang-cl</code> or MSVC fail without a preset?</h2>
+      <p>
+        Modern CMake projects (especially with <code>vcpkg</code>) specify generator, <code>CMAKE_TOOLCHAIN_FILE</code>, compiler selection, CRT linkage, and kept environment variables (<code>VCPKG_KEEP_ENV_VARS</code>) inside <code>CMakePresets.json</code>. Select your configure preset in the <strong>Build &amp; Toolchain</strong> ribbon (or open <strong>Presets &amp; Inheritance...</strong> to generate defaults) so CMakeVis runs <code>cmake -S &lt;root&gt; --preset &lt;name&gt;</code> with Windows <code>vcvarsall.bat</code> environment variables captured automatically.
+      </p>
+
+      <h2>How do I use both vcpkg and Conan in the same project?</h2>
+      <p>
+        Open <strong>Environment &amp; Toolchain &rarr; CMake Presets &amp; Inheritance</strong> (or <strong>Build &amp; Toolchain &rarr; Presets &amp; Inheritance...</strong>), select your preset, and click <strong>Both: vcpkg + Conan Chained</strong>. CMakeVis sets <code>toolchainFile</code> to vcpkg and configures <code>VCPKG_CHAINLOAD_TOOLCHAIN_FILE</code> to point at Conan's generated <code>conan_toolchain.cmake</code>.
+      </p>
+
+      <h2>Why are <code>OBJECT</code> libraries hidden from the main dependency graph?</h2>
+      <p>
+        Large repositories with dozens of <code>OBJECT</code> libraries create overwhelming graph wires when shown directly alongside final Executables and Shared/Static libraries. CMakeVis keeps <code>OBJECT</code> libraries in <strong>Explorer &rarr; Object Libraries &rarr; Manage</strong> (and inside each parent target's Properties modal) while excluding synthetic pass-through edges and CMake internal targets (<code>*_autogen</code>, <code>ZERO_CHECK</code>) from the canvas.
+      </p>
+
+      <h2>How do I resume terminal auto-scroll after inspecting earlier build output?</h2>
+      <p>
+        Scrolling up or clicking into the build terminal automatically unchecks <strong>Auto-scroll</strong> so your viewport stays put. Click <strong>Scroll to Bottom</strong> (or press <kbd>Ctrl</kbd>+<kbd>End</kbd>) to jump to the latest output and re-enable live scrolling.
+      </p>
+
+      <h2>The VS Code extension says CMakeVis executable was not found — what should I do?</h2>
+      <p>
+        Click <strong>Browse...</strong> in the VS Code prompt and select your <code>CMakeVis.exe</code> (Windows) or <code>CMakeVis.Linux</code> (Linux) binary, or set <code>cmakevis.executablePath</code> in VS Code User Settings.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx</span>
+      <span><a href="../index.html">All Docs</a> &middot; <a href="index.html">CMakeVis Guide</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
