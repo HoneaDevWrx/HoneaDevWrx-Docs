@@ -5,7 +5,7 @@
 **Supported Platforms:** Android and Windows 10/11  
 **Contact:** `honeadevwrx@outlook.com`
 
-LedgerStudio ("the Application") is engineered by **HoneaDevWrx** as an entirely offline, local-first business management and financial recordkeeping application for Android and Windows 10/11.
+LedgerStudio ("the Application") is developed by **HoneaDevWrx** as an on-device business management and financial recordkeeping application for Android and Windows 10/11, enabling small businesses to manage client and financial records without cloud subscription services.
 
 ## 1. Zero Data Collection & Local SQLite Storage
 

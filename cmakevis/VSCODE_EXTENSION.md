@@ -11,7 +11,7 @@ The **CMakeVis VS Code Extension** (located in the `vscode-extension/` directory
 - **Editor Title Toolbar Action:** Adds a **CMakeVis** launch action to the editor title bar whenever `CMakeLists.txt`, `CMakePresets.json`, `CMakeUserPresets.json`, or `vcpkg.json` is active.
 - **Explorer Folder & Manifest Context Menu:** Right-click any folder, `CMakeLists.txt`, or `CMakePresets.json` in the VS Code Explorer and select **CMakeVis: Open Folder / Subproject in CMakeVis**.
 - **Interactive Preset Picker:** Lists non-hidden configure presets parsed from `CMakePresets.json` / `CMakeUserPresets.json` (including `"include"` chains), applies the selection to CMake Tools (`cmake.setConfigurePreset`), and opens CMakeVis directly to that preset.
-- **Workspace Change Watcher:** Monitors `**/CMakeLists.txt`, `CMakePresets.json`, `CMakeUserPresets.json`, and `vcpkg.json` so edits exported or saved from CMakeVis trigger `cmake.configure` in VS Code automatically.
+- **Workspace Change Watcher:** Monitors `**/CMakeLists.txt`, `CMakePresets.json`, `CMakeUserPresets.json`, and `vcpkg.json` (600ms debounce) so edits exported or saved from CMakeVis trigger `cmake.configure` in VS Code automatically.
 
 ---
 
@@ -74,5 +74,5 @@ Example `settings.json`:
 | --- | --- | --- |
 | `--open <path>` | `CMakeVis --open "/path/to/workspace"` | Opens the designated root or subproject CMake directory at startup instead of the empty canvas. |
 | `--preset <name>` | `CMakeVis --open "C:\Projects\MyWorkspace" --preset windows-clang-debug` | Selects and activates the specified configure preset after loading the workspace. |
-| `--self-test` | `CMakeVis --open "/path/to/workspace" --self-test` | Executes headless verification across workspace tabs and exits with code `0` upon success. |
-| `--screenshot <png>` | `CMakeVis --open "/path/to/workspace" --self-test --screenshot out.png` | Exports a rendered PNG snapshot of the dependency graph during `--self-test`. |
+| `--self-test` | `CMakeVis --open "/path/to/workspace" --self-test` | Cycles across all six workspace tabs headlessly and exits with code `0` upon success. |
+| `--self-test --screenshot <png>` | `CMakeVis --open "/path/to/workspace" --self-test --screenshot out.png` | Pairs with `--self-test` to export a rendered `1400x900` PNG snapshot of the dependency graph canvas before exiting. |

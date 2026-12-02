@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CMakeVis User Documentation — HoneaDevWrx</title>
+  <title>CMakeVis — Product Overview &amp; User Documentation | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -27,14 +27,15 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Developer Tools &bull; CMakeVis User Guide</span>
-        <h1>Visual CMake Build-System Design, Presets &amp; Toolchain Orchestration</h1>
+        <span class="badge">Developer Tools &bull; CMakeVis</span>
+        <h1>Understand, Configure &amp; Accelerate C/C++ Build Systems Visually</h1>
         <p>
-          CMakeVis represents multi-directory <code>CMakeLists.txt</code> hierarchies, <code>CMakePresets.json</code> inheritance trees, package manifests, and compiler toolchains within an interactive dependency graph workspace for Windows and Linux.
+          <strong>CMakeVis</strong> gives software engineers clear visual command over multi-directory build topologies, compiler flags, <code>CMakePresets.json</code> inheritance hierarchies, and package dependencies&mdash;without manually scripting CMake boilerplate or fighting toolchain nuances.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#presets">Presets &amp; Inheritance</a>
-          <a class="btn btn-outline" href="vscode-extension.html">VS Code Companion Extension</a>
+          <a class="btn btn-primary" href="#purpose">Product Purpose</a>
+          <a class="btn btn-outline" href="#getting-started">User Manual</a>
+          <a class="btn btn-outline" href="vscode-extension.html">VS Code Extension</a>
         </div>
       </div>
       <div>
@@ -44,119 +45,225 @@
   </section>
 
   <main class="container">
-    <section class="section-card">
-      <h2>Contents</h2>
+    <section class="section-card" id="purpose">
+      <h2>Product Purpose &amp; Overview</h2>
+      <p>
+        Managing non-trivial C and C++ repositories routinely slows teams down with opaque <code>CMakeLists.txt</code> scripts, transitive dependency errors, compiler flag drift, and fragile package manager handoffs. <strong>CMakeVis</strong> is engineered for <strong>Windows 10/11</strong> and <strong>Linux</strong> to help developers visually comprehend their build architecture and configure targets, toolchains, and external packages rapidly&mdash;accelerating iteration without hand-scripting build-system boilerplate.
+      </p>
+      <div class="feature-grid">
+        <div class="subcard">
+          <h3>Visual Architecture Comprehension</h3>
+          <p>Inspect project executables, static/shared/interface libraries, transitive linkage scopes, and imported packages on an interactive node-and-wire graph.</p>
+        </div>
+        <div class="subcard">
+          <h3>Script-Free Configuration &amp; Presets</h3>
+          <p>Wire dependencies with cycle detection, manage token-level compiler flags, model <code>CMakePresets.json</code> inheritance, and chain <code>vcpkg</code> + <code>Conan</code> visually.</p>
+        </div>
+        <div class="subcard">
+          <h3>Safe Round-Trip on Existing Repos</h3>
+          <p>Load hand-authored multi-directory CMake projects, preview predicted install trees prior to compiling, and apply scoped updates without overwriting custom scripts.</p>
+        </div>
+      </div>
+
+      <h3>Documentation Contents</h3>
       <div class="doc-toc">
-        <a href="#getting-started">1. Initialization &amp; Subprojects</a>
-        <a href="#workspace-layout">2. Workspace Architecture &amp; Panels</a>
-        <a href="#graph-canvas">3. Dependency Graph &amp; Object Libraries</a>
-        <a href="#presets">4. Modern CMake Presets &amp; Chaining</a>
-        <a href="#properties-flags">5. Properties &amp; Compiler Flags</a>
-        <a href="#packages-sdks">6. vcpkg, Conan &amp; SDK Wizards</a>
-        <a href="#export-build">7. Export, Install Preview &amp; Console</a>
-        <a href="#vscode-integration">8. Visual Studio Code Integration</a>
+        <a href="#getting-started">1. Projects, Subprojects &amp; Baselines</a>
+        <a href="#workspace-layout">2. Workspace Shell &amp; Inspector</a>
+        <a href="#graph-canvas">3. Dependency Graph &amp; Object Libs</a>
+        <a href="#target-properties">4. Target Properties Modal</a>
+        <a href="#variables-flags">5. Options &amp; Compiler Flags</a>
+        <a href="#presets">6. Modern CMake Presets &amp; Chaining</a>
+        <a href="#packages-sdks">7. Packages, Overlays &amp; SDK Wizards</a>
+        <a href="#install-source">8. Install Preview &amp; CMake Source</a>
+        <a href="#build-diagnostics">9. Build Pipeline &amp; Diagnostics</a>
+        <a href="#vscode-integration">10. VS Code &amp; CLI Reference</a>
       </div>
     </section>
 
     <section class="section-card" id="getting-started">
-      <h2>1. Initialization, Blank Workspace &amp; Subprojects</h2>
+      <h2>1. Projects, Subprojects &amp; Baseline Snapshots</h2>
       <ul>
-        <li><strong>Clean Startup Canvas:</strong> CMakeVis initializes to an empty workspace so users can author new build definitions from scratch or open existing repositories without removing pre-populated sample artifacts.</li>
-        <li><strong>New Project:</strong> Select <strong>Project &rarr; New Project</strong> and designate an empty directory; CMakeVis binds the workspace root without writing unsolicited starter files to disk.</li>
-        <li><strong>Open Folder:</strong> Select <strong>Project &rarr; Open Folder</strong> (or invoke CMakeVis with <code>--open &lt;path&gt;</code>) to parse root and nested <code>add_subdirectory(...)</code> CMake scripts, <code>CMakePresets.json</code> / <code>CMakeUserPresets.json</code>, <code>vcpkg.json</code> / local overlays, <code>conanfile.txt</code>, and any existing <code>CMakeCache.txt</code> or CMake File-API reply. Large repositories are parsed asynchronously with a progress indicator.</li>
-        <li><strong>Subprojects:</strong> Select <strong>+ Subproject</strong> (in the top ribbon or under <strong>Explorer</strong>) to create a subdirectory such as <code>libs/core</code> or <code>apps/viewer</code>. When creating targets, assign each target to either the root project or a subproject; source and header pickers automatically filter and localize file paths relative to that subproject directory.</li>
+        <li><strong>Clean Startup Canvas:</strong> CMakeVis launches to a clean blank workspace (<code>UntitledProject</code>, CMake 3.24, C++20 default) with in-memory system default presets, allowing immediate greenfield authoring or opening an existing repository without pre-populated template artifacts.</li>
+        <li><strong>New Project:</strong> Select <strong>Project &rarr; New Project</strong> and choose a root directory; CMakeVis binds the workspace root without writing unsolicited starter files until you scaffold or export.</li>
+        <li><strong>Open Folder:</strong> Select <strong>Project &rarr; Open Folder</strong> (or pass <code>--open &lt;path&gt;</code>) to asynchronously parse root and nested <code>add_subdirectory(...)</code> <code>CMakeLists.txt</code> files, <code>.cmake</code> modules, <code>CMakePresets.json</code> / <code>CMakeUserPresets.json</code> (including <code>&quot;include&quot;</code> chains), <code>vcpkg.json</code> / <code>vcpkg-configuration.json</code> + local port overlays, <code>conanfile.txt</code> / <code>conanfile.py</code>, and any existing <code>CMakeCache.txt</code> or CMake File-API reply.</li>
+        <li><strong>Subprojects &amp; Path Localization:</strong> Click <strong>+ Subproject</strong> in the <strong>Project</strong> ribbon or under <strong>Explorer</strong> to register a relative subdirectory (such as <code>libs/core_math</code> or <code>apps/studio_gui</code>). File pickers and unassigned local source scanners automatically filter and display paths relative to that subproject while rebasing paths accurately during export.</li>
+        <li><strong>Baseline Snapshots:</strong> When loading an existing repository from disk, CMakeVis records a per-target baseline snapshot (<code>CaptureBaseline</code>) so you can later inspect diffs or revert individual targets cleanly.</li>
+        <li><strong>Local Workstation Preferences:</strong> Recent workspace history and custom executable overrides (<code>cmake</code>, <code>ninja</code>, <code>vcpkg</code>, and VS Code CLI paths) persist locally in <code>%LocalAppData%\CMakeVis\settings.json</code> on Windows and <code>~/.local/share/CMakeVis/settings.json</code> on Linux.</li>
       </ul>
     </section>
 
     <section class="section-card" id="workspace-layout">
-      <h2>2. Workspace Architecture, Ribbons &amp; Collapsible Drawers</h2>
+      <h2>2. Workspace Shell, Ribbons, Explorer &amp; Target Inspector</h2>
+      <p>
+        The main desktop window organizes project navigation, visual graph editing, toolchain configuration, and build output into four synchronized regions with collapsible splitters.
+      </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/cmakevis-workspace-graph.png" alt="CMakeVis full workspace layout showing Top Ribbon, Left Explorer, Subproject Clusters Dependency Graph, Right Target Information Inspector, and Bottom Build Console" />
+        <figcaption>CMakeVis Workspace — Collapsible Build &amp; Toolchain Ribbon, Left Explorer drawers, Subproject Clusters graph canvas, Right Target Information Inspector, and Bottom Build Console.</figcaption>
+      </figure>
+
       <ul>
-        <li><strong>Collapsible Top Ribbon:</strong> Organized into three docked tabs &mdash; <strong>Project</strong>, <strong>Build &amp; Toolchain</strong>, and <strong>Panels &amp; View</strong>. Toggle visibility using <strong>Collapse</strong> / <strong>Ribbon</strong>, or enable <strong>Maximize Graph</strong> to dedicate the viewport to the dependency graph.</li>
-        <li><strong>Left Explorer:</strong> Provides <strong>+ Subproject</strong>, <strong>+ Executable</strong>, and <strong>+ Library</strong> actions above persistent collapsible drawers: <em>SubProject</em> (with <code>VS Code</code> launch actions), <em>Executables</em>, <em>Shared Libraries</em>, <em>Static Libraries</em>, <em>Interface Libraries</em>, <em>Object Libraries</em> (with <code>Manage</code>), <em>Custom Targets</em>, and <em>Imported / External</em>.</li>
-        <li><strong>Center Six-Tab Workspace:</strong>
-          <ol>
-            <li><strong>Graph</strong> &mdash; Interactive node-and-wire target canvas with dedicated <strong>Tools</strong>, <strong>Filter</strong>, and <strong>Layout</strong> tabs.</li>
-            <li><strong>Variables &amp; Options</strong> &mdash; Cache variables, options, token-level compiler and linker flags, subdirectory flag scopes, and preset summary.</li>
-            <li><strong>Install Preview</strong> &mdash; Simulated <code>install(...)</code> directory layout prior to compilation, paired with post-install artifact verification on disk.</li>
-            <li><strong>Packages &amp; External</strong> &mdash; SDK discovery wizards (Qt, Python, SWIG), vcpkg manifests and port overlays, Conan requirements, and ExternalProject/FetchContent definitions.</li>
-            <li><strong>Environment &amp; Toolchain</strong> &mdash; Visual <strong>CMake Presets &amp; Inheritance</strong> designer alongside fallback host compiler paths and environment variables.</li>
-            <li><strong>CMake Source</strong> &mdash; Switch between <strong>Project Hierarchy</strong> (per-subproject tree) and <strong>Single Combined</strong> views, accompanied by live <code>vcpkg.json</code> and <code>conanfile.txt</code> previews.</li>
-          </ol>
+        <li><strong>Top Header &amp; Three-Tab Ribbon:</strong> Displays the active project title (<code>CMakeVis &mdash; &lt;ProjectName&gt;</code>), live status pill (<code>Preset | Build | Install</code>), <strong>Stop</strong> pipeline cancellation button (when running), <strong>Maximize Graph</strong> / <strong>Restore Panels</strong> toggle, and <strong>Collapse</strong> / <strong>Ribbon</strong> toggle across three tabs:
+          <ul>
+            <li><strong>Project:</strong> <code>New Project</code>, <code>Open Folder</code>, <code>Open in VS Code</code>, <code>+ Subproject</code>, Export Mode selector (<code>Export: Per-Subproject CMake</code> vs. <code>Export: Single Combined CMake</code>), and <code>Export CMake</code>.</li>
+            <li><strong>Build &amp; Toolchain:</strong> <code>Configure</code>, <code>Build</code>, <code>Install</code>, <code>Run All</code>, active <code>Configure Preset</code> selector, <code>Presets &amp; Inheritance...</code>, and <code>Save Presets</code>.</li>
+            <li><strong>Panels &amp; View:</strong> Visibility toggles for Left Explorer, Right Info, Bottom Drawer, Canvas Ribbon, and <code>Fit Graph to Screen</code>.</li>
+          </ul>
         </li>
-        <li><strong>Right Target Information &amp; Bottom Drawer:</strong> Selecting any target or dependency edge populates the Target Information inspector. The resizable bottom drawer hosts <strong>Diagnostics</strong> and the live <strong>Build Console</strong>.</li>
+        <li><strong>Global Error Banner:</strong> Surfaces immediately beneath the top ribbon whenever global build or CMake configuration errors occur, providing one-click <code>Inspect Console</code> and <code>Clear</code> actions.</li>
+        <li><strong>Left Explorer:</strong> Provides quick <strong>+ Subproject</strong>, <strong>+ Executable</strong>, and <strong>+ Library</strong> actions above eight persistent collapsible drawers: <em>SubProject</em> (with per-folder <code>VS Code</code> launch buttons), <em>Executables</em>, <em>Shared Libraries</em>, <em>Static Libraries</em>, <em>Interface Libraries</em>, <em>Object Libraries</em> (with <code>Manage</code>), <em>Custom Targets</em>, and <em>Imported / External</em>. Target entries show diagnostic counts, quick-edit buttons, and indented <code>[TGT]</code>, <code>[IMP]</code>, and <code>[OBJ]</code> dependency rows.</li>
+        <li><strong>Center Six-Tab Workspace:</strong> Switches between <strong>Graph</strong>, <strong>Variables &amp; Options</strong>, <strong>Install Preview</strong>, <strong>Packages &amp; External</strong>, <strong>Environment &amp; Toolchain</strong>, and <strong>CMake Source</strong>.</li>
+        <li><strong>Right Target Information Inspector:</strong> Selecting a dependency edge exposes its link type, generator condition, visibility picker (<code>Private</code>, <code>Public</code>, <code>Interface</code>), and <code>Remove Link</code> action. Selecting a target exposes metadata shortcuts (<code>CMake Source</code>, <code>VS Code</code>, <code>Folder in Code</code>), <code>Edit Properties &amp; Files...</code>, <code>Reset Props</code>, and eight collapsible inspector drawers (including <em>Effective &amp; Inherited Config</em> and an unassigned local file scanner).</li>
+        <li><strong>Bottom Drawer:</strong> Resizable panel hosting <strong>Diagnostics</strong> and the live <strong>Build Console</strong>.</li>
       </ul>
     </section>
 
     <section class="section-card" id="graph-canvas">
-      <h2>3. Interactive Dependency Graph &amp; Background Object Libraries</h2>
+      <h2>3. Dependency Graph Interactions, Visual Semantics, Filtering &amp; Object Libraries</h2>
+      <p>
+        The interactive <strong>Graph</strong> canvas transforms multi-target CMake scripts into a spatial dependency map with live cycle prevention, directional highlighting, and customizable layouts.
+      </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/cmakevis-graph-focus.png" alt="CMakeVis Layered Flow dependency graph showing cli_probe selected with transitive dependency tree highlighting and inline C2065 diagnostic badge" />
+        <figcaption>Layered Flow &amp; Transitive Highlighting — Selecting <code>cli_probe</code> illuminates its downstream dependency chain (<code>dsp_engine</code>, <code>core_math</code>, <code>fmt::fmt</code>, <code>spdlog::spdlog</code>) and displays inline build diagnostics while attenuating unrelated targets.</figcaption>
+      </figure>
+
+      <h3>Navigation &amp; Wiring Controls (<code>Tools</code> / <code>Filter</code> / <code>Layout</code> Tabs)</h3>
       <ul>
-        <li><strong>Tools Tab Navigation:</strong>
-          <ul>
-            <li><strong>Pointer</strong> &mdash; Select and reposition targets, inspect dependency edges, or pan with middle-mouse drag and pinch-zoom smoothly without changing modes.</li>
-            <li><strong>Hand Pan</strong> &mdash; Dedicated drag-to-pan navigation across extensive dependency graphs.</li>
-            <li><strong>Connect Targets</strong> &mdash; Drag from output ports to library input ports to establish <code>target_link_libraries</code> dependencies with automatic cycle detection.</li>
-          </ul>
-        </li>
-        <li><strong>Directional Highlighting &amp; Subgraph Filters:</strong> Selecting a node highlights its downstream dependencies and upstream consumers while attenuating unrelated nodes. Switch between <strong>Layered Flow</strong> and <strong>Subproject Clusters</strong>, filter by target name, or apply <strong>Custom Filter...</strong> to isolate connected neighborhoods.</li>
-        <li><strong>Background Object Library Collection:</strong> <code>OBJECT</code> libraries are maintained in an organized background collection rather than appearing as intermediate canvas nodes, eliminating synthetic pass-through edges after configure and excluding internal CMake targets such as <code>*_autogen</code> and <code>ZERO_CHECK</code> during File-API enrichment. Manage or assign object libraries via <strong>Explorer &rarr; Object Libraries &rarr; Manage</strong> or within any parent target's properties modal to emit <code>$&lt;TARGET_OBJECTS:...&gt;</code>.</li>
+        <li><strong>Pointer (Select / Move):</strong> Click a node to focus and inspect; double-click a node to open its Properties modal; drag a node body to reposition; or drag directly from a node's right output port circle onto another node's left input port to establish a <code>target_link_libraries</code> edge.</li>
+        <li><strong>Hand Pan &amp; Always-On Gestures:</strong> Switch to <strong>Hand Pan</strong> for left-drag panning, or stay in <strong>Pointer</strong> mode and use <strong>middle-mouse drag</strong> anywhere, <strong>mouse wheel zoom</strong> (0.08&times;&ndash;3.0&times; centered on cursor), two-finger pinch/pan, or the floating bottom-right navigation HUD (<code>-</code>, zoom %, <code>+</code>, <code>Fit</code>, center-selected).</li>
+        <li><strong>Connect Targets &amp; Cycle Validation:</strong> Dragging between targets previews a green valid wire or a red invalid wire with an inline message whenever a link would create a self-reference, link from an imported target, link to an executable, duplicate an existing edge, or introduce a circular dependency (verified via breadth-first reachability).</li>
+        <li><strong><code>+ Package / Ext</code> Modal:</strong> Clicking <strong>+ Package / Ext</strong> on the graph toolbar opens the four-tab <strong>Add Package / External Library</strong> modal (<code>vcpkg</code>, <code>Conan</code>, <code>ExternalProject</code>, <code>FetchContent</code>) featuring <code>Quick Pick Popular Package...</code> catalog auto-fill for package names, <code>find_package</code> / Conan references, and imported <code>::</code> targets.</li>
+        <li><strong>Subgraph Filtering &amp; Layouts:</strong> Use <code>Search / dim...</code> to highlight matching names, pick a subproject filter, choose a preset view filter (<code>All Nodes</code>, <code>Selected + Direct</code>, <code>Selected + Tree</code>, <code>Exes + Connected</code>, <code>Project Only</code>), or open <strong>Filter Targets...</strong> (<code>GraphFilterModal</code>) to isolate seed targets with transitive, upstream, and imported traversal toggles. Enable <strong>Tree Glow</strong> for directional highlighting without cross-highlighting unrelated consumers of shared leaf packages. Switch layouts between <strong>Layered Flow</strong> and <strong>Subproject Clusters</strong>.</li>
+        <li><strong>Background <code>OBJECT</code> Libraries &amp; File-API Hygiene:</strong> <code>OBJECT</code> libraries stay off the main graph canvas in a dedicated background collection (<strong>Object Libs</strong> / <strong>Explorer &rarr; Object Libraries &rarr; Manage</strong>) to prevent edge clutter, while File-API enrichment automatically filters internal CMake/Qt targets such as <code>ZERO_CHECK</code>, <code>ALL_BUILD</code>, <code>*_autogen</code>, and <code>_deps/</code> artifacts.</li>
+      </ul>
+
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Graph Element</th>
+            <th>Visual Style &amp; Semantics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>Executable</th><td>Blue-accented solid card labeled <code>EXE</code>.</td></tr>
+          <tr><th>Project Libraries</th><td>Emerald-accented solid cards labeled <code>STATIC</code>, <code>SHARED</code>, <code>MODULE</code>, or <code>IFACE</code>; displays an embedded object-library count badge (<code>&middot; [obj N]</code>) when <code>OBJECT</code> libraries are assigned.</td></tr>
+          <tr><th>Custom Target</th><td>Amber-accented solid card labeled <code>CUSTOM</code>.</td></tr>
+          <tr><th>Imported / Package Targets</th><td>Dashed-border cards styled by origin: <code>VCPKG IMP</code> (violet), <code>CONAN IMP</code> (magenta), <code>EXT IMP</code> (orange), <code>FETCH IMP</code> (amber), or <code>IMPORTED</code> (slate).</td></tr>
+          <tr><th>Dependency Wires</th><td>Directed cubic Beziers with midpoint scope pills: <code>PRIV</code> (emerald), <code>PUB</code> (cyan), <code>IFACE</code> (violet), and dotted <code>DEP</code> (<code>add_dependencies</code>); appends <code>*</code> when guarded by a generator expression.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="target-properties">
+      <h2>4. Target Properties Modal &amp; Per-Target Configuration</h2>
+      <p>
+        Double-clicking any graph node (or selecting <strong>Edit Properties &amp; Files...</strong> in the Inspector) opens the five-tab <strong>Target Properties &amp; Files</strong> modal operating on a working copy until you select <strong>Apply &amp; Save</strong>:
+      </p>
+      <ol>
+        <li><strong>General &amp; Properties:</strong> Edit target name, target kind, project/subproject assignment, C++ standard (<code>C++11</code>&ndash;<code>C++23</code> or <em>Inherit Project Default</em>), C standard (<code>C90</code>&ndash;<code>C23</code>), seven standard string properties (<code>OUTPUT_NAME</code>, <code>PREFIX</code>, <code>SUFFIX</code>, <code>DEBUG_POSTFIX</code>, <code>VERSION</code>, <code>SOVERSION</code>, <code>FOLDER</code>), eight boolean property toggles (<code>POSITION_INDEPENDENT_CODE</code>, <code>WINDOWS_EXPORT_ALL_SYMBOLS</code>, <code>WIN32_EXECUTABLE</code>, <code>AUTOMOC</code>, <code>AUTOUIC</code>, <code>AUTORCC</code>, <code>INTERPROCEDURAL_OPTIMIZATION</code>, <code>EXCLUDE_FROM_ALL</code>), and arbitrary custom key/value properties.</li>
+        <li><strong>Files &amp; PCH:</strong> Add existing files, create stub files, invoke <strong>+ Scan Folder...</strong> to discover source/header/UI/QRC files, click <strong>+ Assign All Found</strong> for unassigned subproject files, set file category (<code>Source</code>, <code>Header</code>, <code>PublicHeader</code>, <code>Resource</code>) and visibility, remove missing files, and manage <code>target_precompile_headers</code>.</li>
+        <li><strong>Dependencies &amp; Objects:</strong> Link/unlink target dependencies, toggle <code>Private</code> / <code>Public</code> / <code>Interface</code> scope, compose <code>OBJECT</code> library dependencies (<code>$&lt;TARGET_OBJECTS:...&gt;</code>), and edit <code>target_link_directories</code>.</li>
+        <li><strong>Compiler &amp; Linker Flags:</strong> Inspect inherited directory and toolchain flags (click chips to record target-level suppression in the inspector), construct generator-guarded flags using the <strong>Per-Config &amp; Language Flag Builder</strong> (emitting <code>$&lt;$&lt;CONFIG:...&gt;:...&gt;</code> and <code>$&lt;$&lt;COMPILE_LANGUAGE:...&gt;:...&gt;</code>), and edit scoped <code>Include Directories</code>, <code>Compile Definitions</code>, <code>Compile Options</code>, and <code>Link Options</code>.</li>
+        <li><strong>Install &amp; Custom Steps:</strong> Toggle target artifact installation, public header installation, and <code>OPTIONAL</code> install rules; set <code>RUNTIME</code>, <code>LIBRARY</code>, <code>ARCHIVE</code>, and <code>PUBLIC_HEADER</code> destinations, <code>COMPONENT</code>, and <code>EXPORT</code> set name; and configure <code>PreBuild</code>, <code>PreLink</code>, and <code>PostBuild</code> custom commands.</li>
+      </ol>
+      <p>
+        Use <strong>Reset Properties to Defaults</strong> to restore CMake defaults while keeping assigned source files and dependency links, or <strong>Revert to Loaded CMake</strong> (enabled for disk-loaded projects) to restore the target's exact baseline snapshot.
+      </p>
+    </section>
+
+    <section class="section-card" id="variables-flags">
+      <h2>5. Build Options, Cache Variables &amp; Token-Level Compiler/Linker Flags</h2>
+      <p>
+        Open <strong>Variables &amp; Options</strong> in the center workspace to manage global build switches, cache entries, toolchain flag tokens, and preset quick-switches across three sub-tabs:
+      </p>
+      <ul>
+        <li><strong>Options &amp; Variables:</strong> Filter, add, reset, or override <code>option(...)</code> toggles with <code>-D</code> overrides; edit cache variables; and import live entries from <code>CMakeCache.txt</code> via <strong>Load CMakeCache.txt</strong>.</li>
+        <li><strong>Compiler &amp; Linker Flags:</strong> Inspect and edit 27 standard toolchain flag variables (<code>CMAKE_C_FLAGS</code>, <code>CMAKE_CXX_FLAGS</code>, linker flags across <code>EXE</code>/<code>SHARED</code>/<code>STATIC</code>/<code>MODULE</code>, <code>CMAKE_RC_FLAGS</code>, <code>CMAKE_SWIG_FLAGS</code>, <code>CMAKE_MSVC_RUNTIME_LIBRARY</code>, <code>CMAKE_POSITION_INDEPENDENT_CODE</code>, and <code>CMAKE_INTERPROCEDURAL_OPTIMIZATION</code>) filtered by scope, configuration, and category. Click any default toolchain token chip to remove it cleanly via <code>string(REPLACE ...)</code>, check <strong>Wipe Defaults</strong> to emit an explicit <code>set(...)</code>, append custom tokens, or click <strong>+ Subdir Override Scope</strong> to customize flags and directory-level compile/link options inside any <code>add_subdirectory</code> scope.</li>
+        <li><strong>Presets &amp; Global Settings:</strong> Apply configure presets, open the visual Preset Designer, adjust project-wide default C++ standard and <code>CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS</code>, edit global includes/definitions/flags, and inspect detected subdirectories, <code>.cmake</code> modules, <code>find_library</code> entries, and <code>CTest</code> tests.</li>
       </ul>
     </section>
 
     <section class="section-card" id="presets">
-      <h2>4. Modern CMake Presets &amp; Visual Inheritance Designer</h2>
+      <h2>6. Modern CMake Presets, Provenance &amp; Toolchain Chaining</h2>
       <p>
-        CMakeVis configures and builds via standard <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> definitions (<code>cmake -S &lt;root&gt; --preset &lt;name&gt;</code>), preventing conflicting CLI generator or toolchain overrides.
+        Under <strong>Environment &amp; Toolchain &rarr; CMake Presets &amp; Inheritance</strong> (or via <strong>Presets &amp; Inheritance...</strong> in the top ribbon), CMakeVis authors and resolves native <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> workflows (<code>cmake -S &lt;root&gt; --preset &lt;name&gt;</code>) across MSVC, Windows <code>clang-cl</code>, GCC, Clang, MinGW, Ninja, and Visual Studio generators.
       </p>
-      <ul>
-        <li><strong>Inheritance Hierarchy &amp; Origin Provenance:</strong> Displays multi-level inheritance trees, including <code>&quot;include&quot;</code> directives and multi-parent <code>inherits</code> chains. Selecting a preset displays effective resolved values with provenance badges (such as <code>[own]</code> or <code>[from 'vcpkg']</code>) and evaluates <code>${sourceDir}</code>, <code>${presetName}</code>, <code>$env{...}</code>, and <code>$penv{...}</code> expressions.</li>
-        <li><strong>Visual Authoring:</strong> Author hidden base templates (<strong>+ Base Preset</strong>), concrete child presets (<strong>+ Child Preset</strong>), or clones (<strong>Duplicate</strong>); toggle parent selections with cycle prevention; configure <code>binaryDir</code>, <code>installDir</code>, detected compilers (MSVC, Windows <code>clang-cl</code>, GCC, Clang, MinGW), cache variables, and forwarded environment variables (such as <code>VCPKG_KEEP_ENV_VARS=Qt6_ROOT</code>).</li>
-        <li><strong>Automated Host Defaults:</strong> For repositories without an existing <code>CMakePresets.json</code>, select <strong>System Defaults</strong> (or invoke <strong>Configure</strong>) to generate baseline host presets covering detected compilers and Debug/Release configurations.</li>
-      </ul>
-      <div class="callout" id="conan-vcpkg-chain">
-        <strong>Simultaneous vcpkg + Conan Chaining:</strong> Selecting <strong>Both: vcpkg + Conan Chained</strong> in the Preset Designer sets <code>toolchainFile</code> to <code>$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake</code> and assigns <code>VCPKG_CHAINLOAD_TOOLCHAIN_FILE</code> to <code>${sourceDir}/build/${presetName}/conan_toolchain.cmake</code>. During Configure, CMakeVis executes <code>conan install</code> prior to CMake configuration so both package managers resolve cohesively.
-      </div>
-    </section>
 
-    <section class="section-card" id="properties-flags">
-      <h2>5. Target Properties, Compiler Flag Tokens &amp; Subdirectory Scopes</h2>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/cmakevis-presets-designer.png" alt="CMakeVis Modern CMake Presets and Inheritance Designer showing inheritance hierarchy, chained vcpkg and Conan selection, and resolved configuration provenance" />
+        <figcaption>CMake Presets &amp; Inheritance Designer — Multi-level inheritance tree, cycle-safe parent selection, simultaneous vcpkg + Conan toolchain chaining, and origin provenance summary.</figcaption>
+      </figure>
+
       <ul>
-        <li><strong>Target Properties Modal:</strong> Double-click any graph node (or select <strong>Edit Properties &amp; Files...</strong>) to configure C/C++ language standards (<code>C++11</code>&ndash;<code>C++23</code>), custom target properties, localized source and header assignments, include directories, compile definitions, custom build commands, assigned <code>OBJECT</code> libraries, and installation destinations.</li>
-        <li><strong>Reset Properties vs. Revert to Baseline:</strong> Loaded repositories record a baseline snapshot per target, enabling either resetting properties to CMake defaults or reverting individual targets to their on-disk baseline state.</li>
-        <li><strong>Compiler &amp; Linker Flag Tokens:</strong> Manage individual tokens across global and configuration-specific flags (<code>CMAKE_C_FLAGS</code>, <code>CMAKE_CXX_FLAGS</code>, <code>_DEBUG</code>, <code>_RELEASE</code>, <code>_RELWITHDEBINFO</code>, <code>_MINSIZEREL</code>), adjust default compiler flags, and scope overrides per <code>add_subdirectory</code> subproject.</li>
+        <li><strong>Inheritance Tree &amp; Origin Provenance:</strong> Displays multi-level hierarchies (including <code>&quot;include&quot;</code> directives and multi-parent <code>inherits</code> chains). Selecting any preset displays resolved settings alongside origin badges (<code>[own]</code>, <code>[from '&lt;ancestor&gt;']</code>, or <code>[unset]</code>) and evaluates <code>${sourceDir}</code>, <code>${presetName}</code>, <code>${generator}</code>, <code>$env{...}</code>, and <code>$penv{...}</code> macros.</li>
+        <li><strong>Visual Authoring &amp; Host Defaults:</strong> Create hidden base templates (<strong>+ Base Preset</strong>), derived presets (<strong>+ Child Preset</strong>), or clones (<strong>Duplicate</strong>); toggle parent chips with automatic cycle prevention; select discovered compilers; configure <code>binaryDir</code>, <code>installDir</code>, forwarded environment variables (such as <code>VCPKG_KEEP_ENV_VARS=Qt6_ROOT</code>), and cache variables; or click <strong>System Defaults</strong> to generate baseline host presets automatically.</li>
+        <li><strong>Simultaneous <code>vcpkg</code> + Conan Chaining:</strong> Selecting <strong>Both: vcpkg + Conan Chained</strong> sets <code>toolchainFile</code> to <code>$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake</code> and configures cache variable <code>VCPKG_CHAINLOAD_TOOLCHAIN_FILE</code> to <code>${sourceDir}/build/${presetName}/conan_toolchain.cmake</code>. During <strong>Configure</strong>, CMakeVis automatically runs <code>conan install</code> first so both package managers interoperate cleanly.</li>
+        <li><strong>Host Compilers &amp; Fallback Paths:</strong> Switch to the companion sub-tab to rescan host compilers, override target OS/architecture/configuration, or specify explicit <code>cmake</code>, <code>ninja</code>, and <code>VCPKG_ROOT</code> paths.</li>
       </ul>
     </section>
 
     <section class="section-card" id="packages-sdks">
-      <h2>6. Packages, Local vcpkg Overlays &amp; SDK Wizards</h2>
+      <h2>7. Package Managers, Local vcpkg Port Overlays &amp; SDK Wizards</h2>
+      <p>
+        Open <strong>Packages &amp; External</strong> in the center workspace to integrate host SDKs, curated package registries, local port overlays, and external source builds:
+      </p>
       <ul>
-        <li><strong>vcpkg &amp; Local Port Overlays:</strong> Maintain <code>vcpkg.json</code> dependencies, version overrides, and <code>vcpkg-configuration.json</code> overlay port or triplet directories. Author or edit local overlay ports (<code>portfile.cmake</code> and overlay <code>vcpkg.json</code>) or clone templates directly from <code>%VCPKG_ROOT%/ports</code>.</li>
-        <li><strong>Conan &amp; External Dependencies:</strong> Configure <code>conanfile.txt</code> requirements and generators alongside <code>ExternalProject_Add</code> or <code>FetchContent</code> repository and archive dependencies.</li>
-        <li><strong>SDK Wizards (Qt, Python, SWIG):</strong> Automatically locate local SDK installations and emit idiomatic <code>find_package</code> and target linkages for <strong>Qt6</strong> components (Core, Widgets, Svg, Network, and related modules), <strong>Python3</strong> (including <code>Development.SABIModule</code> Stable ABI targets), and <strong>SWIG</strong> language wrapper modules (<code>swig_add_library</code>).</li>
+        <li><strong>SDKs &amp; <code>find_package</code>:</strong> Run <strong>Scan Host SDKs (Qt / Python3 / SWIG)</strong> and launch built-in wizards:
+          <ul>
+            <li><strong>Qt5 / Qt6 Wizard:</strong> Enable <code>AUTOMOC</code>, <code>AUTOUIC</code>, and <code>AUTORCC</code>, select across 16 Qt modules (including <code>Core</code>, <code>Gui</code>, <code>Widgets</code>, <code>Network</code>, <code>Concurrent</code>, <code>Sql</code>, <code>Svg</code>, <code>OpenGL</code>, <code>Qml</code>, and <code>Quick</code>), and bind imported <code>Qt6::*</code> targets directly to your project target.</li>
+            <li><strong>Python3 Wizard:</strong> Configure <code>Python3::Module</code> or <code>Python3::SABIModule</code> with optional <strong>Stable ABI (<code>Py_LIMITED_API</code>)</strong> definition wiring.</li>
+            <li><strong>SWIG Bindings Wizard:</strong> Author <code>swig_add_library</code> wrapper modules for <code>python</code>, <code>csharp</code>, <code>java</code>, <code>lua</code>, or <code>javascript</code>, automatically configuring <code>UseSWIG</code> and language runtime linkages.</li>
+          </ul>
+        </li>
+        <li><strong>vcpkg &amp; Local Port Overlays:</strong> Manage <code>vcpkg.json</code> dependencies, version overrides, and <code>vcpkg-configuration.json</code> overlay port directories. Create or edit local port overlays (<code>portfile.cmake</code> + overlay <code>vcpkg.json</code>) in the overlay editor modal with one-click upstream template cloning from <code>%VCPKG_ROOT%/ports</code>.</li>
+        <li><strong>Conan &amp; External Targets:</strong> Manage <code>conanfile.txt</code> requirements (<code>CMakeDeps</code> and <code>CMakeToolchain</code>) alongside Git/URL-based <code>ExternalProject_Add</code> and <code>FetchContent</code> specifications. Packages and external repositories can also be added directly from the graph toolbar via <strong>+ Package / Ext</strong> using the built-in <code>Quick Pick Popular Package...</code> catalog.</li>
       </ul>
     </section>
 
-    <section class="section-card" id="export-build">
-      <h2>7. CMake Export Modes, Install Preview &amp; Live Build Console</h2>
+    <section class="section-card" id="install-source">
+      <h2>8. Pre-Flight Install Preview &amp; Dual-Mode CMake Source Editor</h2>
+      <p>
+        Verify deployment trees and inspect generated or hand-authored manifests before triggering a build using the <strong>Install Preview</strong> and <strong>CMake Source</strong> workspace tabs.
+      </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/cmakevis-install-flags.png" alt="CMakeVis Install Preview pre-flight deployment tree alongside token-level Compiler and Linker Flag management" />
+        <figcaption>Pre-Flight Install Preview &amp; Token-Level Flags — Simulated installation directory hierarchy with PLANNED artifact tracking alongside interactive compiler/linker flag token controls.</figcaption>
+      </figure>
+
       <ul>
-        <li><strong>Per-Subproject vs. Single Combined Export:</strong> Emit root and subdirectory <code>CMakeLists.txt</code> manifests (preserving untouched hand-authored manifests and applying targeted scoped updates on multi-directory projects) or generate a consolidated root <code>CMakeLists.txt</code>.</li>
-        <li><strong>Pre-Flight Install Preview:</strong> Inspect predicted deployment layouts under <code>bin/</code>, <code>lib/</code>, <code>include/</code>, and <code>lib/cmake/</code> prior to building, and verify installed artifacts on disk following <code>Install</code>.</li>
-        <li><strong>Non-Blocking Build Modal &amp; Smart Auto-Scroll:</strong> Configure, Build, and Install stream live execution logs into a movable progress modal and the bottom <strong>Build Console</strong> (automatically capturing MSVC and <code>clang-cl</code> <code>vcvarsall.bat</code> environments alongside <code>VCPKG_ROOT</code> on Windows). Clicking or scrolling upward in the terminal pauses <strong>Auto-scroll</strong> during log inspection; select <strong>Scroll to Bottom</strong> (or press <kbd>Ctrl</kbd>+<kbd>End</kbd>) to jump to the latest output and resume auto-scrolling.</li>
+        <li><strong>Install Preview:</strong> Simulates exact output paths under <code>bin/</code>, <code>lib/</code>, <code>include/</code>, and <code>lib/cmake/</code> across Windows and Linux (including executables, DLLs/SOs, import/static archives, debug PDBs, SONAME symlinks, public headers, and CMake export targets). Existing artifacts flip automatically from <code>PLANNED</code> to <code>ON DISK</code> with file sizes, and excluded project targets can be enabled in one click.</li>
+        <li><strong>Dual-Mode CMake Source Editor:</strong> Switch between <strong>Project Hierarchy</strong> (per-subproject tree and disk manifest files) and <strong>Single Combined</strong> view alongside live <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, and <code>conanfile.txt</code> tabs. Use <strong>Sync From Graph</strong>, <strong>Parse Edited CMake &rarr; Update Graph</strong>, or <strong>Save File &amp; Reload</strong> to stay synchronized.</li>
+        <li><strong>Preserving Hand-Authored <code>CMakeLists.txt</code> Files:</strong> On loaded multi-directory repositories, <strong>Export Per-Subproject</strong> / <strong>Scoped Export</strong> applies targeted patches in-place and isolates visual additions inside delimited <code># BEGIN CMAKEVIS OVERRIDES</code> &hellip; <code># END CMAKEVIS OVERRIDES</code> blocks rather than overwriting existing custom CMake logic, while leaving unmodified <code>vcpkg.json</code> manifests untouched on disk.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="build-diagnostics">
+      <h2>9. Build Execution Pipeline, Smart Auto-Scroll &amp; Diagnostic Correlation</h2>
+      <ul>
+        <li><strong>Asynchronous Pipeline Execution:</strong> Clicking <strong>Configure</strong>, <strong>Build</strong>, <strong>Install</strong>, or <strong>Run All</strong> injects CMake File-API client queries, captures Windows <code>vcvarsall.bat</code> environments automatically for MSVC and <code>clang-cl</code>, streams live stdout/stderr to the non-blocking <strong>Pipeline Execution</strong> modal and bottom <strong>Build Console</strong>, and allows hiding the modal to the background without canceling the running build.</li>
+        <li><strong>Smart Terminal Auto-Scroll:</strong> Clicking inside or scrolling upward in the build console automatically pauses <strong>Auto-scroll</strong> so compiler output remains stationary during inspection; select <strong>Scroll to Bottom</strong> (or press <kbd>Ctrl</kbd>+<kbd>End</kbd>) to jump to the latest output and resume live scrolling.</li>
+        <li><strong>Five-Stage Diagnostic Correlation:</strong> Parsed CMake, MSVC, GCC, Clang, and Ninja diagnostics are mapped back to owning graph nodes by source file ownership, build-directory target context, CMake target mentions, header matches, or token matching, lighting up diagnostic callouts directly on the dependency graph. Target-unassigned or global configuration errors also trigger the top <strong>Global Error Banner</strong> (<code>Inspect Console</code> / <code>Clear</code>) so no failure goes unnoticed.</li>
       </ul>
     </section>
 
     <section class="section-card" id="vscode-integration">
-      <h2>8. Visual Studio Code Integration</h2>
+      <h2>10. Visual Studio Code Integration &amp; CLI Reference</h2>
       <p>
-        CMakeVis integrates directly with the Visual Studio Code CLI (<code>code</code> / <code>code.cmd</code>) across workspace and diagnostic workflows:
+        CMakeVis discovers the local Visual Studio Code CLI (<code>code</code> / <code>code.cmd</code>) across five entry points: the top <strong>Project &rarr; Open in VS Code</strong> button, per-subproject <strong>VS Code</strong> buttons in Left Explorer, <strong>VS Code</strong> / <strong>Folder in Code</strong> / per-file <strong>Code</strong> buttons in Target Information, <strong>Open in VS Code</strong> in the CMake Source editor, and per-diagnostic <strong>VS Code</strong> actions in the Diagnostics drawer (jumping directly via <code>code -g &lt;file&gt;:&lt;line&gt;</code>).
       </p>
-      <ul>
-        <li><strong>Project Ribbon:</strong> Select <strong>Open in VS Code</strong> to launch the workspace root in Visual Studio Code.</li>
-        <li><strong>Explorer SubProjects:</strong> Select the <strong>VS Code</strong> action adjacent to any subproject folder to open that directory directly.</li>
-        <li><strong>Target Information &amp; CMake Source Editor:</strong> Open a target's defining <code>CMakeLists.txt</code>, subproject directory, or individual source and header files directly in Visual Studio Code.</li>
-        <li><strong>Diagnostics Drawer:</strong> Select <strong>VS Code</strong> on any compiler or CMake diagnostic entry to navigate directly to the corresponding file and line (<code>code -g &lt;file&gt;:&lt;line&gt;</code>).</li>
-      </ul>
-      <div class="callout">
-        To launch CMakeVis directly from Visual Studio Code using an active <strong>CMake Tools</strong> configure preset, consult the <a href="vscode-extension.html">CMakeVis Companion VS Code Extension Documentation &rarr;</a>
+      <p>
+        CMakeVis also ships a companion Visual Studio Code extension and command-line flags (<code>--open &lt;path&gt;</code>, <code>--preset &lt;name&gt;</code>, <code>--self-test</code>, and <code>--self-test --screenshot &lt;png&gt;</code> for exporting a 1400&times;900 dependency graph snapshot). See the <a href="vscode-extension.html">CMakeVis Companion VS Code Extension Documentation &rarr;</a>
+      </p>
+
+      <div class="link-strip">
+        <a class="primary-link" href="vscode-extension.html">VS Code Extension Guide</a>
+        <a href="support.html">Support &amp; CLI Reference</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="../index.html">Documentation Hub</a>
       </div>
     </section>
   </main>

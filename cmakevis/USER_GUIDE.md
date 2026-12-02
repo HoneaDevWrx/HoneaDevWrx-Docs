@@ -1,93 +1,131 @@
-# CMakeVis User Guide
+# CMakeVis — Product Overview & Complete User Guide
 
-**CMakeVis** is a cross-platform **.NET 10 MAUI** visual CMake build-system designer for **Windows 10/11** and **Linux**.
-
-It executes entirely locally on your development workstation with no cloud backend or telemetry, combining an interactive dependency graph, a modern `CMakePresets.json` inheritance designer, a token-level compiler and linker flag editor, package and SDK discovery wizards, a pre-flight install simulator, a live build console, and Visual Studio Code companion workflows.
+**CMakeVis** is developed by **HoneaDevWrx** for **Windows 10/11** and **Linux** to help C and C++ developers visually understand multi-directory build systems and configure targets, compiler flags, `CMakePresets.json` hierarchies, and package dependencies rapidly without hand-scripting boilerplate CMake code or troubleshooting toolchain nuances manually.
 
 ---
 
-## 1. Initialization, Opening Workspaces & Subprojects
+## Contents
 
-- **Clean Startup Canvas:** Launching CMakeVis initializes an empty workspace (`UntitledProject`) ready for greenfield build authoring or loading an existing repository.
-- **New Project:** Select **Project -> New Project** and specify a root directory; CMakeVis initializes an empty project referencing that folder without writing unsolicited starter files.
-- **Open Folder:** Select **Project -> Open Folder** (or launch with `--open <path>`) to parse root and nested `add_subdirectory(...)` `CMakeLists.txt` files, `.cmake` includes, `CMakePresets.json` / `CMakeUserPresets.json`, `vcpkg.json` / `vcpkg-configuration.json` (including local overlay ports), `conanfile.txt`, and any existing CMake File-API reply or `CMakeCache.txt`. Large repositories display an asynchronous loading indicator while keeping the interface responsive.
-- **Subprojects:** Select **`+ Subproject`** in the **Project** ribbon or directly under **Explorer** to register a relative subdirectory (for example `libs/core` or `apps/viewer`) and create its `CMakeLists.txt` entry. When adding targets, assign each target to either the root project or a subproject; source and header file pickers automatically scope and localize paths relative to that subproject directory.
+1. [Projects, Subprojects & Baseline Snapshots](#1-projects-subprojects--baseline-snapshots)
+2. [Workspace Shell, Ribbons, Explorer & Target Inspector](#2-workspace-shell-ribbons-explorer--target-inspector)
+3. [Dependency Graph Interactions, Visual Semantics & Object Libraries](#3-dependency-graph-interactions-visual-semantics--object-libraries)
+4. [Target Properties Modal & Per-Target Configuration](#4-target-properties-modal--per-target-configuration)
+5. [Build Options, Cache Variables & Token-Level Compiler/Linker Flags](#5-build-options-cache-variables--token-level-compilerlinker-flags)
+6. [Modern CMake Presets, Provenance & Toolchain Chaining](#6-modern-cmake-presets-provenance--toolchain-chaining)
+7. [Package Managers, Local vcpkg Port Overlays & SDK Wizards](#7-package-managers-local-vcpkg-port-overlays--sdk-wizards)
+8. [Pre-Flight Install Preview & Dual-Mode CMake Source Editor](#8-pre-flight-install-preview--dual-mode-cmake-source-editor)
+9. [Build Execution Pipeline, Smart Auto-Scroll & Diagnostic Correlation](#9-build-execution-pipeline-smart-auto-scroll--diagnostic-correlation)
+10. [Visual Studio Code Integration & CLI Reference](#10-visual-studio-code-integration--cli-reference)
 
 ---
 
-## 2. Workspace Architecture & Collapsible Panels
+## 1. Projects, Subprojects & Baseline Snapshots
 
-- **Top Ribbon** (collapsible via `Collapse` / `Ribbon`):
+- **Clean Startup Canvas:** Launching CMakeVis opens an empty workspace (`UntitledProject`, CMake `3.24`, `C++20`) with generated in-memory system default presets ready for greenfield authoring or opening an existing repository.
+- **New Project:** Select **Project -> New Project** and designate a root directory; CMakeVis initializes the workspace root without writing unsolicited files to disk.
+- **Open Folder:** Select **Project -> Open Folder** (or launch with `--open <path>`) to asynchronously parse root and nested `add_subdirectory(...)` `CMakeLists.txt` files, `.cmake` includes, `CMakePresets.json` / `CMakeUserPresets.json` (including `"include"` chains), `vcpkg.json` / `vcpkg-configuration.json` + local port overlays, `conanfile.txt` / `conanfile.py`, and existing `CMakeCache.txt` or CMake File-API replies.
+- **Subprojects & Path Localization:** Click **`+ Subproject`** in the **Project** ribbon or **Explorer** to register a relative subdirectory (for example `libs/core_math` or `apps/studio_gui`). File pickers and unassigned local source scanners automatically filter and display paths relative to that subproject.
+- **Baseline Snapshots:** Opening a repository captures a per-target baseline snapshot (`CaptureBaseline`) so individual targets can later be reverted to disk state.
+- **Local Workstation Preferences:** Recent workspace history and custom executable overrides (`cmake`, `ninja`, `vcpkg`, and VS Code CLI paths) persist locally in `%LocalAppData%\CMakeVis\settings.json` on Windows and `~/.local/share/CMakeVis/settings.json` on Linux.
+
+---
+
+## 2. Workspace Shell, Ribbons, Explorer & Target Inspector
+
+![CMakeVis Workspace Layout](../assets/images/cmakevis-workspace-graph.png)
+
+- **Top Header & Three-Tab Ribbon:** Displays `CMakeVis — <ProjectName>`, live `Preset | Build | Install` status pill, pipeline `Stop` button, `Maximize Graph` / `Restore Panels` toggle, and `Collapse` / `Ribbon` across:
   - **Project:** `New Project`, `Open Folder`, `Open in VS Code`, `+ Subproject`, Export mode selector (`Export: Per-Subproject CMake` or `Export: Single Combined CMake`), and `Export CMake`.
   - **Build & Toolchain:** `Configure`, `Build`, `Install`, `Run All`, `Configure Preset` selector, `Presets & Inheritance...`, and `Save Presets`.
-  - **Panels & View:** Visibility toggles for Left Explorer, Right Target Information pane, Bottom Drawer, Graph Canvas Ribbon, and `Fit Graph to Screen`.
-  - Select **`Maximize Graph`** in the ribbon header to collapse outer panels temporarily and dedicate the viewport to the dependency graph.
-- **Left Explorer:** Provides `+ Subproject`, `+ Executable`, and `+ Library` action controls beneath the **Explorer** header, followed by persistent collapsible drawers for `SubProject` (with `VS Code` folder launch actions), `Executables`, `Shared Libraries`, `Static Libraries`, `Interface Libraries`, `Object Libraries` (with `Manage`), `Custom Targets`, and `Imported / External`.
-- **Center Six-Tab Workspace:**
-  1. **Graph** — Interactive node-and-wire CMake target canvas
-  2. **Variables & Options** — Options, cache variables, compiler and linker flag tokens, subdirectory flag scopes, global settings, and preset quick-apply
-  3. **Install Preview** — Simulated `install(...)` directory layout prior to compilation plus post-install verification on disk
-  4. **Packages & External** — SDK discovery (Qt, Python, SWIG), `vcpkg.json` and local overlay ports, `conanfile.txt`, and `ExternalProject_Add` / `FetchContent`
-  5. **Environment & Toolchain** — Visual **CMake Presets & Inheritance** designer plus fallback host compiler paths and environment variables
-  6. **CMake Source** — Dual-mode view (**Project Hierarchy** per-subproject tree versus **Single Combined** view) with live `vcpkg.json` and `conanfile.txt` tabs, save and reload, and `Open in VS Code`
-- **Right Target Information Pane & Bottom Drawer:** Displays detailed properties and inherited configuration for the selected target or dependency edge, while the resizable bottom drawer hosts **Diagnostics** and the live **Build Console**.
+  - **Panels & View:** Toggles for Left Explorer, Right Info, Bottom Drawer, Canvas Ribbon, and `Fit Graph to Screen`.
+- **Global Error Banner:** Surfaces immediately beneath the top ribbon whenever global build or CMake configuration errors occur, providing one-click `Inspect Console` and `Clear` actions.
+- **Left Explorer:** Provides `+ Subproject`, `+ Executable`, and `+ Library` actions above eight collapsible drawers (`SubProject` with `VS Code` shortcuts, `Executables`, `Shared Libraries`, `Static Libraries`, `Interface Libraries`, `Object Libraries` with `Manage`, `Custom Targets`, and `Imported / External`), diagnostic counters, and indented `[TGT]`/`[IMP]`/`[OBJ]` links.
+- **Center Six-Tab Workspace:** `Graph`, `Variables & Options`, `Install Preview`, `Packages & External`, `Environment & Toolchain`, and `CMake Source`.
+- **Right Target Information Inspector:** Selecting a link lets you inspect generator conditions, change visibility (`Private`, `Public`, `Interface`), or remove the link. Selecting a target provides shortcuts (`CMake Source`, `VS Code`, `Folder in Code`), `Edit Properties & Files...`, `Reset Props`, and eight collapsible inspector drawers including `Effective & Inherited Config` and an unassigned local file scanner.
 
 ---
 
-## 3. Interactive Dependency Graph & Background Object Libraries
+## 3. Dependency Graph Interactions, Visual Semantics & Object Libraries
 
-- **Navigation Controls (`Tools` / `Filter` / `Layout` tabs):**
-  - **Tools:** `Pointer` (select, reposition nodes, inspect connections), `Hand Pan` (drag canvas), and `Connect Targets` (drag output ports to library input ports to add `target_link_libraries` links).
-  - While in **`Pointer`** mode, **middle-click drag** anywhere (including over nodes) pans the viewport and **mouse wheel / two-finger pinch and pan** controls smooth zoom.
-- **Compact Cards & Directional Highlighting:** Nodes display type indicators and target names. Selecting a node highlights its directional downstream dependencies and upstream consumers while attenuating unrelated targets and populating **Target Information**. Double-clicking a target (or selecting `Edit Properties & Files...`) opens the full modal editor.
-- **Filter & Layout Modes:** Switch between **Layered Dependency Flow** and **Subproject Clusters**, search by target name, or select `Custom Filter...` to isolate selected targets and their transitive neighborhoods.
-- **Object Libraries as Background Collections:** `OBJECT` libraries remain off the main graph canvas to preserve clarity in complex architectures, avoiding synthetic pass-through edges and excluding post-configure internal targets (`*_autogen`, `ZERO_CHECK`). Manage `OBJECT` libraries via **Explorer -> Object Libraries -> Manage** or assign them within any consuming Executable, Shared, or Static library's properties to emit `$<TARGET_OBJECTS:...>`.
+![CMakeVis Layered Flow & Transitive Highlighting](../assets/images/cmakevis-graph-focus.png)
 
----
+- **Canvas Tools (`Tools` / `Filter` / `Layout`):**
+  - `Pointer (Select / Move)`: Select and reposition nodes, double-click to edit properties, or drag directly from a node's right output port to another node's left input port to add `target_link_libraries` edges.
+  - `Hand Pan` & Always-On Gestures: Pan via `Hand Pan` or anytime in `Pointer` mode via middle-mouse drag, mouse wheel zoom (`0.08x–3.0x`), two-finger pinch/pan, or the floating bottom-right HUD.
+  - `Connect Targets` & Cycle Detection: Live rubber-band wires preview green when valid or red when invalid (self-link, linking from imported target, linking an executable, duplicate edge, or circular dependency detected via breadth-first traversal).
+  - `+ Package / Ext`: Opens the four-tab **Add Package / External Library** modal (`vcpkg`, `Conan`, `ExternalProject`, `FetchContent`) with `Quick Pick Popular Package...` catalog auto-fill for package names, `find_package`/Conan references, and imported `::` targets.
+- **Filtering & Layouts:** Filter by target name (`Search / dim...`), subproject, preset filter modes, or `Filter Targets...` (`GraphFilterModal`). Toggle `Tree Glow` for directional neighborhood highlighting, and switch between `Layered Flow` and `Subproject Clusters`.
+- **Background `OBJECT` Libraries:** `OBJECT` libraries live off-canvas under **Object Libs** / **Explorer -> Object Libraries -> Manage** (`$<TARGET_OBJECTS:...>`), while File-API enrichment filters internal `ZERO_CHECK`, `ALL_BUILD`, `*_autogen`, and `_deps/` clutter.
 
-## 4. Target Properties, Compiler Flags & Subdirectory Scopes
-
-- Double-click any target or navigate to **Target Information -> Edit Properties & Files...** to manage C/C++ standards (`C++11`–`C++23`), custom CMake target properties, localized source and header assignments, include directories, compile definitions, compile/link options, custom pre/post-build commands, and `install(...)` destinations.
-- **Reset Props vs. Revert to Baseline:** Loaded workspaces capture target baselines on open so properties can be reset to CMake defaults or reverted to the original on-disk `CMakeLists.txt` state.
-- **Compiler & Linker Flag Tokens (`Variables & Options -> Compiler & Linker Flags`):** Inspect, remove, restore, or append individual tokens for `CMAKE_C_FLAGS`, `CMAKE_CXX_FLAGS`, and per-configuration variables (`_DEBUG`, `_RELEASE`, `_RELWITHDEBINFO`, `_MINSIZEREL`), configure overrides inside any subdirectory scope (`add_subdirectory` scopes), and manage target-level flag removals (`$<REMOVE_ITEM>`).
-
----
-
-## 5. Modern CMake Presets & Inheritance Designer
-
-CMakeVis uses standard `CMakePresets.json` / `CMakeUserPresets.json` workflows (`cmake -S <root> --preset <name>`) to avoid cache or toolchain conflicts across MSVC, `clang-cl`, GCC, Clang, Ninja, and Visual Studio generators:
-
-1. **Multi-Level Inheritance Tree & Provenance:** Existing presets (including `"include"` files and multi-parent `"inherits"`) are presented visually by hierarchy depth. Selecting a preset reveals its resolved settings alongside provenance badges (`[own]` vs. `[from '<ancestor>']`) for generator, `binaryDir`, `installDir`, `toolchainFile`, compilers, cache variables, and forwarded environment variables (`$env{...}`, `$penv{...}`, `VCPKG_KEEP_ENV_VARS`).
-2. **Visual Editing & Creation:** Author hidden base templates (`+ Base Preset`), derived presets (`+ Child Preset`), or duplicates (`Duplicate`), toggle parent selections with cycle detection, select discovered host compilers (including Windows `clang-cl` bundled with Visual Studio or LLVM), and save directly to `CMakePresets.json` or `CMakeUserPresets.json`.
-3. **System Default Preset Generation:** For repositories without an existing `CMakePresets.json`, CMakeVis prepares host defaults (`base-common`, optional package manager toolchain base, discovered compiler bases, and `-debug` / `-release` configurations using `${sourceDir}/build/${presetName}` and `${sourceDir}/install/${presetName}`), editable prior to saving.
-4. **Simultaneous vcpkg + Conan Chaining:** When both **vcpkg** and **Conan** are enabled (`Both: vcpkg + Conan Chained`), CMakeVis sets `toolchainFile` to `$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake` and sets cache variable `VCPKG_CHAINLOAD_TOOLCHAIN_FILE` to `${sourceDir}/build/${presetName}/conan_toolchain.cmake`, running `conan install` prior to `cmake --preset` configuration so both package managers interoperate cleanly.
+| Graph Element | Visual Style & Semantics |
+| --- | --- |
+| **Executable** | Blue-accented solid card (`EXE`). |
+| **Project Libraries** | Emerald-accented solid cards (`STATIC`, `SHARED`, `MODULE`, `IFACE`), showing embedded `OBJECT` library count when present. |
+| **Custom Target** | Amber-accented solid card (`CUSTOM`). |
+| **Imported / Package Targets** | Dashed cards styled by origin: `VCPKG IMP` (violet), `CONAN IMP` (magenta), `EXT IMP` (orange), `FETCH IMP` (amber), `IMPORTED` (slate). |
+| **Dependency Wires** | Directed cubic Beziers with `PRIV`, `PUB`, `IFACE`, or dotted `DEP` pills (`*` denotes a generator condition). |
 
 ---
 
-## 6. Packages, Local vcpkg Overlays & SDK Wizards
+## 4. Target Properties Modal & Per-Target Configuration
 
-- **vcpkg (`vcpkg.json` & `vcpkg-configuration.json`):** Add or remove port dependencies, manage version overrides, configure overlay port directories (for example `./vcpkg-port-overlays/ports`), and author local port overlays (`portfile.cmake` + overlay `vcpkg.json`), with optional template cloning from `%VCPKG_ROOT%/ports`.
-- **Conan & External Targets:** Manage `conanfile.txt` requirements and generators (`CMakeDeps`, `CMakeToolchain`) alongside `ExternalProject_Add` and `FetchContent` targets.
-- **SDK Import Wizards (`Packages & External -> SDKs & find_package`):** Discover and configure **Qt** components (`Core`, `Gui`, `Widgets`, `Svg`, `Network`, and related modules), **Python3** (including `Development.SABIModule` Stable ABI support), and **SWIG** wrapper modules (`swig_add_library`).
+Double-click any node (or click **Edit Properties & Files...**) to open the five-tab **Target Properties & Files** modal:
 
----
+1. **General & Properties:** Target name, kind, subproject assignment, C++/C standards (`C++11`–`C++23`, `C90`–`C23`), seven standard string properties (`OUTPUT_NAME`, `PREFIX`, `SUFFIX`, `DEBUG_POSTFIX`, `VERSION`, `SOVERSION`, `FOLDER`), eight boolean property switches (`POSITION_INDEPENDENT_CODE`, `WINDOWS_EXPORT_ALL_SYMBOLS`, `WIN32_EXECUTABLE`, `AUTOMOC`, `AUTOUIC`, `AUTORCC`, `INTERPROCEDURAL_OPTIMIZATION`, `EXCLUDE_FROM_ALL`), and custom properties.
+2. **Files & PCH:** Add existing/stub files, run `+ Scan Folder...`, assign subproject files via `+ Assign All Found`, set file categories/visibilities, remove missing entries, and configure `target_precompile_headers`.
+3. **Dependencies & Objects:** Manage linked dependencies, visibilities, `OBJECT` library embedding, and `target_link_directories`.
+4. **Compiler & Linker Flags:** Suppress inherited flag chips in Inspector previews, compose per-configuration/language flags (`$<$<CONFIG:...>:...>` and `$<$<COMPILE_LANGUAGE:...>:...>`), and manage scoped include directories, compile definitions, compile options, and link options.
+5. **Install & Custom Steps:** Configure `RUNTIME`/`LIBRARY`/`ARCHIVE`/`PUBLIC_HEADER` destinations, `COMPONENT`, `EXPORT` sets, `OPTIONAL` rules, and `PreBuild`/`PreLink`/`PostBuild` commands.
 
-## 7. Export, Pre-Flight Install Preview & Live Pipeline Console
-
-- **Flexible CMake Export:** Choose **Per-Subproject CMake** to generate root and subdirectory `CMakeLists.txt` files (or apply targeted scoped updates on hand-authored repositories without overwriting custom logic), or **Single Combined CMake** for a self-contained root `CMakeLists.txt`. Unmodified on-disk `vcpkg.json` manifests are preserved unless changed in-session.
-- **Install Preview:** Inspect predicted runtime, shared/static/import library, PDB, public header, and `lib/cmake` deployment paths prior to invoking CMake.
-- **Non-Blocking Execution Modal & Console Auto-Scroll:** Invoking `Configure`, `Build`, `Install`, or `Run All` executes CMake asynchronously on Windows (including `vcvarsall.bat` and `VCPKG_ROOT` environment capture) and Linux while streaming live logs to a movable modal and bottom **Build Console**. Scrolling upward or clicking inside the terminal pauses `Auto-scroll` during inspection; selecting **`Scroll to Bottom`** (or pressing `Ctrl+End`) jumps to the latest line and resumes auto-scrolling.
-- **Diagnostics:** Compiler, linker, and CMake errors are parsed globally and mapped back to offending target cards on the graph.
+Use **Reset Properties to Defaults** to clear properties while retaining files/links, or **Revert to Loaded CMake** to restore the disk baseline.
 
 ---
 
-## 8. Opening Projects, Files & Diagnostics in Visual Studio Code
+## 5. Build Options, Cache Variables & Token-Level Compiler/Linker Flags
 
-CMakeVis locates the local Visual Studio Code CLI (`code` / `code.cmd`) and integrates throughout the workspace:
-- **Top Project Ribbon (`Open in VS Code`)** — opens the workspace root in Visual Studio Code.
-- **Left Explorer (`VS Code` button per SubProject)** — opens a specific subproject directory.
-- **Target Inspector (`VS Code`, `Folder in Code`, and `Code` per file)** — opens the target's defining `CMakeLists.txt`, subfolder, or any assigned source or header file.
-- **CMake Source Editor (`Open in VS Code`)** — opens the currently inspected CMake or manifest file.
-- **Diagnostics Drawer (`VS Code` button per diagnostic)** — jumps directly to exact `file:line:column` (`code -g <file>:<line>`).
+- **Options & Variables:** Filter, add, reset, or toggle `option(...)` switches with `-D` overrides, edit cache variables, and import `CMakeCache.txt` values.
+- **Compiler & Linker Flags:** Inspect and modify 27 standard toolchain flag variables filtered by scope, configuration, and category. Click default token chips to remove individual flags via `string(REPLACE ...)`, enable `Wipe Defaults`, append custom tokens, or click **`+ Subdir Override Scope`** to scope flag and directory compile/link overrides per `add_subdirectory`.
+- **Presets & Global Settings:** Apply configure presets, configure global default C++ standard and `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS`, edit global includes/definitions/flags, and inspect subdirectories, `.cmake` modules, `find_library` entries, and `CTest` tests.
 
-Consult the [VS Code Companion Extension Guide](VSCODE_EXTENSION.md) for launching CMakeVis directly from Visual Studio Code with active **CMake Tools** presets.
+---
+
+## 6. Modern CMake Presets, Provenance & Toolchain Chaining
+
+![CMakeVis Presets & Inheritance Designer](../assets/images/cmakevis-presets-designer.png)
+
+- **Inheritance Tree & Provenance:** Models `CMakePresets.json`, `CMakeUserPresets.json`, and `"include"` files visually with origin badges (`[own]`, `[from '<ancestor>']`, `[unset]`) and macro expansion (`${sourceDir}`, `${presetName}`, `${generator}`, `$env{...}`, `$penv{...}`).
+- **Visual Authoring & Host Defaults:** Create `+ Base Preset`, `+ Child Preset`, `Duplicate`, or `System Defaults`; toggle cycle-safe parent chips; choose discovered compilers; and configure `VCPKG_KEEP_ENV_VARS` or cache variables.
+- **Simultaneous `vcpkg` + Conan Chaining:** Selecting **Both: vcpkg + Conan Chained** sets `toolchainFile` to `$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake` and sets `VCPKG_CHAINLOAD_TOOLCHAIN_FILE` to `${sourceDir}/build/${presetName}/conan_toolchain.cmake`, running `conan install` prior to `cmake --preset` configure automatically.
+
+---
+
+## 7. Package Managers, Local vcpkg Port Overlays & SDK Wizards
+
+- **SDK Wizards (`SDKs & find_package`):** Auto-discover host SDKs and generate idiomatic CMake wiring for **Qt5/Qt6** (16 components + `AUTOMOC`/`AUTOUIC`/`AUTORCC`), **Python3** (including `Development.SABIModule` Stable ABI), and **SWIG** (`swig_add_library` for `python`, `csharp`, `java`, `lua`, `javascript`).
+- **vcpkg & Overlays:** Manage `vcpkg.json` dependencies, version overrides, and `vcpkg-configuration.json` overlay port directories, or author local port overlays (`portfile.cmake` + overlay `vcpkg.json`) with optional upstream template cloning from `%VCPKG_ROOT%/ports`.
+- **Conan & External Targets:** Configure `conanfile.txt` requirements (`CMakeDeps`, `CMakeToolchain`), `ExternalProject_Add`, and `FetchContent`, or add packages directly from the graph toolbar via **`+ Package / Ext`** with **`Quick Pick Popular Package...`** catalog auto-fill.
+
+---
+
+## 8. Pre-Flight Install Preview & Dual-Mode CMake Source Editor
+
+![CMakeVis Install Preview & Compiler Flags](../assets/images/cmakevis-install-flags.png)
+
+- **Install Preview:** Simulates predicted deployment hierarchies (`bin/`, `lib/`, `include/`, `lib/cmake/`), marks existing artifacts `ON DISK` with sizes, and enables installation for excluded targets in one click.
+- **CMake Source Editor & Hand-Authored Preservation:** Switch between **Project Hierarchy** and **Single Combined** alongside live `vcpkg.json`, `vcpkg-configuration.json`, and `conanfile.txt` previews. On loaded multi-directory projects, **Export Per-Subproject** / **Scoped Export** patches modified options/variables in-place and inserts visual updates inside `# BEGIN CMAKEVIS OVERRIDES` ... `# END CMAKEVIS OVERRIDES` blocks without overwriting hand-authored CMake logic or modifying untouched `vcpkg.json` files.
+
+---
+
+## 9. Build Execution Pipeline, Smart Auto-Scroll & Diagnostic Correlation
+
+- **Asynchronous Execution:** `Configure`, `Build`, `Install`, and `Run All` capture Windows `vcvarsall.bat` environments automatically, attach CMake File-API client queries, and stream live output into the movable **Pipeline Execution** modal (supporting `Hide to Background` without canceling) and bottom **Build Console**.
+- **Smart Auto-Scroll:** Clicking or scrolling upward pauses `Auto-scroll`; clicking **`Scroll to Bottom`** (or pressing `Ctrl+End`) jumps to the latest line and resumes live scrolling.
+- **Five-Stage Error Correlation:** Correlates compiler, linker, and CMake errors back to owning target cards on the graph; target-unassigned or global configuration errors trigger the top **Global Error Banner** (`Inspect Console` / `Clear`).
+
+---
+
+## 10. Visual Studio Code Integration & CLI Reference
+
+CMakeVis locates `code` / `code.cmd` and provides direct launch buttons in the **Project** ribbon (`Open in VS Code`), **Left Explorer** subproject rows (`VS Code`), **Target Information** (`VS Code`, `Folder in Code`, and per-file `Code`), **CMake Source** (`Open in VS Code`), and **Diagnostics** (`code -g <file>:<line>`).
+
+For VS Code preset synchronization and CLI arguments (`--open`, `--preset`, `--self-test`, and `--self-test --screenshot`), see the [VS Code Companion Extension Guide](VSCODE_EXTENSION.md).

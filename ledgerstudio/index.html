@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LedgerStudio User Documentation — HoneaDevWrx</title>
+  <title>LedgerStudio — Product Overview &amp; User Documentation | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -27,110 +27,287 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Business Applications &bull; LedgerStudio User Guide</span>
-        <h1>Local-First Financial Operations, Invoicing &amp; Tax Recordkeeping</h1>
+        <span class="badge">Business Applications &bull; LedgerStudio</span>
+        <h1>Manage Clients, Invoicing &amp; Financial Records Without Monthly Cloud Costs</h1>
         <p>
-          Prepare formal quotations and invoices, monitor billable session hours, record deductible operating expenses and business mileage, capture client signatures on-device, and transfer encrypted backups securely across Android and Windows.
+          <strong>LedgerStudio</strong> equips small shops, trades, independent contractors, and service businesses with complete quotation, invoicing, job timing, expense, mileage, and tax-readiness workflows&mdash;without recurring monthly subscription fees.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#vault">Encrypted Backup &amp; Migration</a>
-          <a class="btn btn-outline" href="support.html">Support &amp; License Restoration</a>
+          <a class="btn btn-primary" href="#purpose">Product Purpose</a>
+          <a class="btn btn-outline" href="#getting-started">User Manual</a>
+          <a class="btn btn-outline" href="#vault-backups">Encrypted Backups</a>
         </div>
       </div>
       <div>
-        <img class="hero-img" src="../assets/images/ledgerstudio-feature.png" alt="LedgerStudio Application Overview" />
+        <img class="hero-img" src="../assets/images/ledgerstudio-feature.png" alt="LedgerStudio Financial Operations Overview" />
       </div>
     </div>
   </section>
 
   <main class="container">
-    <section class="section-card">
-      <h2>1. Initial Configuration &amp; Sample Workspace</h2>
+    <section class="section-card" id="purpose">
+      <h2>Product Purpose &amp; Overview</h2>
       <p>
-        Upon initial launch, LedgerStudio populates a representative set of demonstration records so users may evaluate financial dashboards, quotations, invoices, and PDF generation prior to entering production records.
+        Modern cloud bookkeeping and invoicing platforms typically lock small operators into ongoing per-month subscriptions simply to issue estimates, record client payments, or organize year-end deductions. <strong>LedgerStudio</strong> solves that everyday cost and productivity bottleneck by consolidating client management, billing, field operations, and tax summaries into a single, responsive desktop and mobile application for <strong>Android</strong> and <strong>Windows 10/11</strong>.
       </p>
+      <div class="feature-grid">
+        <div class="subcard">
+          <h3>Complete Client &amp; Revenue Workflow</h3>
+          <p>Manage saved client profiles, reusable service/material catalogs, itemized quotes, one-tap invoice conversion, partial deposits, and on-device signature capture.</p>
+        </div>
+        <div class="subcard">
+          <h3>Zero Recurring SaaS Fees</h3>
+          <p>Start immediately with the free Starter Edition and unlock unlimited documents, white-label PDFs, accountant exports, and encrypted vault transfers via a single optional one-time upgrade.</p>
+        </div>
+        <div class="subcard">
+          <h3>Instant Cashflow &amp; Tax Visibility</h3>
+          <p>Track collected revenue, deductible expenses, mileage deductions, unbilled hours, estimated tax reserves, and safe-to-spend net income in real time.</p>
+        </div>
+      </div>
+
+      <h3>Documentation Contents</h3>
+      <div class="doc-toc">
+        <a href="#getting-started">1. Shell, Sample Data &amp; Business Profile</a>
+        <a href="#dashboard">2. Executive Dashboard &amp; Charts</a>
+        <a href="#clients-catalog">3. Client CRM &amp; Rate Catalog</a>
+        <a href="#quotes-invoices">4. Quotes, Invoices &amp; Editor</a>
+        <a href="#payments-signatures">5. Lifecycle, Payments, Signatures &amp; PDFs</a>
+        <a href="#field-ops">6. Field Ops: Timer, Expenses &amp; Mileage</a>
+        <a href="#tax-reporting">7. P&amp;L Reporting &amp; CSV Pack</a>
+        <a href="#vault-backups">8. Encrypted Vaults (.lsvault)</a>
+        <a href="#editions">9. Starter vs. Pro Comparison</a>
+      </div>
+    </section>
+
+    <section class="section-card" id="getting-started">
+      <h2>1. Navigation Shell, Sample Workspace &amp; Business Profile Setup</h2>
+      <p>
+        LedgerStudio adapts automatically to your operating system's Light or Dark theme and organizes all business workflows across five primary navigation tabs (displayed across the top navigation bar on Windows and the bottom tab bar on Android): <strong>Dashboard</strong>, <strong>Invoices</strong>, <strong>Field Ops</strong>, <strong>Clients</strong>, and <strong>Vault &amp; Tax</strong>.
+      </p>
+
+      <h3>First-Run Demonstration Workspace</h3>
       <ul>
-        <li>Demonstration records are excluded from the five-document Starter Edition allowance.</li>
-        <li>Before recording live business activity, navigate to <strong>Vault &amp; Tax &rarr; Erase All Local Data</strong> to clear the sample dataset, then specify company branding and tax defaults under <strong>Business Profile &amp; PDF Branding</strong>.</li>
+        <li>On initial launch, LedgerStudio populates a demonstration company (<em>Northstar Craft &amp; Field LLC</em>) containing 3 sample clients, 4 catalog items, 5 sample documents (<code>EST-1001</code> and <code>INV-1001</code> through <code>INV-1004</code>), 4 expenses, 3 mileage entries, and 2 unbilled time logs so users can inspect charts, calculations, and PDF output immediately.</li>
+        <li><strong>Starter Allowance Exclusion:</strong> Sample demonstration records do <strong>not</strong> count toward the 5-document Starter Edition allowance (<code>0/5 free user documents used</code>).</li>
+        <li><strong>Workspace Data &amp; Offline Privacy Controls:</strong> Under <strong>Vault &amp; Tax &rarr; Workspace Data &amp; Offline Privacy</strong>, four management controls are provided: <strong>Offline Privacy Guarantee</strong> (displays the on-device data verification notice), <strong>Online Privacy Policy</strong> (opens the privacy policy), <strong>Reset Sample Demo Data</strong> (re-populates the evaluation dataset), and <strong>Erase All Local Data</strong> (permanently clears all sample and local database tables cleanly without re-seeding on subsequent launches).</li>
+      </ul>
+
+      <h3>Business Profile &amp; PDF Branding (18 Configurable Settings)</h3>
+      <p>
+        Under <strong>Vault &amp; Tax &rarr; Business Profile &amp; PDF Branding</strong>, configure company details, financial defaults, numbering prefixes, and PDF accent styling, then select <strong>Save Business Profile</strong>:
+      </p>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Setting Field</th>
+            <th>Default &amp; Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>Identity &amp; Contact</th><td><code>Business Name</code> (defaults to <code>LedgerStudio</code>), <code>Owner / Contact Name</code>, <code>Tagline / License #</code> (default <code>Licensed &amp; Insured Field Services</code>), <code>Business Email</code>, <code>Phone</code>, <code>Business Address</code>, and <code>Tax ID / EIN</code>.</td></tr>
+          <tr><th>Regional Units &amp; Rates</th><td><code>Currency ($)</code> (default <code>$</code>), <code>Distance Unit (mi/km)</code> (default <code>mi</code>), <code>Tax %</code> (default <code>8.25</code>), <code>Hourly $</code> (default <code>95.00</code>), <code>Mileage $</code> (default <code>0.70</code>), and <code>Reserve %</code> (default <code>25</code>).</td></tr>
+          <tr><th>Document Numbering &amp; Accent</th><td><code>Invoice Prefix</code> (default <code>INV</code>, auto-uppercased), <code>Quote Prefix</code> (default <code>EST</code>, auto-uppercased), and <code>PDF Hex (#0F766E)</code> (validated six-digit hex accent color applied to PDF header bars and total callout boxes; branding uses structured typography and accent color without external image uploads).</td></tr>
+          <tr><th>Default Document Copy</th><td><code>Default Payment Terms</code> (default <code>Payment due within 14 days via ACH, check, or card.</code>) and <code>Default Invoice / Quote Notes</code> (default <code>Thank you for your business. All work guaranteed.</code>).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="dashboard">
+      <h2>2. Executive Dashboard, KPIs &amp; Visual Cashflow Analytics</h2>
+      <p>
+        The <strong>Dashboard</strong> tab consolidates current cashflow performance, open receivables, unbilled field labor, and active quotations at a glance (supporting pull-to-refresh on touch devices).
+      </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/ledgerstudio-dashboard.png" alt="LedgerStudio Dashboard view showing executive header, KPI cards, 6-month cashflow chart, receivables donut chart, and recent documents" />
+        <figcaption>LedgerStudio Dashboard — Executive header banner, four real-time KPI cards, 6-Month Cashflow &amp; Net Profit chart, Receivables Health ring chart, and Recent Quotes &amp; Invoices.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Executive Header Banner:</strong> Displays your active <code>Business Name</code>, tier indicator (<code>STARTER TIER</code> or <code>PRO LICENSE</code>, tappable to open licensing details), Starter document allowance counter, and quick actions (<strong>+ New Invoice</strong> and <strong>+ New Quote</strong>).</li>
+        <li><strong>Key Performance Indicator Grid:</strong>
+          <ul>
+            <li><strong>COLLECTED MTD:</strong> Cash payments received within the current calendar month.</li>
+            <li><strong>NET PROFIT YTD:</strong> Year-to-date cash collected minus deductible expenses and mileage deductions, accompanied by the computed <strong>Est. tax reserve</strong>.</li>
+            <li><strong>OPEN RECEIVABLES:</strong> Unpaid invoice balances across issued invoices, with past-due invoice count highlighted when overdue.</li>
+            <li><strong>UNBILLED TIME:</strong> Total dollar value and hour count of logged job sessions not yet assigned to an invoice.</li>
+          </ul>
+        </li>
+        <li><strong>6-Month Cashflow &amp; Net Profit Chart:</strong> Plots monthly <strong>Revenue</strong> bars, <strong>Costs</strong> bars (direct expenses plus mileage deductions), and a <strong>Profit</strong> trendline across the trailing six months.</li>
+        <li><strong>Receivables Health Donut Chart:</strong> Displays total invoice volume alongside proportional <strong>Paid</strong>, <strong>Open</strong>, and <strong>Overdue</strong> balances.</li>
+        <li><strong>Recent Quotes &amp; Invoices:</strong> Lists the six most recent documents with status pills, outstanding balances, and the active <strong>Quote Pipeline</strong> value. Selecting any row opens the document detail view.</li>
       </ul>
     </section>
 
-    <section class="section-card">
-      <h2>2. Executive Cashflow Dashboard &amp; Tax Reserve</h2>
+    <section class="section-card" id="clients-catalog">
+      <h2>3. Client CRM &amp; Reusable Services/Rate Catalog (<code>Clients</code> Tab)</h2>
       <p>
-        The primary Dashboard consolidates <strong>Collected Year-to-Date Revenue</strong>, <strong>Net Operating Profit</strong>, configurable <strong>Estimated Tax Reserve</strong> (managed under <em>Vault &amp; Tax</em>), <strong>Net Income After Tax Reserve</strong>, open versus overdue receivables, and a rolling six-month revenue-versus-expense breakdown.
+        The <strong>Clients &amp; Catalog</strong> view switches cleanly between two segmented workspaces: <strong>Clients CRM</strong> and <strong>Services &amp; Catalog</strong>.
       </p>
-    </section>
 
-    <section class="section-card">
-      <h2>3. Quotations, Invoices, Remittances &amp; Digital Signatures</h2>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/ledgerstudio-clients.png" alt="LedgerStudio Clients and Catalog screen showing Clients CRM form and saved client roster" />
+        <figcaption>Clients &amp; Catalog — Clients CRM form for maintaining client contact records alongside the Saved Clients directory with quick Edit and Delete actions.</figcaption>
+      </figure>
+
       <ul>
-        <li><strong>Quotation &amp; Invoice Authoring:</strong> Define itemized line entries, unit quantities, unit rates, tax percentages, flat or percentage discounts, and payment terms.</li>
-        <li><strong>Single-Step Quote-to-Invoice Conversion:</strong> Convert an approved quotation into an invoice while retaining all line items without consuming an additional Starter Edition document slot.</li>
-        <li><strong>Payment Recording:</strong> Log partial deposits or final remittances across cash, check, ACH, card, or wire transfer methods; outstanding balances and settlement states update automatically.</li>
-        <li><strong>On-Device Client Signature Capture (Pro Edition):</strong> Collect client signatures via touchscreen or pointer directly on the document detail view for vector embedding within exported PDFs.</li>
+        <li><strong>Clients CRM:</strong> Create or update client profiles with <code>Contact Name *</code>, <code>Company Name</code>, <code>Email</code>, <code>Phone</code>, <code>Billing Address</code>, and <code>Client Notes</code> via <strong>Add Client</strong> (or <strong>Update Client</strong> while editing) and <strong>Clear</strong>. Saved records appear below with monogram avatars, <strong>Edit</strong>, and <strong>Del</strong> controls.</li>
+        <li><strong>Historical Snapshot Integrity:</strong> When a quotation or invoice is saved, LedgerStudio snapshots the client's name, company, email, phone, and billing address directly onto the document so historical financial records remain intact even if a CRM entry is later updated or deleted.</li>
+        <li><strong>Services &amp; Catalog:</strong> Maintain reusable line items with <code>Service / Item Name *</code>, <code>Category</code> (<code>Service</code>, <code>Material</code>, or <code>FlatRate</code>), <code>Scope Description</code>, <code>Unit (hr, ea, job)</code>, <code>Unit Price</code>, and <code>Subject to sales tax</code> for rapid insertion inside the Document Editor.</li>
       </ul>
     </section>
 
-    <section class="section-card">
-      <h2>4. Time Tracking, Deductible Expenses &amp; Mileage Ledger</h2>
-      <ul>
-        <li><strong>Billable Job Timer:</strong> Start and stop active work sessions, record billable durations at the configured hourly rate, and transfer unbilled time entries directly onto draft or new invoices.</li>
-        <li><strong>Deductible Expenses &amp; Mileage:</strong> Categorize fuel, materials, equipment, software, and subcontractor outlays alongside business mileage logs (<code>mi</code> or <code>km</code>) to compute operating profitability and tax summaries.</li>
-      </ul>
-    </section>
-
-    <section class="section-card" id="vault">
-      <h2>5. Cryptographic Backup &amp; Cross-Device Migration (<code>.lsvault</code>)</h2>
+    <section class="section-card" id="quotes-invoices">
+      <h2>4. Authoring &amp; Managing Quotes and Invoices (<code>Invoices</code> Tab &amp; Editor)</h2>
       <p>
-        Because LedgerStudio maintains zero cloud infrastructure, portable <code>.lsvault</code> archives (protected with <strong>PBKDF2-SHA256 at 100,000 iterations and AES-256-GCM authenticated encryption</strong>) enable secure local backups and cross-device migration between Android and Windows:
+        Open the <strong>Invoices</strong> tab (<strong>Quotes &amp; Invoices</strong>) to filter, search, create, and inspect quotations and invoices.
       </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/ledgerstudio-invoices.png" alt="LedgerStudio Quotes and Invoices view showing search bar, filter chips, status badges, and document list" />
+        <figcaption>Quotes &amp; Invoices — Real-time keyword search, five status filter chips (All, Invoices, Quotes, Overdue, Paid), sequential numbering, and balance summaries.</figcaption>
+      </figure>
+
+      <h3>Search, Filtering &amp; Automatic Numbering</h3>
+      <ul>
+        <li><strong>Search &amp; Filter Chips:</strong> Filter dynamically by document number, client name, company, or project scope using <code>Search by number, client, or project...</code>, and narrow results with <strong>All</strong>, <strong>Invoices</strong>, <strong>Quotes</strong>, <strong>Overdue</strong>, and <strong>Paid</strong> chips.</li>
+        <li><strong>Sequential Numbering:</strong> On initial save, documents receive sequential identifiers from your Business Profile counters (such as <code>INV-1001</code> and <code>EST-1001</code>).</li>
+      </ul>
+
+      <h3>Document Editor Cards (<code>New Invoice</code> / <code>New Quote / Estimate</code>)</h3>
       <ol>
-        <li>Open <strong>Vault &amp; Tax &rarr; AES-256-GCM Encrypted Vault (.lsvault)</strong>.</li>
-        <li>Provide a strong encryption passphrase (minimum of six characters) and select <strong>Export Encrypted Backup</strong>.</li>
-        <li>Transfer the resulting <code>.lsvault</code> file to the target device via USB, local network storage, or preferred file-sharing mechanism.</li>
-        <li>On the destination installation, supply the identical passphrase and select <strong>Restore .lsvault File</strong>.</li>
+        <li><strong>Client &amp; Document Setup:</strong> Select <code>Type</code> (<code>Quote</code> or <code>Invoice</code> on creation), optionally choose <code>Pick Saved Client</code> to auto-fill contact fields, specify <code>Project / Scope Title</code> (defaults to <code>General Services</code> if left blank), and set <code>Issue Date</code> and <code>Due / Valid Until</code> (automatically defaulting to +14 days for Invoices and +30 days for Quotes).</li>
+        <li><strong>Billable Line Items:</strong> New documents begin with a default <code>Field Service Labor</code> line at your configured hourly rate. Select <strong>+ Unbilled Hrs</strong> to import unbilled time sessions logged for the selected client, choose an entry from <strong>Quick-add from Saved Service Catalog...</strong> and click <strong>Add Item</strong>, or click <strong>+ Blank Line</strong>. Each line item specifies <code>Description</code>, <code>Qty</code>, <code>Unit</code>, <code>Rate</code>, and a <code>Taxable item</code> checkbox.</li>
+        <li><strong>Tax, Discounts &amp; Terms:</strong> Configure <code>Tax %</code>, <code>Discount %</code>, and <code>Discount Flat</code> (percentage and flat discounts may be combined; when a document mixes taxable and non-taxable items, discounts are pro-rated proportionally before computing sales tax), review <code>Payment Terms</code> and <code>Notes / Warranty Details</code>, toggle <code>Mark ready / sent (uncheck for Draft)</code>, verify the live totals preview, and select <strong>Save Quote / Invoice</strong>.</li>
       </ol>
     </section>
 
-    <section class="section-card">
-      <h2>6. Edition Comparison: Starter vs. LedgerStudio Pro</h2>
+    <section class="section-card" id="payments-signatures">
+      <h2>5. Document Lifecycle, Payments, Client Signatures &amp; Vector PDFs</h2>
+      <p>
+        Selecting any document opens the <strong>Document Detail</strong> view, providing billing summaries, payment tracking, quote conversion, client sign-off, and Letter-size (8.5 &times; 11 in) vector PDF export.
+      </p>
+
+      <ul>
+        <li><strong>Primary Document Actions:</strong> <strong>Export / Share PDF</strong> (generates a multi-page vector PDF and opens your OS share/save sheet), <strong>Edit Document</strong>, <strong>Convert Quote -&gt; Invoice</strong> (visible on quotes), and <strong>Delete</strong> (with confirmation prompt).</li>
+        <li><strong>Single-Step Quote-to-Invoice Conversion:</strong> Clicking <strong>Convert Quote -&gt; Invoice</strong> marks the source quotation as <code>Accepted</code>, creates a linked Invoice due in 14 days containing all line items, discounts, tax rates, notes, and any captured client signature, and <strong>does not consume an additional Starter Edition document slot</strong>.</li>
+        <li><strong>Recording Partial &amp; Final Payments:</strong> On invoices with an open balance, the <strong>Record Payment</strong> card pre-fills the remaining balance and accepts <code>Amount</code>, <code>Method</code> (<code>Card</code>, <code>BankTransfer</code>, <code>Cash</code>, <code>Check</code>, or <code>Other</code>), and an optional reference or check number. Partially paid invoices automatically transition from <code>PARTIALLYPAID</code> to <code>OVERDUE</code> if the due date passes while an unpaid balance remains. Recorded payments appear immediately in <strong>Payment History</strong>, and up to the three most recent payments print under <code>PAYMENT HISTORY</code> on exported Invoice PDFs.</li>
+        <li><strong>On-Device Client Signature Capture (Pro Edition):</strong> On both quotes and invoices, customers can sign directly on the <strong>Client Sign-Off &amp; Signature</strong> canvas via touchscreen, stylus, or mouse. Enter <code>Client Full Name</code> and select <strong>Save Signature to PDF</strong> (or <strong>Clear Pad</strong> to retry). Capturing a signature on a <code>Draft</code> or <code>Sent</code> quote automatically marks it <code>Accepted</code> and embeds vector signature strokes inside the exported PDF.</li>
+        <li><strong>PDF Footer Branding:</strong> Starter Edition PDFs include a standard LedgerStudio footer; LedgerStudio Pro generates white-label PDFs displaying your configured <code>Business Name</code> and document number.</li>
+      </ul>
+
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Status Condition</th>
+            <th>In-App UI Badge</th>
+            <th>Exported PDF Header Stamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>Saved as Draft</th><td><code>DRAFT</code></td><td><code>DRAFT</code></td></tr>
+          <tr><th>Issued / Ready for Client</th><td><code>SENT</code></td><td><code>SENT</code> (Quote) / <code>DUE</code> (Invoice)</td></tr>
+          <tr><th>Quote Signed or Converted</th><td><code>ACCEPTED</code></td><td><code>APPROVED</code></td></tr>
+          <tr><th>Partial Payment Recorded (Current)</th><td><code>PARTIALLYPAID</code></td><td><code>PARTIAL</code></td></tr>
+          <tr><th>Past Due Date with Open Balance</th><td><code>OVERDUE</code></td><td><code>OVERDUE</code></td></tr>
+          <tr><th>Balance Settled in Full</th><td><code>PAID</code></td><td><code>PAID</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="field-ops">
+      <h2>6. Field Operations: Live Job Stopwatch, Expenses &amp; Mileage (<code>Field Ops</code> Tab)</h2>
+      <p>
+        The <strong>Field Operations &amp; Deductions</strong> hub organizes day-to-day labor, vendor spending, and deductible travel across three sub-tabs: <strong>Billable Time</strong>, <strong>Expenses</strong>, and <strong>Mileage</strong>.
+      </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/ledgerstudio-fieldops.png" alt="LedgerStudio Field Ops view showing Live Job Stopwatch, client/rate fields, manual time logging, and unbilled time logs" />
+        <figcaption>Field Ops (Billable Time) — Live Job Stopwatch, manual duration entry, and unbilled time entries ready for one-tap import into client invoices.</figcaption>
+      </figure>
+
+      <ul>
+        <li><strong>Billable Time &amp; Two-Way Billing Sync:</strong> Start the <strong>LIVE JOB STOPWATCH</strong> via <strong>Start Timer</strong>; active timer state persists across tab navigation and application restarts until you select <strong>Stop &amp; Log Time</strong> (minimum logged session is 1.0 minute). You may also record completed sessions using <code>Manual minutes</code> and <strong>+ Log Manual Time</strong>. Importing unbilled logs onto an invoice marks those entries <code>BILLED</code> once the invoice is saved; importing onto a quote preserves their <code>UNBILLED</code> status, and removing the line item or deleting the invoice automatically reverts linked time entries back to <code>UNBILLED</code>.</li>
+        <li><strong>Expenses:</strong> Record outlays across ten tax-aligned categories (<code>Materials</code>, <code>Supplies</code>, <code>Tools &amp; Equipment</code>, <code>Subcontractors</code>, <code>Travel &amp; Meals</code>, <code>Software &amp; Licenses</code>, <code>Insurance</code>, <code>Marketing</code>, <code>Utilities &amp; Office</code>, and <code>Other</code>) with <code>Amount *</code>, <code>Vendor *</code>, date, description, optional client link, <code>Receipt # / Ref</code>, and a <code>Reimbursable by client</code> checkbox.</li>
+        <li><strong>Mileage:</strong> Log deductible trips using <code>Trip Purpose *</code>, <code>Start Location</code> (defaults to <code>Office</code>), <code>Destination</code> (defaults to <code>Job Site</code>), <code>Distance *</code>, <code>Rate / unit</code>, date, and optional client link. LedgerStudio computes each trip's deduction automatically as <code>Distance &times; Rate</code> in your configured <code>mi</code> or <code>km</code> unit.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="tax-reporting">
+      <h2>7. Profit &amp; Loss Reporting, Tax Reserve &amp; Accountant CSV Pack (<code>Vault &amp; Tax</code> Tab)</h2>
+      <p>
+        Under <strong>Vault &amp; Tax &rarr; Profit &amp; Loss + Tax Readiness</strong>, filter financial summaries across <code>ThisMonth</code>, <code>ThisQuarter</code>, <code>YearToDate</code>, or <code>AllTime</code>, inspect category expense totals, and generate accountant-ready deliverables.
+      </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/ledgerstudio-vault.png" alt="LedgerStudio Vault and Tax view showing Profit & Loss summary, P&L PDF/CSV export buttons, and AES-256-GCM Encrypted Vault backup controls" />
+        <figcaption>Vault &amp; Tax — Period-filtered Profit &amp; Loss summary, tax reserve calculation, Pro PDF/CSV export controls, and AES-256-GCM Encrypted Vault backup tools.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <strong>Cash-Basis Financial Formulas:</strong> <code>Gross Revenue Collected</code> sums actual cash payments received during the selected period. <code>Net Operating Profit</code> equals <code>Gross Revenue Collected &minus; (Direct Expenses + Mileage Deductions)</code>. When Net Operating Profit is positive, <code>Estimated Tax Reserve</code> is calculated at your configured reserve percentage (0%&ndash;60%), leaving <code>Safe-to-Spend Net Income = Net Operating Profit &minus; Estimated Tax Reserve</code>.
+      </div>
+
+      <p>
+        With <strong>LedgerStudio Pro</strong> active, export a formatted <strong>P&amp;L Tax PDF</strong> (<strong>Export P&amp;L Tax PDF</strong>) or any of four standalone UTF-8 CSV reports:
+      </p>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Export Action</th>
+            <th>Exported CSV Columns</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>Invoices CSV</th><td><code>DocumentNumber, Type, Status, IssueDate, DueDate, ClientName, ClientCompany, ProjectTitle, Subtotal, Discount, Tax, Total, AmountPaid, BalanceDue, SignedBy</code></td></tr>
+          <tr><th>Expenses CSV</th><td><code>Date, Category, Vendor, Description, Amount, ClientName, Reimbursable, ReceiptRef</code></td></tr>
+          <tr><th>Mileage CSV</th><td><code>Date, Purpose, StartLocation, EndLocation, Distance(mi|km), Rate, DeductionAmount, ClientName</code></td></tr>
+          <tr><th>Time CSV</th><td><code>Date, ClientName, ProjectName, TaskNotes, DurationMinutes, HourlyRate, BillableAmount, Billed</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="vault-backups">
+      <h2>8. Cryptographic Vault Backups &amp; Cross-Device Migration (<code>.lsvault</code>)</h2>
+      <p>
+        LedgerStudio stores records solely on your device, using portable <code>.lsvault</code> archives to safeguard backups or transfer an entire business ledger between Android and Windows without third-party cloud storage.
+      </p>
+      <ul>
+        <li><strong>Cryptographic Specification:</strong> Exports serialize all nine local database tables (business profile, clients, service catalog, quotes/invoices, line items, payments, time logs, expenses, and mileage), compress the payload with GZip, derive a 256-bit key from your passphrase via <strong>PBKDF2-HMAC-SHA256 (100,000 iterations, random 16-byte salt)</strong>, and encrypt using <strong>AES-256-GCM</strong> authenticated encryption (random 12-byte nonce and 16-byte authentication tag). Key material is cleared from memory immediately after processing.</li>
+        <li><strong>Exporting a Backup:</strong> Open <strong>Vault &amp; Tax &rarr; AES-256-GCM Encrypted Vault (.lsvault)</strong>, enter a passphrase of at least six characters, select <strong>Export Encrypted Backup</strong>, and save or share the generated <code>.lsvault</code> file via USB, local network storage, or preferred transfer tool.</li>
+        <li><strong>Restoring on a Destination Device:</strong> Enter the identical passphrase on the target Android or Windows installation and select <strong>Restore .lsvault File</strong>. LedgerStudio verifies the authentication tag, displays the document and client counts for confirmation, and atomically restores all records and relational links.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="editions">
+      <h2>9. Edition Comparison: Starter vs. LedgerStudio Pro</h2>
+      <p>
+        LedgerStudio Starter includes full operational tracking at zero cost. Upgrading to <strong>LedgerStudio Pro</strong> is a single one-time storefront license with zero monthly fees, verifiable offline on your device and restorable on new devices via <strong>Vault &amp; Tax &rarr; Pro Studio &rarr; Restore Store Purchase</strong>.
+      </p>
       <table class="meta-table">
         <thead>
           <tr>
             <th>Capability</th>
-            <th>Starter Edition</th>
-            <th>LedgerStudio Pro Edition</th>
+            <th>Starter Edition (Free)</th>
+            <th>LedgerStudio Pro Edition (One-Time)</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th>Quotes &amp; Invoices</th>
-            <td>Up to 5 user-created documents</td>
-            <td><strong>Unlimited documents</strong></td>
-          </tr>
-          <tr>
-            <th>PDF Generation</th>
-            <td>Standard LedgerStudio PDF layout</td>
-            <td><strong>White-label branded vector PDF</strong></td>
-          </tr>
-          <tr>
-            <th>Client Signatures</th>
-            <td>Not included</td>
-            <td><strong>On-device touchscreen &amp; pointer capture</strong></td>
-          </tr>
-          <tr>
-            <th>Accounting &amp; Tax Exports</th>
-            <td>In-app Profit &amp; Loss summary</td>
-            <td><strong>P&amp;L Tax PDF and CSV export pack (Invoices, Expenses, Mileage, Time)</strong></td>
-          </tr>
-          <tr>
-            <th>Encrypted Vault Backup</th>
-            <td>Local on-device SQLite storage</td>
-            <td><strong>AES-256-GCM <code>.lsvault</code> export &amp; restore</strong></td>
-          </tr>
+          <tr><th>Quotes &amp; Invoices</th><td>Up to 5 user-created documents (sample records and quote-to-invoice conversions excluded)</td><td><strong>Unlimited quotations &amp; invoices</strong></td></tr>
+          <tr><th>PDF Generation</th><td>Standard LedgerStudio Letter-size vector PDF</td><td><strong>White-label branded vector PDF</strong></td></tr>
+          <tr><th>Client Signatures</th><td>Not included</td><td><strong>On-device touch, stylus &amp; pointer signature capture embedded in PDFs</strong></td></tr>
+          <tr><th>Accounting &amp; Tax Exports</th><td>On-screen Profit &amp; Loss summary</td><td><strong>P&amp;L Tax PDF and 4-file Accountant CSV pack</strong></td></tr>
+          <tr><th>Cross-Device Migration</th><td>Local device database storage</td><td><strong>PBKDF2 + AES-256-GCM <code>.lsvault</code> encrypted export &amp; restore</strong></td></tr>
+          <tr><th>CRM, Timer, Expenses &amp; Mileage</th><td>Included in full</td><td><strong>Included in full</strong></td></tr>
         </tbody>
       </table>
+
+      <div class="link-strip">
+        <a class="primary-link" href="support.html">Support &amp; FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="../index.html">Documentation Hub</a>
+      </div>
     </section>
   </main>
 

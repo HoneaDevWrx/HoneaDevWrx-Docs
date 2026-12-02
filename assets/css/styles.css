@@ -271,7 +271,14 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 20px;
-  margin: 24px 0;
+  margin: 24px 0 8px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
 }
 
 .card,
@@ -293,6 +300,33 @@ a:hover {
   color: var(--heading);
 }
 
+.pillar-card {
+  background: rgba(16, 24, 46, 0.92);
+  border-top: 3px solid var(--blue);
+}
+
+.pillar-card.purple {
+  border-top-color: var(--purple);
+}
+
+.subcard {
+  background: rgba(22, 33, 62, 0.52);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px;
+}
+
+.subcard h3,
+.subcard h4 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--sky);
+}
+
+.subcard p {
+  margin-bottom: 0;
+}
+
 .section-card {
   padding: 28px;
   margin-bottom: 22px;
@@ -312,6 +346,31 @@ a:hover {
 
 .section-card h3 {
   color: var(--purple-light);
+}
+
+.screenshot-figure {
+  margin: 22px 0;
+  padding: 12px;
+  background: #080d1b;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.55);
+}
+
+.screenshot-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  border: 1px solid rgba(46, 66, 114, 0.55);
+}
+
+.screenshot-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
 }
 
 .callout {
@@ -363,6 +422,10 @@ a:hover {
 
 .meta-table td {
   color: var(--text);
+}
+
+.meta-table td code {
+  overflow-wrap: anywhere;
 }
 
 .meta-table tbody tr:hover {
@@ -603,6 +666,21 @@ kbd {
   border-radius: 5px;
 }
 
+@media (max-width: 680px) {
+  .topbar-inner {
+    padding: 12px 16px;
+  }
+
+  .section-card,
+  .app-catalog-card {
+    padding: 20px;
+  }
+
+  .meta-table tbody th {
+    width: 140px;
+  }
+}
+
 @media print {
   .topbar,
   .btn-row,
@@ -613,7 +691,10 @@ kbd {
   body,
   .section-card,
   .card,
-  .app-catalog-card {
+  .pillar-card,
+  .subcard,
+  .app-catalog-card,
+  .screenshot-figure {
     background: #ffffff !important;
     color: #0f172a !important;
     border-color: #cbd5e1 !important;
@@ -627,8 +708,11 @@ kbd {
   .section-card h1,
   .section-card h2,
   .section-card h3,
+  .subcard h3,
+  .subcard h4,
   .meta-table th,
-  .meta-table td {
+  .meta-table td,
+  .screenshot-figure figcaption {
     color: #0f172a !important;
     background: transparent !important;
   }

@@ -39,7 +39,17 @@
 
       <h2>Chaining <code>vcpkg</code> and Conan Toolchains Simultaneously</h2>
       <p>
-        Open <strong>Environment &amp; Toolchain &rarr; CMake Presets &amp; Inheritance</strong> (or <strong>Build &amp; Toolchain &rarr; Presets &amp; Inheritance...</strong>), select the target preset, and choose <strong>Both: vcpkg + Conan Chained</strong>. CMakeVis assigns <code>toolchainFile</code> to the vcpkg toolchain script and sets <code>VCPKG_CHAINLOAD_TOOLCHAIN_FILE</code> to Conan's generated <code>conan_toolchain.cmake</code>.
+        Open <strong>Environment &amp; Toolchain &rarr; CMake Presets &amp; Inheritance</strong> (or <strong>Build &amp; Toolchain &rarr; Presets &amp; Inheritance...</strong>), select the target preset, and choose <strong>Both: vcpkg + Conan Chained</strong>. CMakeVis assigns <code>toolchainFile</code> to the vcpkg toolchain script and sets <code>VCPKG_CHAINLOAD_TOOLCHAIN_FILE</code> to Conan's generated <code>conan_toolchain.cmake</code>, automatically running <code>conan install</code> prior to CMake configuration.
+      </p>
+
+      <h2>Preserving Hand-Authored <code>CMakeLists.txt</code> Files During Export</h2>
+      <p>
+        On repositories loaded from disk, <strong>Export Per-Subproject</strong> and <strong>Scoped Export</strong> avoid overwriting custom CMake logic. Modified <code>option(...)</code> and <code>set(...)</code> declarations are patched in place, while newly added files, target overrides, and new targets are written inside delimited <code># BEGIN CMAKEVIS OVERRIDES</code> &hellip; <code># END CMAKEVIS OVERRIDES</code> sections. If you prefer a unified single-file script generated directly from the visual model, switch the Export Mode selector to <strong>Export: Single Combined CMake</strong>.
+      </p>
+
+      <h2><code>Reset Properties to Defaults</code> vs. <code>Revert to Loaded CMake</code></h2>
+      <p>
+        Inside <strong>Target Properties &amp; Files</strong>, <strong>Reset Properties to Defaults</strong> resets C/C++ standards, custom properties, compile/link options, and precompiled headers to CMake defaults while preserving assigned source files and dependency links. <strong>Revert to Loaded CMake</strong> restores the target completely to the baseline snapshot captured when the repository was opened from disk.
       </p>
 
       <h2>Managing <code>OBJECT</code> Libraries Outside the Primary Dependency Canvas</h2>

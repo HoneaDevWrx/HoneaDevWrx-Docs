@@ -44,12 +44,22 @@
 
       <h2>Passphrase Recovery Policy for Encrypted <code>.lsvault</code> Archives</h2>
       <p>
-        HoneaDevWrx cannot recover or reset forgotten vault passphrases. Backup archives are encrypted locally using PBKDF2-SHA256 and AES-256-GCM with zero cloud key escrow. Users are advised to safeguard vault passphrases in a dedicated password manager.
+        HoneaDevWrx cannot recover or reset forgotten vault passphrases. Backup archives are encrypted locally using PBKDF2-HMAC-SHA256 (100,000 iterations) and AES-256-GCM with zero cloud key escrow. Users are advised to safeguard vault passphrases in a dedicated password manager.
       </p>
 
-      <h2>Sample Workspace Records and Starter Edition Limits</h2>
+      <h2>Starter Edition 5-Document Limit &amp; Quote Conversion Rules</h2>
       <p>
-        Demonstration records populated upon first launch, as well as approved quotations converted into invoices, are excluded from the five-document Starter Edition allowance.
+        Demonstration sample records populated on initial launch do <strong>not</strong> count toward the five-document Starter Edition allowance. Likewise, using <strong>Convert Quote -&gt; Invoice</strong> preserves the original quote slot and does not consume an additional Starter document allowance. Deleting a user-created quote or invoice immediately frees its slot.
+      </p>
+
+      <h2>How Unbilled Time Syncs with Quotes and Invoices</h2>
+      <p>
+        Importing billable sessions via <strong>+ Unbilled Hrs</strong> into an <strong>Invoice</strong> marks those time logs as <code>BILLED</code> once the invoice is saved. Importing hours into a <strong>Quote</strong> keeps those sessions <code>UNBILLED</code> until invoiced. If a linked line item is removed from an invoice or the invoice itself is deleted, LedgerStudio automatically reverts the linked time entries back to <code>UNBILLED</code>.
+      </p>
+
+      <h2>How Cash-Basis Revenue &amp; Estimated Tax Reserve Work</h2>
+      <p>
+        Dashboard and Profit &amp; Loss revenue totals are calculated on a cash basis from recorded payment dates during the selected period rather than unpaid invoice issue dates. Deductible direct expenses and business mileage deductions are subtracted to determine Net Operating Profit, and your configured Reserve % is applied whenever Net Operating Profit is positive.
       </p>
     </section>
   </main>

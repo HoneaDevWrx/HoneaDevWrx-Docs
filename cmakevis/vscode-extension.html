@@ -151,7 +151,7 @@ code --install-extension cmakevis-vscode-0.1.0.vsix</code></pre>
           <tr>
             <td><code>cmakevis.autoSyncCMakeTools</code></td>
             <td><code>boolean</code> (<code>true</code>)</td>
-            <td>Monitors <code>**/CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>CMakeUserPresets.json</code>, and <code>vcpkg.json</code> and triggers <code>cmake.configure</code> automatically when CMake Tools is active.</td>
+            <td>Monitors <code>**/CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>CMakeUserPresets.json</code>, and <code>vcpkg.json</code> and triggers <code>cmake.configure</code> automatically when CMake Tools is active (debounced at 600ms).</td>
           </tr>
         </tbody>
       </table>
@@ -193,11 +193,11 @@ code --install-extension cmakevis-vscode-0.1.0.vsix</code></pre>
           </tr>
           <tr>
             <td><code>--self-test</code></td>
-            <td>Executes an automated headless verification cycle across workspace tabs and exits.</td>
+            <td>Executes an automated headless verification cycle across all six workspace tabs and exits.</td>
           </tr>
           <tr>
-            <td><code>--screenshot &lt;png&gt;</code></td>
-            <td>Writes a rendered PNG snapshot of the dependency graph during <code>--self-test</code> execution.</td>
+            <td><code>--self-test --screenshot &lt;png&gt;</code></td>
+            <td>Pairs with <code>--self-test</code> to export a rendered 1400&times;900 PNG snapshot of the dependency graph canvas before exiting.</td>
           </tr>
         </tbody>
       </table>
