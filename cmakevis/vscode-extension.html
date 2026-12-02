@@ -4,17 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CMakeVis VS Code Extension Documentation — HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
-        <img src="../assets/images/cmakevis-icon.svg" alt="CMakeVis Logo" />
-        <span>HoneaDevWrx Docs</span>
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Documentation</span>
       </a>
       <nav class="nav-links">
-        <a href="../index.html">All Docs</a>
+        <a href="../index.html">Documentation Hub</a>
         <a href="index.html">CMakeVis Guide</a>
         <a class="active" href="vscode-extension.html">VS Code Extension</a>
         <a href="support.html">Support &amp; CLI</a>
@@ -26,27 +27,27 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">VS Code Extension &bull; cmakevis.cmakevis-vscode</span>
-        <h1>Synchronize CMakeVis with VS Code &amp; CMake Tools.</h1>
+        <span class="badge">Developer Tools &bull; Visual Studio Code Integration</span>
+        <h1>Synchronize CMakeVis with Visual Studio Code &amp; CMake Tools</h1>
         <p>
-          Open CMake repositories and subprojects directly from VS Code Explorer, Editor Title bars, or the Status Bar with automatic <code>ms-vscode.cmake-tools</code> configure preset handoff and live change watching.
+          Launch CMake repositories and subprojects directly from the VS Code Explorer, Editor Title bars, or Status Bar with automatic <code>ms-vscode.cmake-tools</code> configure preset handoff and workspace change monitoring.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#install">Install &amp; Run Extension</a>
+          <a class="btn btn-primary" href="#install">Installation &amp; Packaging</a>
           <a class="btn btn-outline" href="#commands">Commands &amp; Settings</a>
         </div>
       </div>
       <div>
-        <img class="hero-img" src="../assets/images/cmakevis-feature.svg" alt="CMakeVis and VS Code Integration" />
+        <img class="hero-img" src="../assets/images/cmakevis-feature.svg" alt="CMakeVis and Visual Studio Code Integration" />
       </div>
     </div>
   </section>
 
   <main class="container">
     <section class="section-card">
-      <h2>Quick Contents</h2>
+      <h2>Contents</h2>
       <div class="doc-toc">
-        <a href="#features">1. Extension Features</a>
+        <a href="#features">1. Extension Capabilities</a>
         <a href="#install">2. Installation &amp; Packaging (.vsix)</a>
         <a href="#commands">3. Command Palette Reference</a>
         <a href="#settings">4. Configuration Settings</a>
@@ -56,58 +57,103 @@
     </section>
 
     <section class="section-card" id="features">
-      <h2>1. Companion Extension Features</h2>
+      <h2>1. Companion Extension Capabilities</h2>
       <ul>
-        <li><strong>Status Bar Shortcut:</strong> Displays <code>CMakeVis (&lt;activePreset&gt;)</code> in the bottom-left VS Code status bar whenever the workspace contains <code>CMakeLists.txt</code> or <code>CMakePresets.json</code>.</li>
-        <li><strong>CMake Tools Preset Integration:</strong> Reads the active configure preset from <code>ms-vscode.cmake-tools</code> (<code>cmake.activeConfigurePresetName</code> / <code>cmake.configurePreset</code>) and launches CMakeVis with <code>--open &lt;folder&gt; --preset &lt;activePreset&gt;</code>.</li>
-        <li><strong>Editor Title Bar Action:</strong> Shows a one-click CMakeVis launch icon whenever editing <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>CMakeUserPresets.json</code>, or <code>vcpkg.json</code>.</li>
-        <li><strong>Explorer Context Menu:</strong> Right-click any subproject folder, <code>CMakeLists.txt</code>, or <code>CMakePresets.json</code> in the VS Code file tree to launch <strong>CMakeVis: Open Folder / Subproject in CMakeVis</strong>.</li>
-        <li><strong>Preset Quick Pick Launcher:</strong> Parse non-hidden configure presets from <code>CMakePresets.json</code> / <code>CMakeUserPresets.json</code> (including <code>&quot;include&quot;</code> files), switch CMake Tools to your selection, and open CMakeVis to that preset.</li>
+        <li><strong>Status Bar Shortcut:</strong> Displays <code>CMakeVis (&lt;activePreset&gt;)</code> in the lower-left VS Code status bar whenever the active workspace contains <code>CMakeLists.txt</code> or <code>CMakePresets.json</code>.</li>
+        <li><strong>CMake Tools Preset Synchronization:</strong> Queries <code>ms-vscode.cmake-tools</code> for the active configure preset (<code>cmake.activeConfigurePresetName</code> / <code>cmake.configurePreset</code>) and launches CMakeVis with <code>--open &lt;folder&gt; --preset &lt;activePreset&gt;</code>.</li>
+        <li><strong>Editor Title Bar Action:</strong> Displays a CMakeVis launch control in the editor title bar when inspecting <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>CMakeUserPresets.json</code>, or <code>vcpkg.json</code>.</li>
+        <li><strong>Explorer Context Menu:</strong> Right-click any subproject folder, <code>CMakeLists.txt</code>, or <code>CMakePresets.json</code> in the VS Code Explorer and select <strong>CMakeVis: Open Folder / Subproject in CMakeVis</strong>.</li>
+        <li><strong>Interactive Preset Picker:</strong> Parses non-hidden configure presets from <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> (including <code>&quot;include&quot;</code> files), switches CMake Tools to the selected preset, and opens CMakeVis directly to that preset.</li>
       </ul>
     </section>
 
     <section class="section-card" id="install">
       <h2>2. Installation, Packaging &amp; Executable Discovery</h2>
       <h3>Option A: Package &amp; Install Locally (<code>.vsix</code>)</h3>
-      <p>From the <code>vscode-extension/</code> folder inside the <a href="https://github.com/johonea4/CMakeVis">CMakeVis repository</a>:</p>
+      <p>From the <code>vscode-extension/</code> directory of the CMakeVis distribution:</p>
       <pre><code>cd vscode-extension
 npx @vscode/vsce package
 code --install-extension cmakevis-vscode-0.1.0.vsix</code></pre>
-      <p>Or install via VS Code UI: <strong>Extensions (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) &rarr; <code>...</code> &rarr; Install from VSIX...</strong></p>
+      <p>Alternatively, install through the Visual Studio Code interface: <strong>Extensions (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) &rarr; <code>...</code> &rarr; Install from VSIX...</strong></p>
 
       <h3>Option B: Run in Extension Development Host (<kbd>F5</kbd>)</h3>
       <p>
-        Open the CMakeVis repository in VS Code, select <strong>CMakeVis VS Code Extension: Launch Extension Host</strong> in <strong>Run and Debug</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and press <kbd>F5</kbd>.
+        Open the CMakeVis workspace in Visual Studio Code, select <strong>CMakeVis VS Code Extension: Launch Extension Host</strong> in <strong>Run and Debug</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and press <kbd>F5</kbd>.
       </p>
 
-      <h3>Binary Discovery Order</h3>
+      <h3>Executable Discovery Order</h3>
       <ol>
-        <li>User setting <code>cmakevis.executablePath</code> (if non-empty and valid on disk).</li>
-        <li>Workspace or sibling build output paths (<code>src/CMakeVis/bin/Release/.../CMakeVis.exe</code> on Windows, <code>src/CMakeVis.Linux/bin/.../CMakeVis.Linux</code> on Linux).</li>
-        <li>System <code>PATH</code> and standard install directories (<code>%LocalAppData%\Programs\CMakeVis\CMakeVis.exe</code>, <code>%ProgramFiles%\CMakeVis\CMakeVis.exe</code>, <code>/usr/bin/cmakevis</code>).</li>
+        <li>User setting <code>cmakevis.executablePath</code> (when non-empty and pointing to a valid executable on disk).</li>
+        <li>Workspace or sibling build output directories (<code>src/CMakeVis/bin/Release/.../CMakeVis.exe</code> on Windows, <code>src/CMakeVis.Linux/bin/.../CMakeVis.Linux</code> on Linux).</li>
+        <li>System <code>PATH</code> and standard installation directories (<code>%LocalAppData%\Programs\CMakeVis\CMakeVis.exe</code>, <code>%ProgramFiles%\CMakeVis\CMakeVis.exe</code>, <code>/usr/bin/cmakevis</code>).</li>
       </ol>
       <p>
-        If CMakeVis is not found automatically on first launch, the extension opens a native file picker and persists your selection to global <code>cmakevis.executablePath</code>.
+        If the CMakeVis binary cannot be resolved automatically on initial invocation, the extension prompts with a native file selector and persists the selected path to global <code>cmakevis.executablePath</code>.
       </p>
     </section>
 
     <section class="section-card" id="commands">
       <h2>3. Command Palette Reference</h2>
       <table class="meta-table">
-        <tr><th>Command ID</th><td><strong>Title &amp; Purpose</strong></td></tr>
-        <tr><th><code>cmakevis.openDesigner</code></th><td><strong>CMakeVis: Open Visual CMake Designer</strong> &mdash; Opens the nearest root CMake workspace in CMakeVis with the active CMake Tools configure preset.</td></tr>
-        <tr><th><code>cmakevis.openFolderInCMakeVis</code></th><td><strong>CMakeVis: Open Folder / Subproject in CMakeVis</strong> &mdash; Opens the right-clicked folder or <code>CMakeLists.txt</code> directory in CMakeVis.</td></tr>
-        <tr><th><code>cmakevis.selectPresetAndOpen</code></th><td><strong>CMakeVis: Pick CMake Preset &amp; Open Designer</strong> &mdash; Displays non-hidden presets from <code>CMakePresets.json</code> / <code>CMakeUserPresets.json</code>, applies it in CMake Tools, and launches CMakeVis.</td></tr>
-        <tr><th><code>cmakevis.syncCMakeTools</code></th><td><strong>CMakeVis: Refresh CMake Tools from CMakeVis Changes</strong> &mdash; Updates the status bar preset badge and runs <code>cmake.configure</code> in CMake Tools.</td></tr>
+        <thead>
+          <tr>
+            <th>Command Identifier</th>
+            <th>Command Title</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>cmakevis.openDesigner</code></td>
+            <td><strong>CMakeVis: Open Visual CMake Designer</strong></td>
+            <td>Opens the nearest root CMake workspace in CMakeVis using the active CMake Tools configure preset.</td>
+          </tr>
+          <tr>
+            <td><code>cmakevis.openFolderInCMakeVis</code></td>
+            <td><strong>CMakeVis: Open Folder / Subproject in CMakeVis</strong></td>
+            <td>Opens the selected folder or <code>CMakeLists.txt</code> parent directory in CMakeVis.</td>
+          </tr>
+          <tr>
+            <td><code>cmakevis.selectPresetAndOpen</code></td>
+            <td><strong>CMakeVis: Pick CMake Preset &amp; Open Designer</strong></td>
+            <td>Lists non-hidden configure presets from <code>CMakePresets.json</code> / <code>CMakeUserPresets.json</code>, applies the selection in CMake Tools, and launches CMakeVis.</td>
+          </tr>
+          <tr>
+            <td><code>cmakevis.syncCMakeTools</code></td>
+            <td><strong>CMakeVis: Refresh CMake Tools from CMakeVis Changes</strong></td>
+            <td>Updates the status bar preset badge and invokes <code>cmake.configure</code> within VS Code CMake Tools.</td>
+          </tr>
+        </tbody>
       </table>
     </section>
 
     <section class="section-card" id="settings">
-      <h2>4. Extension Settings</h2>
+      <h2>4. Configuration Settings</h2>
       <table class="meta-table">
-        <tr><th><code>cmakevis.executablePath</code></th><td><code>string</code> (default <code>&quot;&quot;</code>) &mdash; Explicit path to <code>CMakeVis.exe</code> (Windows) or <code>CMakeVis</code> / <code>CMakeVis.Linux</code> (Linux).</td></tr>
-        <tr><th><code>cmakevis.passActiveCMakeToolsPreset</code></th><td><code>boolean</code> (default <code>true</code>) &mdash; Automatically forwards <code>--preset &lt;name&gt;</code> from VS Code CMake Tools when launching CMakeVis.</td></tr>
-        <tr><th><code>cmakevis.autoSyncCMakeTools</code></th><td><code>boolean</code> (default <code>true</code>) &mdash; Watches <code>**/CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>CMakeUserPresets.json</code>, and <code>vcpkg.json</code> and automatically triggers <code>cmake.configure</code> when CMake Tools is active.</td></tr>
+        <thead>
+          <tr>
+            <th>Setting Key</th>
+            <th>Type &amp; Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>cmakevis.executablePath</code></td>
+            <td><code>string</code> (<code>&quot;&quot;</code>)</td>
+            <td>Explicit filesystem path to <code>CMakeVis.exe</code> (Windows) or <code>CMakeVis</code> / <code>CMakeVis.Linux</code> (Linux).</td>
+          </tr>
+          <tr>
+            <td><code>cmakevis.passActiveCMakeToolsPreset</code></td>
+            <td><code>boolean</code> (<code>true</code>)</td>
+            <td>Forwards <code>--preset &lt;name&gt;</code> from VS Code CMake Tools when launching CMakeVis.</td>
+          </tr>
+          <tr>
+            <td><code>cmakevis.autoSyncCMakeTools</code></td>
+            <td><code>boolean</code> (<code>true</code>)</td>
+            <td>Monitors <code>**/CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>CMakeUserPresets.json</code>, and <code>vcpkg.json</code> and triggers <code>cmake.configure</code> automatically when CMake Tools is active.</td>
+          </tr>
+        </tbody>
       </table>
       <pre><code>{
   "cmakevis.executablePath": "C:\\Program Files\\CMakeVis\\CMakeVis.exe",
@@ -117,31 +163,51 @@ code --install-extension cmakevis-vscode-0.1.0.vsix</code></pre>
     </section>
 
     <section class="section-card" id="bidirectional">
-      <h2>5. Bi-Directional CMakeVis &harr; VS Code Workflow</h2>
+      <h2>5. Bi-Directional CMakeVis &harr; Visual Studio Code Workflow</h2>
       <ol>
-        <li>Start in VS Code with <strong>CMake Tools</strong> set to e.g. <code>windows-clang-debug</code>.</li>
-        <li>Click <strong>CMakeVis (windows-clang-debug)</strong> in the status bar &mdash; CMakeVis opens your repository with <code>windows-clang-debug</code> pre-selected in the Preset Designer and top Build ribbon.</li>
-        <li>Visually add targets, wire dependencies, adjust flag tokens, or customize preset inheritance and click <strong>Export CMake</strong> or <strong>Save Presets</strong>.</li>
-        <li>The extension detects updated <code>CMakeLists.txt</code> or <code>CMakePresets.json</code> files on disk (debounced) and automatically refreshes VS Code CMake Tools.</li>
-        <li>From any compiler error in CMakeVis's <strong>Diagnostics</strong> drawer or any source file in <strong>Target Information</strong>, click <strong>VS Code</strong> to jump straight back to the exact line in VS Code via <code>code -g file:line</code>.</li>
+        <li>Open a repository in Visual Studio Code with <strong>CMake Tools</strong> set to a configure preset such as <code>windows-clang-debug</code>.</li>
+        <li>Select <strong>CMakeVis (windows-clang-debug)</strong> in the status bar to launch CMakeVis with <code>windows-clang-debug</code> pre-selected in the Preset Designer and Build ribbon.</li>
+        <li>Modify targets, wire library dependencies, adjust compiler flag tokens, or refine preset inheritance, then select <strong>Export CMake</strong> or <strong>Save Presets</strong>.</li>
+        <li>The companion extension detects updated <code>CMakeLists.txt</code> or <code>CMakePresets.json</code> files on disk (debounced) and automatically refreshes VS Code CMake Tools.</li>
+        <li>From any compiler entry in CMakeVis's <strong>Diagnostics</strong> drawer or any file listed in <strong>Target Information</strong>, select <strong>VS Code</strong> to jump directly to the exact source location via <code>code -g file:line</code>.</li>
       </ol>
     </section>
 
     <section class="section-card" id="cli">
       <h2>6. CMakeVis CLI Reference</h2>
       <table class="meta-table">
-        <tr><th><code>--open &lt;path&gt;</code></th><td>Loads the target CMake directory at startup instead of the blank canvas.</td></tr>
-        <tr><th><code>--preset &lt;name&gt;</code></th><td>Activates the specified configure preset after opening the workspace.</td></tr>
-        <tr><th><code>--self-test</code></th><td>Runs an automated headless UI smoke test cycle through workspace tabs and exits.</td></tr>
-        <tr><th><code>--screenshot &lt;png&gt;</code></th><td>Exports a rendered PNG screenshot of the dependency graph during <code>--self-test</code>.</td></tr>
+        <thead>
+          <tr>
+            <th>Flag</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--open &lt;path&gt;</code></td>
+            <td>Loads the specified CMake workspace directory at startup in place of the empty canvas.</td>
+          </tr>
+          <tr>
+            <td><code>--preset &lt;name&gt;</code></td>
+            <td>Activates the designated configure preset immediately after loading the workspace.</td>
+          </tr>
+          <tr>
+            <td><code>--self-test</code></td>
+            <td>Executes an automated headless verification cycle across workspace tabs and exits.</td>
+          </tr>
+          <tr>
+            <td><code>--screenshot &lt;png&gt;</code></td>
+            <td>Writes a rendered PNG snapshot of the dependency graph during <code>--self-test</code> execution.</td>
+          </tr>
+        </tbody>
       </table>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>&copy; 2026 HoneaDevWrx &middot; Developer Tools</span>
-      <span><a href="../index.html">All Docs</a> &middot; <a href="index.html">CMakeVis Guide</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a></span>
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">CMakeVis Guide</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
     </div>
   </footer>
 </body>

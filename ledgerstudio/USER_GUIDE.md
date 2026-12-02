@@ -1,15 +1,31 @@
 # LedgerStudio User Guide — HoneaDevWrx
 
-**LedgerStudio** is a 100% offline business, invoicing, time tracking, expense, mileage, and encrypted tax backup studio for **Android** (`com.honeadevwrx.ledgerstudio`) and **Windows 10/11** (`34743JMHonea.LedgerStudio` · Store ID `9N5J73G62VMV`).
+**LedgerStudio** is an offline-first commercial invoicing, billable time tracking, expense, mileage, and encrypted tax backup application for **Android** and **Windows 10/11**.
 
-## Quick Workflow
-1. **Explore Demo Data or Start Clean:** Demo sample records do not use up your 5 free Starter document slots. Tap **Vault & Tax -> Erase All Local Data** when ready for live business records.
-2. **Configure Business Branding:** Set business name, email, currency, distance unit (`mi`/`km`), tax %, hourly rate, mileage rate, tax reserve %, and PDF accent color in **Vault & Tax**.
-3. **Quotes -> Invoices:** Create estimates and convert approved quotes to invoices in one tap. Record deposits/payments anytime.
-4. **Operations:** Track live job timer sessions, convertible to invoice line items in 1 tap, alongside deductible expenses and business mileage.
-5. **Cross-Device `.lsvault` Backup:** Export an AES-256-GCM encrypted `.lsvault` file from **Vault & Tax**, move it to your phone or PC, and restore using the same passphrase.
+---
 
-## Editions & Support
-- **Starter (Free):** 5 user-created documents, full analytics, timer, expenses, mileage, standard PDFs.
-- **LedgerStudio Pro (`ledgerstudio_pro_lifetime` — USD 24.99 one-time):** Unlimited documents, white-label PDFs, digital client signatures, P&L Tax PDF, Accountant CSV pack, and `.lsvault` encrypted backups.
-- **Support:** `honeadevwrx@outlook.com`
+## 1. Core Workflow
+
+1. **Sample Workspace & Clean Initialization:** Initial demonstration records do not count toward the five-document Starter Edition allowance. Select **Vault & Tax -> Erase All Local Data** when ready to record live business operations.
+2. **Business Profile & Tax Defaults:** Configure company name, contact email, currency, distance unit (`mi` or `km`), tax percentage, default hourly rate, mileage rate, tax reserve percentage, and PDF accent styling under **Vault & Tax**.
+3. **Quotations & Invoices:** Author itemized quotations and convert approved quotations into invoices in a single step without consuming an additional Starter slot. Record partial deposits or full settlements at any time.
+4. **Operations Tracking:** Record billable work sessions with the live stopwatch timer (convertible directly into invoice line items) alongside deductible expenses and business mileage.
+5. **Cross-Device `.lsvault` Migration:** Export an encrypted `.lsvault` archive (PBKDF2-SHA256 at 100,000 iterations + AES-256-GCM) from **Vault & Tax**, transfer the file to another Android or Windows device, and restore using the identical passphrase.
+
+---
+
+## 2. Edition Comparison
+
+| Capability | Starter Edition | LedgerStudio Pro Edition |
+| --- | --- | --- |
+| **Quotes & Invoices** | Up to 5 user-created documents | Unlimited documents |
+| **PDF Generation** | Standard LedgerStudio PDF layout | White-label branded vector PDF |
+| **Client Signatures** | Not included | On-device touchscreen and pointer capture |
+| **Accounting & Tax Exports** | In-app Profit & Loss summary | P&L Tax PDF and CSV export pack |
+| **Encrypted Vault Backup** | Local on-device SQLite storage | AES-256-GCM `.lsvault` export and restore |
+
+---
+
+## 3. Support
+
+For technical support inquiries, contact `honeadevwrx@outlook.com`.

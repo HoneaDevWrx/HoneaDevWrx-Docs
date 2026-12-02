@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — HoneaDevWrx Applications</title>
+  <title>Privacy Policy — HoneaDevWrx Documentation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
@@ -11,11 +12,11 @@
     <div class="topbar-inner">
       <a class="brand" href="index.html">
         <img src="assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
-        <span>HoneaDevWrx Docs</span>
+        <span>HoneaDevWrx Documentation</span>
       </a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
-        <a href="index.html#business-apps">Business Apps</a>
+        <a href="index.html#business-apps">Business Applications</a>
         <a href="index.html#developer-tools">Developer Tools</a>
         <a class="active" href="privacy-policy.html">Privacy Policy</a>
       </nav>
@@ -27,44 +28,51 @@
       <span class="badge">Effective Date: December 1, 2026</span>
       <h1>HoneaDevWrx Privacy Policy</h1>
       <p>
-        <strong>HoneaDevWrx</strong> builds local-first business applications and cross-platform developer tools.
-        Across both product lines, HoneaDevWrx operates zero external tracking servers and does <strong>not</strong> collect, transmit, rent, or sell your personal, financial, or source-code data.
+        <strong>HoneaDevWrx</strong> develops local-first commercial business applications and cross-platform developer tools. Across all product lines, HoneaDevWrx operates no external telemetry or collection servers and does <strong>not</strong> collect, transmit, rent, or sell personal, financial, operational, or source-code data.
       </p>
 
       <div class="callout">
-        <strong>Zero Telemetry Commitment:</strong> Neither <strong>LedgerStudio</strong> (Business Apps) nor <strong>CMakeVis</strong> (Developer Tools) contains advertising SDKs, third-party analytics, or cloud upload pipelines.
+        <strong>Zero-Telemetry Commitment:</strong> Neither <strong>LedgerStudio</strong> (Business Applications) nor <strong>CMakeVis</strong> (Developer Tools) incorporates advertising SDKs, third-party analytics libraries, or automated cloud upload pipelines.
       </div>
 
-      <h2>Covered Applications by Category</h2>
+      <h2>Scope of Coverage</h2>
       <table class="meta-table">
-        <tr><th>Business Apps &mdash; LedgerStudio</th><td>Google Play (<code>com.honeadevwrx.ledgerstudio</code>) &amp; Microsoft Store (<code>34743JMHonea.LedgerStudio</code> &middot; Store ID <code>9N5J73G62VMV</code>) &mdash; <a href="ledgerstudio/privacy-policy.html">Full Policy &rarr;</a></td></tr>
-        <tr><th>Developer Tools &mdash; CMakeVis</th><td>Microsoft Store (<code>34743JMHonea.CMakeVis</code>), Linux Flatpak/Snap (<code>com.honeadevwrx.CMakeVis</code>) &amp; VS Code Extension &mdash; <a href="cmakevis/privacy-policy.html">Full Policy &rarr;</a></td></tr>
+        <tbody>
+          <tr>
+            <th>LedgerStudio (Business Applications)</th>
+            <td>Offline invoicing, time tracking, expense, and tax recordkeeping software for Android and Windows 10/11 &mdash; <a href="ledgerstudio/privacy-policy.html">View Full Policy &rarr;</a></td>
+          </tr>
+          <tr>
+            <th>CMakeVis (Developer Tools)</th>
+            <td>Visual CMake build-system designer and Visual Studio Code companion extension for Windows 10/11 and Linux &mdash; <a href="cmakevis/privacy-policy.html">View Full Policy &rarr;</a></td>
+          </tr>
+        </tbody>
       </table>
 
-      <h2>Business Apps &mdash; LedgerStudio Summary</h2>
+      <h2>Business Applications &mdash; LedgerStudio</h2>
       <ul>
-        <li><strong>Local Storage:</strong> All business profiles, client records, quotes, invoices, signatures, time logs, expenses, and mileage entries remain in a private SQLite database on your device.</li>
-        <li><strong>Encrypted Vault Backups:</strong> Optional Pro <code>.lsvault</code> backups are encrypted locally with PBKDF2-SHA256 + AES-256-GCM before sharing.</li>
-        <li><strong>In-App Purchases:</strong> Optional lifetime Pro upgrades (<code>ledgerstudio_pro_lifetime</code>) are processed directly by Google Play Billing or Microsoft Store.</li>
+        <li><strong>On-Device Data Persistence:</strong> Business profiles, client records, quotations, invoices, captured signatures, billable time logs, expenses, and mileage entries reside exclusively within an application-private SQLite database on the user's device.</li>
+        <li><strong>Encrypted Vault Archives:</strong> Optional <code>.lsvault</code> backup archives are encrypted locally using PBKDF2-SHA256 key derivation and AES-256-GCM authenticated encryption prior to user-initiated export.</li>
+        <li><strong>Storefront Licensing:</strong> Optional Pro Edition licensing is processed directly through the respective platform storefront under that storefront's privacy and billing terms, without transmitting user records to HoneaDevWrx.</li>
       </ul>
 
-      <h2>Developer Tools &mdash; CMakeVis &amp; VS Code Extension Summary</h2>
+      <h2>Developer Tools &mdash; CMakeVis &amp; Visual Studio Code Extension</h2>
       <ul>
-        <li><strong>Local Workspace Execution:</strong> CMakeVis parses <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, and <code>conanfile.txt</code> strictly inside user-selected project directories and saves app preferences locally under <code>%LocalAppData%\CMakeVis</code> (Windows) or XDG config directories (Linux).</li>
-        <li><strong>Local Toolchain &amp; Editor Invocation:</strong> Processes spawned during Configure/Build/Install (such as <code>cmake</code>, <code>ninja</code>, <code>vcpkg</code>, <code>conan</code>, compilers, or <code>code</code>) run solely on your workstation under your local environment.</li>
+        <li><strong>Local Workspace Execution:</strong> CMakeVis reads and writes build configuration files (such as <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, and <code>conanfile.txt</code>) strictly within user-selected project directories, while persisting application preferences locally under <code>%LocalAppData%\CMakeVis</code> on Windows or standard XDG configuration directories on Linux.</li>
+        <li><strong>Local Toolchain Invocation:</strong> External processes invoked during Configure, Build, Install, or editor handoff (including <code>cmake</code>, <code>ninja</code>, <code>vcpkg</code>, <code>conan</code>, system compilers, and <code>code</code>) execute locally on the user's workstation under the user's environment.</li>
       </ul>
 
-      <h2>Contact Us</h2>
+      <h2>Inquiries &amp; Contact Information</h2>
       <p>
-        HoneaDevWrx &middot; Thompson's Station, TN, US<br />
-        Email: <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a>
+        For questions regarding this Privacy Policy or data handling practices, contact HoneaDevWrx at
+        <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a>.
       </p>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>&copy; 2026 HoneaDevWrx</span>
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
       <span><a href="ledgerstudio/privacy-policy.html">LedgerStudio Policy</a> &middot; <a href="cmakevis/privacy-policy.html">CMakeVis Policy</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
     </div>
   </footer>

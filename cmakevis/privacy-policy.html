@@ -4,17 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CMakeVis Privacy Policy — HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
-        <img src="../assets/images/cmakevis-icon.svg" alt="CMakeVis Logo" />
-        <span>HoneaDevWrx Docs</span>
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Documentation</span>
       </a>
       <nav class="nav-links">
-        <a href="../index.html">All Docs</a>
+        <a href="../index.html">Documentation Hub</a>
         <a href="index.html">CMakeVis Guide</a>
         <a href="vscode-extension.html">VS Code Extension</a>
         <a href="support.html">Support &amp; CLI</a>
@@ -28,46 +29,46 @@
       <span class="badge">HoneaDevWrx &bull; Local Developer Tool &bull; Effective December 1, 2026</span>
       <h1>Privacy Policy for CMakeVis &amp; VS Code Extension</h1>
       <p>
-        This Privacy Policy explains how <strong>HoneaDevWrx</strong> handles data in the <strong>CMakeVis</strong> desktop application (Windows Microsoft Store and Linux Flatpak/Snap) and the companion <strong>CMakeVis VS Code Extension</strong> (<code>cmakevis.cmakevis-vscode</code>).
+        This Privacy Policy sets forth how <strong>HoneaDevWrx</strong> handles data within the <strong>CMakeVis</strong> desktop application (Windows and Linux) and the companion <strong>CMakeVis Visual Studio Code Extension</strong>.
       </p>
 
       <table class="meta-table">
-        <tr><th>Application</th><td>CMakeVis (Visual CMake Build System Designer)</td></tr>
-        <tr><th>Companion Extension</th><td><code>cmakevis.cmakevis-vscode</code> for Visual Studio Code</td></tr>
-        <tr><th>Publisher</th><td>HoneaDevWrx (Microsoft Store Publisher: JMHonea)</td></tr>
-        <tr><th>Microsoft Store Identity</th><td><code>34743JMHonea.CMakeVis</code></td></tr>
-        <tr><th>Linux App ID</th><td><code>com.honeadevwrx.CMakeVis</code></td></tr>
-        <tr><th>Location</th><td>Thompson's Station, TN, United States</td></tr>
-        <tr><th>Privacy Contact</th><td><a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></td></tr>
+        <tbody>
+          <tr><th>Application</th><td>CMakeVis (Visual CMake Build-System Designer)</td></tr>
+          <tr><th>Companion Integration</th><td>CMakeVis Extension for Visual Studio Code</td></tr>
+          <tr><th>Supported Platforms</th><td>Windows 10/11 and Linux</td></tr>
+          <tr><th>Execution Model</th><td>100% Local Workstation Execution</td></tr>
+          <tr><th>Privacy Inquiries</th><td><a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></td></tr>
+        </tbody>
       </table>
 
       <h2>1. Zero Telemetry or Source Code Collection</h2>
       <p>
-        CMakeVis runs <strong>100% locally on your development machine</strong>. HoneaDevWrx does <strong>not</strong> collect, inspect, upload, transmit, or sell your C/C++ source code, build configurations, environment variables, crash logs, or usage analytics.
+        CMakeVis executes <strong>entirely locally on the user's workstation</strong>. HoneaDevWrx does <strong>not</strong> collect, inspect, upload, transmit, or sell C/C++ source code, build configurations, environment variables, crash logs, or usage analytics.
       </p>
 
-      <h2>2. Local Workspaces &amp; Preferences</h2>
+      <h2>2. Local Workspaces &amp; Configuration Storage</h2>
       <ul>
-        <li><strong>Project Files:</strong> CMakeVis only reads and writes files inside the workspace directory you choose to open or create (such as <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, local port overlay files, and <code>conanfile.txt</code>).</li>
-        <li><strong>Local Configuration:</strong> Saved tool paths (CMake, Ninja, vcpkg, Conan) and recent workspace paths are persisted locally under <code>%LocalAppData%\CMakeVis</code> on Windows or your user XDG config directory on Linux.</li>
+        <li><strong>Project Manifests:</strong> CMakeVis reads and writes files strictly within the workspace directory selected by the user (such as <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, local port overlay manifests, and <code>conanfile.txt</code>).</li>
+        <li><strong>Local Preferences:</strong> Configured tool paths (CMake, Ninja, vcpkg, Conan) and recent workspace histories are persisted locally under <code>%LocalAppData%\CMakeVis</code> on Windows or the user's XDG configuration directory on Linux.</li>
       </ul>
 
       <h2>3. Local Process Invocation</h2>
       <p>
-        When you trigger <strong>Configure</strong>, <strong>Build</strong>, <strong>Install</strong>, or <strong>Open in VS Code</strong>, CMakeVis spawns only the local developer binaries configured on your system (<code>cmake</code>, <code>ninja</code>, compilers/<code>vcvarsall.bat</code>, <code>vcpkg</code>, <code>conan</code>, or <code>code</code>). Any external network access occurs solely if a third-party package manager you configured (such as <code>vcpkg</code>, <code>conan</code>, or CMake <code>FetchContent</code>) fetches dependencies during a build.
+        When the user invokes <strong>Configure</strong>, <strong>Build</strong>, <strong>Install</strong>, or <strong>Open in VS Code</strong>, CMakeVis spawns solely the local developer binaries configured on the workstation (<code>cmake</code>, <code>ninja</code>, compilers/<code>vcvarsall.bat</code>, <code>vcpkg</code>, <code>conan</code>, or <code>code</code>). Any external network activity occurs strictly if a user-configured third-party package manager or build rule (such as <code>vcpkg</code>, <code>conan</code>, or CMake <code>FetchContent</code>) retrieves dependencies during configuration or compilation.
       </p>
 
-      <h2>4. Contact &amp; Policy Updates</h2>
+      <h2>4. Policy Revisions &amp; Contact Information</h2>
       <p>
-        Questions regarding privacy may be sent to <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a>.
+        Questions regarding this Privacy Policy or data handling practices may be directed to <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a>.
       </p>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>&copy; 2026 HoneaDevWrx &middot; Thompson's Station, TN</span>
-      <span><a href="../index.html">All Docs</a> &middot; <a href="index.html">CMakeVis Guide</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">CMakeVis Guide</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
     </div>
   </footer>
 </body>
