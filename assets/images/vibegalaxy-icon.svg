@@ -1,0 +1,109 @@
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vgSpaceBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#162044"/>
+      <stop offset="52%" stop-color="#0D1428"/>
+      <stop offset="100%" stop-color="#070B14"/>
+    </linearGradient>
+    <radialGradient id="vgNebulaCyan" cx="34%" cy="32%" r="58%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#2563EB" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#0B101B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vgNebulaViolet" cx="68%" cy="68%" r="56%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0B101B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vgRimStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.48"/>
+    </linearGradient>
+    <radialGradient id="vgStarGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="38%" stop-color="#818CF8" stop-opacity="0.13"/>
+      <stop offset="72%" stop-color="#6366F1" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#0B101B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vgOrbitFront" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="38%" stop-color="#38BDF8" stop-opacity="0.78"/>
+      <stop offset="74%" stop-color="#A855F7" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="vgOrbitBack" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C084FC" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="vgLeftBracketGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="52%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="vgRightBracketGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D8B4FE"/>
+      <stop offset="52%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="vgAiStarGrad" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#BAE6FD"/>
+      <stop offset="52%" stop-color="#38BDF8"/>
+      <stop offset="78%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="vgCyanStarGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="vgVioletStarGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#E9D5FF"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="vgGoldStarGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background cosmic badge -->
+  <rect x="10" y="10" width="436" height="436" rx="96" fill="url(#vgSpaceBg)"/>
+  <rect x="10" y="10" width="436" height="436" rx="96" fill="url(#vgNebulaCyan)"/>
+  <rect x="10" y="10" width="436" height="436" rx="96" fill="url(#vgNebulaViolet)"/>
+  <rect x="11.5" y="11.5" width="433" height="433" rx="94.5" fill="none" stroke="url(#vgRimStroke)" stroke-width="3"/>
+
+  <!-- Subtle distant starfield -->
+  <circle cx="78" cy="96" r="2.4" fill="#E0F2FE" fill-opacity="0.55"/>
+  <circle cx="374" cy="88" r="2.8" fill="#BAE6FD" fill-opacity="0.50"/>
+  <circle cx="386" cy="356" r="2.4" fill="#E9D5FF" fill-opacity="0.50"/>
+  <circle cx="82" cy="364" r="2.0" fill="#C4B5FD" fill-opacity="0.45"/>
+  <circle cx="204" cy="60" r="1.9" fill="#F8FAFC" fill-opacity="0.42"/>
+  <circle cx="284" cy="396" r="2.2" fill="#7DD3FC" fill-opacity="0.42"/>
+
+  <!-- Seamless ambient cosmic radiance -->
+  <circle cx="228" cy="228" r="184" fill="url(#vgStarGlow)"/>
+
+  <!-- Continuous gossamer galactic orbit ring -->
+  <g transform="rotate(-26 228 228)">
+    <path d="M 378 202 A 166 62 0 1 0 92 264" fill="none" stroke="url(#vgOrbitBack)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 92 264 A 166 62 0 0 0 378 202" fill="none" stroke="url(#vgOrbitFront)" stroke-width="7.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Vibe coding code brackets < > -->
+  <path d="M 124 156 L 56 228 L 124 300" fill="none" stroke="url(#vgLeftBracketGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 332 156 L 400 228 L 332 300" fill="none" stroke="url(#vgRightBracketGrad)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Hero 4-point concave AI star -->
+  <path d="M 228 118 C 232 192, 260 224, 330 228 C 260 232, 232 264, 228 338 C 224 264, 196 232, 126 228 C 196 224, 224 192, 228 118 Z" fill="url(#vgAiStarGrad)"/>
+  <path d="M 228 180 C 230 212, 242 226, 273 228 C 242 230, 230 244, 228 276 C 226 244, 214 230, 183 228 C 214 226, 226 212, 228 180 Z" fill="#FFFFFF" fill-opacity="0.58"/>
+
+  <!-- Companion constellation AI sparkles -->
+  <path d="M 330 78 C 331.5 98, 339.5 106.5, 360 108 C 339.5 109.5, 331.5 118, 330 138 C 328.5 118, 320.5 109.5, 300 108 C 320.5 106.5, 328.5 98, 330 78 Z" fill="url(#vgCyanStarGrad)"/>
+  <path d="M 124 322 C 125.2 337.5, 131.5 343.8, 147 345 C 131.5 346.2, 125.2 352.5, 124 368 C 122.8 352.5, 116.5 346.2, 101 345 C 116.5 343.8, 122.8 337.5, 124 322 Z" fill="url(#vgVioletStarGrad)"/>
+  <path d="M 142 104 C 142.8 113.5, 146.5 117.2, 156 118 C 146.5 118.8, 142.8 122.5, 142 132 C 141.2 122.5, 137.5 118.8, 128 118 C 137.5 117.2, 141.2 113.5, 142 104 Z" fill="url(#vgGoldStarGrad)" fill-opacity="0.95"/>
+</svg>

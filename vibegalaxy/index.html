@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VibeGalaxy — User Guide &amp; Technical Documentation | HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Documentation Hub</a>
+        <a class="active" href="index.html">VibeGalaxy Guide</a>
+        <a href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner split">
+      <div>
+        <span class="badge">Developer Tools / AI Studio &bull; VibeGalaxy</span>
+        <h1>VibeGalaxy User Guide &amp; Reference</h1>
+        <p>
+          <strong>VibeGalaxy</strong> is a local-first <code>.NET 10 MAUI</code> virtual AI software development studio for <strong>Windows 10/11</strong> (WinUI 3 / MSIX) and <strong>Linux</strong> (GTK4 <code>.deb</code> &amp; <code>.rpm</code>). Act as the Stakeholder while role-based virtual developers collaborate in isolated Git worktrees using your locally installed CLI AI engines over <strong>ACP v2 &amp; v1</strong> and a local HMAC-authenticated <strong>MCP</strong> team bus.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#installation">Installation</a>
+          <a class="btn btn-outline" href="#cli-engines">Connecting CLI Engines</a>
+          <a class="btn btn-outline" href="#licensing">Licensing &amp; Tiers</a>
+          <a class="btn btn-outline" href="support.html">Support &amp; Troubleshooting</a>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="../assets/images/vibegalaxy-icon.svg" alt="VibeGalaxy Application Icon" />
+        <span class="hero-emblem-caption">VibeGalaxy &bull; Windows &amp; Linux Studio</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-card" id="overview">
+      <h2>Technical Overview &amp; Contents</h2>
+      <p>
+        VibeGalaxy runs entirely on your local workstation with SQLite persistence (<code>vibegalaxy.db</code>), <code>SkiaSharp</code> 2D studio rendering, and direct process integration with user-authenticated CLI coding agents (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>). All code stays on your machine; every change passes through isolated Git worktrees, peer-reviewed local Virtual PRs, and optional pre-merge Live Demo verification before merging into your target branch.
+      </p>
+
+      <h3>Documentation Contents</h3>
+      <div class="doc-toc">
+        <a href="#installation">1. Installation &amp; Requirements</a>
+        <a href="#demo-mode">2. Interactive Demo Mode</a>
+        <a href="#cli-engines">3. Connecting CLI Engines (ACP)</a>
+        <a href="#teams-builders">4. Team Catalog &amp; Developer Builder</a>
+        <a href="#ceremonies-cadence">5. Ceremonies, Cadence &amp; Sleep</a>
+        <a href="#worktrees-prs">6. Git Worktrees, Virtual PRs &amp; Live Demo</a>
+        <a href="#stalled-sprint">7. Stalled Sprint Recovery</a>
+        <a href="#licensing">8. Licensing &amp; Offline Lease</a>
+        <a href="#tiers">9. 4-Tier Feature Reference</a>
+      </div>
+    </section>
+
+    <section class="section-card" id="installation">
+      <h2>1. Installation &amp; System Requirements</h2>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Platform &amp; Channel</th>
+            <th>Package Format &amp; Notes</th>
+            <th>Local Data Directory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Windows 10/11 (Microsoft Store)</th>
+            <td>Signed <code>MSIX</code> package distributed via Microsoft Store and <code>winget</code> (<code>msstore</code> source). Runs native WinUI 3 with full host CLI discovery.</td>
+            <td><code>%USERPROFILE%\.vibegalaxy</code></td>
+          </tr>
+          <tr>
+            <th>Windows 10/11 (Direct Download)</th>
+            <td>Code-signed standalone installer downloaded directly from <a href="https://honeadevwrx.com">honeadevwrx.com</a>. Identical feature set and license portability with Store installs.</td>
+            <td><code>%LOCALAPPDATA%\VibeGalaxy</code></td>
+          </tr>
+          <tr>
+            <th>Linux (Debian / Ubuntu)</th>
+            <td>Native <code>.NET 10 MAUI GTK4</code> self-contained <code>.deb</code> package (requires <code>libgtk-4-1</code> and host <code>git</code>). Install via <code>sudo apt install ./vibegalaxy_*.deb</code>.</td>
+            <td><code>$XDG_DATA_HOME/vibegalaxy</code> (default <code>~/.local/share/vibegalaxy</code>, mode <code>0700</code>)</td>
+          </tr>
+          <tr>
+            <th>Linux (Fedora / RHEL / openSUSE)</th>
+            <td>Native <code>.NET 10 MAUI GTK4</code> self-contained <code>.rpm</code> package. Install via <code>sudo dnf install ./vibegalaxy-*.rpm</code>.</td>
+            <td><code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>WSL2 + WSLg Tip:</strong> When running the Linux GTK4 build inside WSL2 with WSLg, store repositories and run VibeGalaxy from a native Linux <code>ext4</code> path (for example <code>~/src</code>) rather than <code>/mnt/c</code> or <code>/mnt/d</code> for reliable Git worktree performance. If Mesa/Vulkan software rendering flickers under WSLg, launch with <code>GSK_RENDERER=cairo</code>.
+      </div>
+    </section>
+
+    <section class="section-card" id="demo-mode">
+      <h2>2. First Launch &amp; Interactive Demo Mode</h2>
+      <p>
+        VibeGalaxy includes a built-in, zero-setup <strong>Interactive Demo Mode</strong> powered by an isolated sandbox project (<em>TaskPulse</em>) and a simulated local provider (<code>demo-studio</code>). You can explore the full studio workflow immediately without installing any external AI CLI or spending tokens:
+      </p>
+      <ul>
+        <li><strong>Guided 5-Step Walkthrough:</strong> Observe the animated 2D Virtual Office, Conference Room ceremonies (Sprint Planning, Daily Stand-up, Sprint Review), parallel worktree coding, sandbox permission blocker handling, Vacation Oasis quota transitions, and side-by-side Virtual PR diffs.</li>
+        <li><strong>Adaptive Technical Depth (<code>UserTechnicalLevel</code>):</strong> Set your stakeholder communication preference to <code>None</code>, <code>Small</code>, <code>Medium</code>, or <code>High</code>. Ceremonies, status updates, and demo launch instructions automatically adjust from plain-English explanations to Principal Engineer technical depth.</li>
+        <li><strong>Clean Isolation:</strong> Exiting Demo Mode leaves your real studio database and repositories completely untouched.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="cli-engines">
+      <h2>3. Connecting CLI AI Engines (Dual ACP v2 &amp; v1)</h2>
+      <p>
+        VibeGalaxy discovers and orchestrates third-party AI CLI coding engines that you install and authenticate locally: <strong>Antigravity (<code>agy</code>)</strong>, <strong>Claude Code (<code>claude</code>)</strong>, <strong>OpenAI Codex (<code>codex</code>)</strong>, <strong>GitHub Copilot CLI (<code>copilot</code>)</strong>, and <strong>Gemini CLI (<code>gemini</code>)</strong>. VibeGalaxy charges zero API markup&mdash;agents run directly under your own CLI subscriptions.
+      </p>
+
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>ACP Process / Adapter</th>
+            <th>Interactive Sign-In Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Claude Code</th>
+            <td><code>claude-agent-acp</code> (install via npm: <code>@agentclientprotocol/claude-agent-acp</code>)</td>
+            <td><code>claude auth login</code></td>
+          </tr>
+          <tr>
+            <th>GitHub Copilot CLI</th>
+            <td><code>copilot --acp --stdio</code> (built-in ACP server; no adapter required)</td>
+            <td><code>copilot login</code></td>
+          </tr>
+          <tr>
+            <th>OpenAI Codex</th>
+            <td><code>codex-acp</code> (install via npm: <code>@agentclientprotocol/codex-acp</code>)</td>
+            <td><code>codex login</code></td>
+          </tr>
+          <tr>
+            <th>Antigravity &amp; Gemini CLI</th>
+            <td><code>agy</code> / <code>gemini</code> (discovered automatically from system <code>PATH</code> or onboarding installer)</td>
+            <td>Interactive sign-in launched from Onboarding</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Onboarding, Rescanning &amp; Protocol Compliance</h3>
+      <ul>
+        <li><strong>Automatic Discovery &amp; Rescan:</strong> Open <strong>Onboarding</strong> to scan installed CLIs, launch setup/update scripts, and sign in. After finishing sign-in in the opened terminal, click <strong>Rescan System</strong>. Scans verify ACP readiness without sending a paid prompt by inspecting advertised session configuration options or opening an empty preview session.</li>
+        <li><strong>Dual ACP v2 &amp; v1 Negotiation:</strong> VibeGalaxy's ACP stdio client proposes <code>protocolVersion: 2</code> during <code>initialize</code> and automatically falls back to <code>protocolVersion: 1</code> for v1-only agents. An agent that does not advertise a model catalog uses its <em>provider default</em> rather than an invented model ID.</li>
+        <li><strong>Single-Platform Selector (BASIC) vs. Multi-Engine (PRO+):</strong> On <strong>BASIC</strong>, if multiple CLIs are installed, select your single active engine on the Onboarding screen. You can switch your active engine between sprints (switching is locked only while a sprint is in active coding). Upgrading to <strong>PRO</strong> or higher enables all connected engines simultaneously.</li>
+        <li><strong>Quota Probes &amp; Vacation Oasis:</strong> VibeGalaxy reads exposed account quota windows (such as Codex app-server rate-limit windows and Copilot SDK RPC premium-interaction balances) to render RPG-style token vitality bars. When a developer's provider hits a quota ceiling, they transition automatically to the <strong>Vacation Oasis</strong> until quota replenishes. For Claude Code limits, check <code>/usage</code> directly inside Claude Code. Missing or unsupported quota feeds remain cleanly marked unknown.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="teams-builders">
+      <h2>4. Team Catalog &amp; Role-Based Developer Builder</h2>
+      <h3>Developer Builder &amp; Custom Avatars</h3>
+      <ul>
+        <li><strong>Roles &amp; Skills:</strong> Create virtual developers across engineering roles (Scrum Master, Architect, Backend, Frontend, Full-Stack, QA, DevOps, Security) with interactive 2D <code>SkiaSharp</code> avatars, desk customization, skill tiers, and custom persona instructions (<code>CustomDescription</code>).</li>
+        <li><strong>Model Lifecycle &amp; Broken-Model Recovery:</strong> Auto-managed developers adopt suitable discovered models automatically. When a model deprecates or an agent binary is removed, VibeGalaxy automatically heals affected assignments (broken-model recovery is included on all tiers, including BASIC).</li>
+        <li><strong>Ultra Model &amp; Style Controls:</strong> On <strong>Ultra</strong> and <strong>Commercial</strong>, unlock <strong>AI Model Settings (<code>ModelTierOverrides</code>)</strong> to tune how queried models map to skill tiers, per-developer <strong>manual agent/model/effort pinning</strong> in the Advanced section, <strong>Developer Code Fingerprinting</strong> (<code>CodingStyleAnalyzerService</code> scanning a reference repository for commit/coding style guidance), and manual <strong>Rebalance Auto Brains</strong> / proactive background model optimization.</li>
+      </ul>
+
+      <h3>Team Catalog: Specialized Teams per Sprint</h3>
+      <p>
+        Open <strong>Team Catalog</strong> to maintain reusable stack-specific teams (for example, a C++ Native team and a C# / .NET team). On first run, your existing roster is cataloged as <strong>Core Team</strong>.
+      </p>
+      <ul>
+        <li><strong>Templates &amp; Gap Warnings:</strong> Create teams from templates (<em>C++ Native</em>, <em>C# / .NET</em>, <em>Web Frontend</em>, <em>Python &amp; Data</em>, <em>DevOps &amp; Platform</em>), clone existing teams, or start blank. The editor flags staffing gaps such as missing builders, only one builder (peer Virtual PR review requires two), missing QA, or stack tags not covered by any member.</li>
+        <li><strong>Stack Recommendation:</strong> In <strong>Ceremonies &rarr; Sprint Planning &rarr; Sprint Team</strong> (or via <strong>Staff Current Sprint</strong>), VibeGalaxy scans the sprint's epic repositories, goal, and vision text and marks the best-matching team <strong>&#9733; recommended</strong>. Selecting <strong>Whole studio</strong> staffs every developer.</li>
+        <li><strong>Roster Snapshots:</strong> Once coding begins, the sprint holds a fixed roster snapshot used by dispatch, Desk Chat, stand-ups, reviews, peer review, and <code>ask_teammate</code>. Team changes apply during Sprint Planning only; to bring another developer in mid-sprint, use <strong>Reassign</strong> on the Board.</li>
+        <li><strong>Tier Caps:</strong> <strong>BASIC</strong> supports <code>Core Team</code> (1 team) with up to <strong>4 total studio members</strong> (sufficient for 1 Scrum Master + 2 builders for peer review + 1 QA). <strong>PRO</strong>, <strong>Ultra</strong>, and <strong>Commercial</strong> unlock unlimited teams and unlimited members.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="ceremonies-cadence">
+      <h2>5. Sprint Ceremonies, Cadence &amp; Sleep Windows</h2>
+      <ul>
+        <li><strong>Animated 2D Virtual Office &amp; Conference Room:</strong> Watch developers work at desks, display live inter-agent consultation arcs, attend Conference Room ceremonies (<strong>Sprint Planning</strong>, <strong>Daily Stand-up</strong>, <strong>Sprint Review</strong>), and rest in the Rest/Sleep Room or Vacation Oasis. All ceremony transcripts are persisted locally and exportable.</li>
+        <li><strong>Sprint Cadence:</strong> On <strong>BASIC</strong>, sprint cadence is fixed at <code>1h</code> virtual days &times; <code>4</code> virtual days (4-hour sprint cadence; <strong>End Sprint Early</strong> remains available at any time). On <strong>PRO</strong> and higher, customize virtual day duration (<code>1&ndash;8h</code>), total sprint length (<code>1&ndash;48h</code>), and autonomous stand-up behavior.</li>
+        <li><strong>OS Auto-Sleep &amp; Wake-Lock (Included Free):</strong> OS wake-lock prevention while actively coding and automatic sprint pause/restore on operating system suspend (Win32 suspend hooks on Windows; <code>systemd-inhibit</code> + D-Bus <code>logind</code> on Linux) are included on every tier.</li>
+        <li><strong>Scheduled Sleep Windows (PRO+):</strong> Configure recurring quiet hours during which the virtual team automatically pauses work and resumes on schedule.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="worktrees-prs">
+      <h2>6. Git Worktree Isolation, Virtual PRs &amp; Launch Live Demo</h2>
+      <p>
+        VibeGalaxy enforces local engineering guardrails so AI agents cannot silently corrupt your primary checkout or push unreviewed commits to remote repositories:
+      </p>
+      <ul>
+        <li><strong>Isolated Git Worktrees &amp; Remote-Push Seclusion:</strong> Each virtual developer works in an isolated branch and Git worktree under the local <code>workspaces/</code> directory. Remote pushes are blocked by default (<code>AllowAgentRemotePush = false</code>).</li>
+        <li><strong>HMAC-Authenticated Local MCP Team Bus:</strong> Each developer's <code>VibeGalaxy.McpHost</code> process connects over a current-user-only local pipe/socket using an unpredictable per-developer HMAC token (<code>VIBEGALAXY_TEAM_TOKEN</code>). Exposed inter-agent tools include <code>ask_teammate</code>, <code>open_virtual_pr</code>, <code>review_virtual_pr</code>, <code>raise_access_blocker</code>, and <code>submit_demo_guide</code>.</li>
+        <li><strong>Permission Policy Gatekeeper:</strong> Tool permission requests are evaluated against workspace roots and command allowlists. Agent file tools can never edit inside <code>.git</code> (hooks, config, or worktree metadata), shell chaining/pipes/redirection outside allowlisted commands require review, and VibeGalaxy never selects <code>allow_always</code> so approvals cannot persist beyond studio policy.</li>
+        <li><strong>Virtual PR Peer Review &amp; Acceptance:</strong> Completed tasks open local Virtual PRs peer-reviewed by another developer on the sprint roster. Inspect side-by-side diffs in the PR Diff Viewer before accepting changes into your target branch and optionally pushing to remote.</li>
+        <li><strong>Pre-Merge Launch Live Demo:</strong> During Sprint Review, click <strong>Launch Live Demo</strong> to preview peer-approved changes inside the sprint staging worktree before accepting (or in the primary checkout after acceptance). Review the suggested directory and start command (auto-detected for Windows .NET apps, single runnable .NET projects, or root npm <code>start</code>/<code>dev</code> scripts, or enter a custom start command for other layouts) before confirming.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="stalled-sprint">
+      <h2>7. Recovering a Stalled Sprint</h2>
+      <ol>
+        <li>Open <strong>Board</strong> to inspect the current sprint's tasks, owners, status, and branches.</li>
+        <li>Select <strong>Reassign</strong> on an unfinished task and choose an available developer. The new owner inherits committed work on a separate branch; uncommitted files stay in the original workspace, so commit any local changes you wish to transfer first.</li>
+        <li>A currently running task must finish or be paused before handoff. Pending access blockers still require your decision, and submitted work remains in the Virtual PR workflow. Reassigning during Sprint Planning or a ceremony does not start coding automatically.</li>
+        <li>In <strong>Ceremonies &rarr; Desk Chat</strong>, click <strong>SM Check-In</strong> to post a status report from the persisted board and dispatch eligible active-sprint work. SM Check-In does not resume a manually paused sprint.</li>
+      </ol>
+    </section>
+
+    <section class="section-card" id="licensing">
+      <h2>8. Licensing, Activation &amp; Offline Lease</h2>
+      <p>
+        VibeGalaxy uses unified cross-platform licensing powered by <strong>Paddle Billing</strong> (Merchant of Record) and the <strong>HoneaDevWrx License API</strong>. One paid personal license covers up to <strong>3 personal machines</strong> across Windows (Microsoft Store or Direct Download) and Linux.
+      </p>
+      <ul>
+        <li><strong>Activating a License:</strong> Purchase or upgrade at <a href="https://honeadevwrx.com/pricing">honeadevwrx.com/pricing</a> (or click <strong>Upgrade</strong> inside VibeGalaxy). You receive a <code>VGX-...</code> license key and automatic loopback activation; you can also paste your <code>VGX-...</code> key manually under <strong>Settings &rarr; License &amp; Plan</strong>.</li>
+        <li><strong>Signed Offline Lease (<code>HDW1</code>):</strong> Activation stores an ECDSA P-256 cryptographically signed license lease (<code>HDW1</code>) locally in <code>license.json</code> inside your VibeGalaxy data directory (mode <code>0600</code> on Linux). VibeGalaxy validates the signature completely offline on startup with a <strong>30-day offline grace window</strong>, so your studio keeps running on flights, trains, or intermittent networks.</li>
+        <li><strong>Managing Subscriptions &amp; Invoices:</strong> Update payment methods, switch plans, download VAT/B2B invoices, or cancel anytime through the self-service Paddle Customer Portal at <a href="https://honeadevwrx.com/manage">honeadevwrx.com/manage</a>.</li>
+        <li><strong>Non-Destructive Downgrade Guarantee:</strong> If a subscription cancels or lapses after the 30-day offline grace period, VibeGalaxy never aborts an active sprint and never deletes your extra teams, developers, style guides, model overrides, or sleep schedules from <code>vibegalaxy.db</code>. Re-subscribing restores your full configuration immediately.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="tiers">
+      <h2>9. Four-Tier Feature Reference</h2>
+      <p>
+        Pricing and full commercial scope are maintained on <a href="https://honeadevwrx.com/pricing">honeadevwrx.com/pricing</a> and governed by the <a href="terms.html">VibeGalaxy Terms of Use</a> (Option A personal vs. commercial scope).
+      </p>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>BASIC (Free)</th>
+            <th>PRO ($5.99/mo &middot; $59/yr)</th>
+            <th>Ultra ($12.99/mo &middot; $129/yr)</th>
+            <th>Commercial ($24.99/seat/mo &middot; $249/seat/yr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Licensed Usage Scope</th>
+            <td>Personal / hobby / OSS / solo &amp; micro-indie (&lt;5 devs &amp; &lt;$1M ARR)</td>
+            <td>Personal / hobby / OSS / solo &amp; micro-indie (up to 3 machines)</td>
+            <td>Personal / hobby / OSS / solo &amp; micro-indie (up to 3 machines)</td>
+            <td><strong>Commercial &amp; organizational use</strong> (transferable company seats)</td>
+          </tr>
+          <tr>
+            <th>Active AI CLI Engines</th>
+            <td>1 active platform (switchable between sprints)</td>
+            <td>All available engines simultaneously</td>
+            <td>All available engines simultaneously</td>
+            <td>All available engines simultaneously</td>
+          </tr>
+          <tr>
+            <th>Teams &amp; Studio Members</th>
+            <td>1 team (<code>Core Team</code>), up to 4 members</td>
+            <td>Unlimited teams &amp; members</td>
+            <td>Unlimited teams &amp; members</td>
+            <td>Unlimited teams &amp; members</td>
+          </tr>
+          <tr>
+            <th>Sprint Cadence</th>
+            <td>Fixed <code>1h</code> &times; <code>4</code> virtual days (<code>End Sprint Early</code> allowed)</td>
+            <td>Custom (<code>1&ndash;8h</code> days, <code>1&ndash;48h</code> sprints)</td>
+            <td>Custom (<code>1&ndash;8h</code> days, <code>1&ndash;48h</code> sprints)</td>
+            <td>Custom (<code>1&ndash;8h</code> days, <code>1&ndash;48h</code> sprints)</td>
+          </tr>
+          <tr>
+            <th>Scheduled Sleep Windows</th>
+            <td>Unavailable (OS Auto-Sleep stays included)</td>
+            <td>Included</td>
+            <td>Included</td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <th>Model Tuning, Manual Pins &amp; Code Fingerprinting</th>
+            <td>Unavailable (broken-model recovery included)</td>
+            <td>Unavailable (broken-model recovery included)</td>
+            <td><code>ModelTierOverrides</code>, manual agent/model/effort pins, style fingerprinting &amp; <code>Rebalance Auto Brains</code></td>
+            <td>Included</td>
+          </tr>
+          <tr>
+            <th>External Integrations</th>
+            <td>Unavailable</td>
+            <td>Unavailable</td>
+            <td>Included (permanently reserved; starting with GitHub Issues &mdash; <em>Coming soon</em>)</td>
+            <td>Included (permanently reserved)</td>
+          </tr>
+          <tr>
+            <th>Ultra Early Access (Release-Based Trickle-Down)</th>
+            <td>3rd (later release, if within Basic caps)</td>
+            <td>2nd (later release)</td>
+            <td><strong>1st (Ultra Early Access)</strong></td>
+            <td><strong>1st (Same as Ultra)</strong></td>
+          </tr>
+          <tr>
+            <th>B2B Billing &amp; Governance</th>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>B2B VAT/invoices/POs, transferable seats, roadmap org policy baselines &amp; blueprints</td>
+          </tr>
+          <tr>
+            <th>Support Queue</th>
+            <td>Docs &amp; community only</td>
+            <td>Standard Support (Secondary Queue)</td>
+            <td>Priority Support (Primary Queue)</td>
+            <td>Business Priority Support (Top Queue)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout notice">
+        <strong>Always Free Across Every Tier:</strong> Git worktree isolation, <code>AllowAgentRemotePush = false</code>, HMAC-authenticated MCP bus, PolicyGatekeeper sandbox presets, side-by-side Virtual PR diffs, pre-merge Launch Live Demo, Interactive Demo Mode, OS Auto-Sleep &amp; wake-lock, and automatic broken-model recovery are never paywalled.
+      </div>
+
+      <div class="link-strip">
+        <a class="primary-link" href="support.html">Support &amp; Troubleshooting</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="https://honeadevwrx.com/pricing">View Pricing</a>
+        <a href="../index.html">Documentation Hub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="https://honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

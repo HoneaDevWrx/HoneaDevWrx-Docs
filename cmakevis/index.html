@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CMakeVis — Product Overview &amp; User Documentation | HoneaDevWrx</title>
+  <title>CMakeVis — User Guide &amp; Technical Documentation | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -12,14 +12,16 @@
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
         <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
-        <span>HoneaDevWrx Documentation</span>
+        <span>HoneaDevWrx Docs</span>
       </a>
       <nav class="nav-links">
+        <a href="https://honeadevwrx.com">HoneaDevWrx.com</a>
         <a href="../index.html">Documentation Hub</a>
         <a class="active" href="index.html">CMakeVis Guide</a>
         <a href="vscode-extension.html">VS Code Extension</a>
         <a href="support.html">Support &amp; CLI</a>
         <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
       </nav>
     </div>
   </header>
@@ -28,14 +30,15 @@
     <div class="hero-inner split">
       <div>
         <span class="badge">Developer Tools &bull; CMakeVis</span>
-        <h1>Understand, Configure &amp; Accelerate C/C++ Build Systems Visually</h1>
+        <h1>CMakeVis User Guide &amp; Reference</h1>
         <p>
-          <strong>CMakeVis</strong> gives software engineers clear visual command over multi-directory build topologies, compiler flags, <code>CMakePresets.json</code> inheritance hierarchies, and package dependencies&mdash;without manually scripting CMake boilerplate or fighting toolchain nuances.
+          Technical documentation for <strong>CMakeVis</strong> on Windows 10/11 and Linux: loading multi-directory <code>CMakeLists.txt</code> trees, inspecting target graphs, configuring compiler flags, managing <code>CMakePresets.json</code> inheritance, chaining <code>vcpkg</code> and Conan, previewing installs, and syncing with Visual Studio Code.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#purpose">Product Purpose</a>
-          <a class="btn btn-outline" href="#getting-started">User Manual</a>
+          <a class="btn btn-primary" href="#getting-started">Getting Started</a>
+          <a class="btn btn-outline" href="#presets">Presets &amp; Toolchains</a>
           <a class="btn btn-outline" href="vscode-extension.html">VS Code Extension</a>
+          <a class="btn btn-outline" href="support.html">Support &amp; CLI</a>
         </div>
       </div>
       <div>
@@ -46,24 +49,10 @@
 
   <main class="container">
     <section class="section-card" id="purpose">
-      <h2>Product Purpose &amp; Overview</h2>
+      <h2>Documentation Overview &amp; Contents</h2>
       <p>
-        Managing non-trivial C and C++ repositories routinely slows teams down with opaque <code>CMakeLists.txt</code> scripts, transitive dependency errors, compiler flag drift, and fragile package manager handoffs. <strong>CMakeVis</strong> is engineered for <strong>Windows 10/11</strong> and <strong>Linux</strong> to help developers visually comprehend their build architecture and configure targets, toolchains, and external packages rapidly&mdash;accelerating iteration without hand-scripting build-system boilerplate.
+        <strong>CMakeVis</strong> is a local desktop tool for <strong>Windows 10/11</strong> and <strong>Linux</strong> that parses, visualizes, edits, and builds C/C++ CMake repositories. <strong>CMakeVis Basic (Free)</strong> provides full read-only inspection of dependency graphs, File-API replies, presets, flags, packages, and install layouts; <strong>CMakeVis Pro</strong> unlocks full editing, surgical/hierarchical export, preset authoring, and live configure/build/install execution.
       </p>
-      <div class="feature-grid">
-        <div class="subcard">
-          <h3>Visual Architecture Comprehension</h3>
-          <p>Inspect project executables, static/shared/interface libraries, transitive linkage scopes, and imported packages on an interactive node-and-wire graph.</p>
-        </div>
-        <div class="subcard">
-          <h3>Script-Free Configuration &amp; Presets</h3>
-          <p>Wire dependencies with cycle detection, manage token-level compiler flags, model <code>CMakePresets.json</code> inheritance, and chain <code>vcpkg</code> + <code>Conan</code> visually.</p>
-        </div>
-        <div class="subcard">
-          <h3>Safe Round-Trip on Existing Repos</h3>
-          <p>Load hand-authored multi-directory CMake projects, preview predicted install trees prior to compiling, and apply scoped updates without overwriting custom scripts.</p>
-        </div>
-      </div>
 
       <h3>Documentation Contents</h3>
       <div class="doc-toc">
@@ -263,6 +252,7 @@
         <a class="primary-link" href="vscode-extension.html">VS Code Extension Guide</a>
         <a href="support.html">Support &amp; CLI Reference</a>
         <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
         <a href="../index.html">Documentation Hub</a>
       </div>
     </section>
@@ -271,7 +261,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="../index.html">Documentation Hub</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="mailto:honeadevwrx@outlook.com">honeadevwrx@outlook.com</a></span>
+      <span><a href="https://honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>
