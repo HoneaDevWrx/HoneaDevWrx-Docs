@@ -15,7 +15,7 @@
         <span>HoneaDevWrx Docs</span>
       </a>
       <nav class="nav-links">
-        <a href="https://honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
         <a href="../index.html">Documentation Hub</a>
         <a href="index.html">VibeGalaxy Guide</a>
         <a href="support.html">Support</a>
@@ -38,14 +38,14 @@
           <tr><th>Application</th><td>VibeGalaxy (Virtual AI Software Development Studio)</td></tr>
           <tr><th>Publisher</th><td>HoneaDevWrx</td></tr>
           <tr><th>Supported Platforms</th><td>Windows 10/11 (WinUI 3 / MSIX &amp; Direct) and Linux (GTK4 <code>.deb</code> / <code>.rpm</code>)</td></tr>
-          <tr><th>Core Execution Model</th><td>100% Local-First Studio Execution &bull; Zero Telemetry</td></tr>
+          <tr><th>Core Execution Model</th><td>On-Device Studio Execution &bull; Zero Telemetry</td></tr>
           <tr><th>Privacy Contact</th><td><a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></td></tr>
         </tbody>
       </table>
 
-      <h2>1. Local-First, Zero-Telemetry Architecture</h2>
+      <h2>1. Zero-Telemetry Privacy Commitment</h2>
       <p>
-        VibeGalaxy is a local desktop application for Windows and Linux. VibeGalaxy itself does <strong>not</strong> operate cloud servers for your projects, does <strong>not</strong> collect telemetry, usage analytics, or advertising identifiers, and does <strong>not</strong> transmit your personal data, source code, prompts, Git repositories, or SQLite project databases to HoneaDevWrx.
+        HoneaDevWrx respects user privacy and does <strong>not</strong> collect, sell, or distribute user data. VibeGalaxy is a desktop application for Windows and Linux that does <strong>not</strong> collect telemetry, usage analytics, or advertising identifiers, and does <strong>not</strong> transmit your personal data, source code, prompts, Git repositories, or SQLite project databases to HoneaDevWrx.
       </p>
 
       <h2>2. Data Stored Locally on Your Device</h2>
@@ -62,7 +62,7 @@
         <li><code>vibegalaxy.db</code> &mdash; local SQLite database containing studio projects, virtual team rosters, sprint histories, ceremony transcripts, access policies, and developer memory notes.</li>
         <li><code>workspaces/</code> &mdash; isolated Git worktrees created on your machine.</li>
         <li><code>logs/</code>, <code>exports/</code>, and <code>crash.log</code> &mdash; exported ceremony transcripts and rolling diagnostic logs.</li>
-        <li><code>license.json</code> &mdash; optional cryptographically signed offline license lease (<code>HDW1</code>) stored locally only if you activate a paid subscription (owner-only <code>0600</code> permissions on Linux).</li>
+        <li>Encrypted offline license data &mdash; stored locally only if you activate a paid subscription (owner-only <code>0600</code> permissions on Linux).</li>
       </ul>
       <p>
         You can delete local application data at any time using <strong>Reset Studio</strong> inside VibeGalaxy or by removing the local data directory.
@@ -78,9 +78,9 @@
         Using VibeGalaxy on the free <strong>BASIC</strong> tier requires no account and makes no network requests to HoneaDevWrx. If you choose to purchase, activate, or manage an optional paid subscription (<strong>PRO</strong>, <strong>Ultra</strong>, or <strong>Commercial</strong>):
       </p>
       <ul>
-        <li><strong>Paddle Billing (Merchant of Record):</strong> Online checkout, payment processing, global VAT/GST/sales tax compliance, B2B invoicing, and self-service billing management (<a href="https://honeadevwrx.com/manage">https://honeadevwrx.com/manage</a>) are handled by <strong>Paddle Billing</strong> as Merchant of Record under Paddle's privacy policy. HoneaDevWrx does not receive or store credit card numbers.</li>
-        <li><strong>HoneaDevWrx License API (<code>https://honeadevwrx.com/api</code>):</strong> When you activate a <code>VGX-...</code> license key, refresh an active lease, deactivate a machine, or launch the billing portal, VibeGalaxy communicates solely with <code>https://honeadevwrx.com/api</code> to verify subscription entitlement and issue a signed ECDSA P-256 offline license lease (<code>HDW1</code>, valid offline for up to 30 days).</li>
-        <li><strong>Minimal Data Exchanged:</strong> License API requests send only your license key or lease identifier, a salted SHA-256 machine hash (no raw hardware serial numbers or MAC addresses), friendly machine name, OS platform, and VibeGalaxy version. Zero source code, file paths, prompts, or project database contents are ever sent.</li>
+        <li><strong>Paddle Billing (Merchant of Record):</strong> Online checkout, payment processing, global VAT/GST/sales tax compliance, B2B invoicing, and self-service billing management (<a href="https://www.honeadevwrx.com/manage">https://www.honeadevwrx.com/manage</a>) are handled by <strong>Paddle Billing</strong> as Merchant of Record under Paddle's privacy policy. HoneaDevWrx does not receive or store credit card numbers.</li>
+        <li><strong>HoneaDevWrx License API (<code>https://www.honeadevwrx.com/api</code>):</strong> When you activate a <code>VGX-...</code> license key, refresh an active lease, deactivate a machine, or launch the billing portal, VibeGalaxy communicates solely with <code>https://www.honeadevwrx.com/api</code> to verify subscription entitlement and issue an encrypted offline license (valid offline for up to 30 days).</li>
+        <li><strong>Minimal Data Exchanged:</strong> License API requests send only your license key or lease identifier, an anonymized machine identifier (no raw hardware serial numbers or MAC addresses), friendly machine name, OS platform, and VibeGalaxy version. Zero source code, file paths, prompts, or project database contents are ever sent.</li>
       </ul>
 
       <h2>5. Contact &amp; Privacy Inquiries</h2>
@@ -93,7 +93,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">VibeGalaxy Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">VibeGalaxy Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

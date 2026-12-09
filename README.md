@@ -4,11 +4,11 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 
 ## Products & Portal Structure
 
-- **Root Hub** ([`index.html`](index.html)) — Documentation directory linking to all products, support pages, legal disclosures, and [honeadevwrx.com](https://honeadevwrx.com).
+- **Root Hub** ([`index.html`](index.html)) — Documentation directory linking to all products, support pages, legal disclosures, and [www.honeadevwrx.com](https://www.honeadevwrx.com).
 - **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, VibeGalaxy, Paddle Billing, and the HoneaDevWrx License API.
 
 ### Developer Tools
-- **VibeGalaxy** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Local-first `.NET 10 MAUI` virtual AI software development studio for Windows 10/11 (WinUI 3) and Linux (GTK4 `.deb` / `.rpm`):
+- **VibeGalaxy** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Desktop `.NET 10 MAUI` virtual AI software development studio for Windows 10/11 (WinUI 3) and Linux (GTK4 `.deb` / `.rpm`):
   - User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html)
   - Support & Troubleshooting: [`vibegalaxy/support.html`](vibegalaxy/support.html)
   - Privacy Policy: [`vibegalaxy/privacy-policy.html`](vibegalaxy/privacy-policy.html)

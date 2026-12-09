@@ -15,7 +15,7 @@
         <span>HoneaDevWrx Docs</span>
       </a>
       <nav class="nav-links">
-        <a href="https://honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
         <a href="../index.html">Documentation Hub</a>
         <a class="active" href="index.html">LedgerStudio Guide</a>
         <a href="privacy-policy.html">Privacy Policy</a>
@@ -31,7 +31,7 @@
         <span class="badge">Business Applications &bull; LedgerStudio</span>
         <h1>LedgerStudio User Guide &amp; Reference</h1>
         <p>
-          Usage documentation for <strong>LedgerStudio</strong> on Android and Windows 10/11: business profile configuration, client CRM and rate catalog, quotations and invoices, payment tracking, client signature capture, billable job timer, expenses, mileage, P&amp;L/CSV tax exports, and AES-256-GCM <code>.lsvault</code> backups.
+          Usage documentation for <strong>LedgerStudio</strong> on Android and Windows 10/11: business profile configuration, client CRM and rate catalog, quotations and invoices, payment tracking, client signature capture, billable job timer, expenses, mileage, P&amp;L/CSV tax exports, and encrypted <code>.lsvault</code> backups.
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#getting-started">Getting Started</a>
@@ -50,7 +50,7 @@
     <section class="section-card" id="purpose">
       <h2>Documentation Overview &amp; Contents</h2>
       <p>
-        <strong>LedgerStudio</strong> is a local-first invoicing, client management, job tracking, expense, mileage, and financial recordkeeping application for <strong>Android</strong> and <strong>Windows 10/11</strong>. All operational records are persisted in an on-device SQLite database with optional PBKDF2-SHA256 + AES-256-GCM <code>.lsvault</code> cross-device migration.
+        <strong>LedgerStudio</strong> is an offline-capable invoicing, client management, job tracking, expense, mileage, and financial recordkeeping application for <strong>Android</strong> and <strong>Windows 10/11</strong>. All operational records are persisted in an on-device SQLite database with optional encrypted <code>.lsvault</code> cross-device migration.
       </p>
 
       <h3>Documentation Contents</h3>
@@ -228,8 +228,8 @@
       </p>
 
       <figure class="screenshot-figure">
-        <img src="../assets/images/ledgerstudio-vault.png" alt="LedgerStudio Vault and Tax view showing Profit & Loss summary, P&L PDF/CSV export buttons, and AES-256-GCM Encrypted Vault backup controls" />
-        <figcaption>Vault &amp; Tax — Period-filtered Profit &amp; Loss summary, tax reserve calculation, Pro PDF/CSV export controls, and AES-256-GCM Encrypted Vault backup tools.</figcaption>
+        <img src="../assets/images/ledgerstudio-vault.png" alt="LedgerStudio Vault and Tax view showing Profit & Loss summary, P&L PDF/CSV export buttons, and Encrypted Vault backup controls" />
+        <figcaption>Vault &amp; Tax — Period-filtered Profit &amp; Loss summary, tax reserve calculation, Pro PDF/CSV export controls, and Encrypted Vault backup tools.</figcaption>
       </figure>
 
       <div class="callout">
@@ -256,14 +256,14 @@
     </section>
 
     <section class="section-card" id="vault-backups">
-      <h2>8. Cryptographic Vault Backups &amp; Cross-Device Migration (<code>.lsvault</code>)</h2>
+      <h2>8. Encrypted Vault Backups &amp; Cross-Device Migration (<code>.lsvault</code>)</h2>
       <p>
-        LedgerStudio stores records solely on your device, using portable <code>.lsvault</code> archives to safeguard backups or transfer an entire business ledger between Android and Windows without third-party cloud storage.
+        LedgerStudio stores records solely on your device, using portable encrypted <code>.lsvault</code> archives to safeguard backups or transfer an entire business ledger between Android and Windows without third-party cloud storage.
       </p>
       <ul>
-        <li><strong>Cryptographic Specification:</strong> Exports serialize all nine local database tables (business profile, clients, service catalog, quotes/invoices, line items, payments, time logs, expenses, and mileage), compress the payload with GZip, derive a 256-bit key from your passphrase via <strong>PBKDF2-HMAC-SHA256 (100,000 iterations, random 16-byte salt)</strong>, and encrypt using <strong>AES-256-GCM</strong> authenticated encryption (random 12-byte nonce and 16-byte authentication tag). Key material is cleared from memory immediately after processing.</li>
-        <li><strong>Exporting a Backup:</strong> Open <strong>Vault &amp; Tax &rarr; AES-256-GCM Encrypted Vault (.lsvault)</strong>, enter a passphrase of at least six characters, select <strong>Export Encrypted Backup</strong>, and save or share the generated <code>.lsvault</code> file via USB, local network storage, or preferred transfer tool.</li>
-        <li><strong>Restoring on a Destination Device:</strong> Enter the identical passphrase on the target Android or Windows installation and select <strong>Restore .lsvault File</strong>. LedgerStudio verifies the authentication tag, displays the document and client counts for confirmation, and atomically restores all records and relational links.</li>
+        <li><strong>Passphrase-Protected Encryption:</strong> Exports bundle all nine local database tables (business profile, clients, service catalog, quotes/invoices, line items, payments, time logs, expenses, and mileage) and encrypt the archive locally using your chosen passphrase before saving or sharing.</li>
+        <li><strong>Exporting a Backup:</strong> Open <strong>Vault &amp; Tax &rarr; Encrypted Vault (.lsvault)</strong>, enter a passphrase of at least six characters, select <strong>Export Encrypted Backup</strong>, and save or share the generated <code>.lsvault</code> file via USB, local network storage, or preferred transfer tool.</li>
+        <li><strong>Restoring on a Destination Device:</strong> Enter the identical passphrase on the target Android or Windows installation and select <strong>Restore .lsvault File</strong>. LedgerStudio verifies the backup integrity, displays the document and client counts for confirmation, and atomically restores all records and relational links.</li>
       </ul>
     </section>
 
@@ -285,7 +285,7 @@
           <tr><th>PDF Generation</th><td>Standard LedgerStudio Letter-size vector PDF</td><td><strong>White-label branded vector PDF</strong></td></tr>
           <tr><th>Client Signatures</th><td>Not included</td><td><strong>On-device touch, stylus &amp; pointer signature capture embedded in PDFs</strong></td></tr>
           <tr><th>Accounting &amp; Tax Exports</th><td>On-screen Profit &amp; Loss summary</td><td><strong>P&amp;L Tax PDF and 4-file Accountant CSV pack</strong></td></tr>
-          <tr><th>Cross-Device Migration</th><td>Local device database storage</td><td><strong>PBKDF2 + AES-256-GCM <code>.lsvault</code> encrypted export &amp; restore</strong></td></tr>
+          <tr><th>Cross-Device Migration</th><td>Local device database storage</td><td><strong>Encrypted <code>.lsvault</code> export &amp; restore</strong></td></tr>
           <tr><th>CRM, Timer, Expenses &amp; Mileage</th><td>Included in full</td><td><strong>Included in full</strong></td></tr>
         </tbody>
       </table>
@@ -302,7 +302,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

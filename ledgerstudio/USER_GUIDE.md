@@ -13,7 +13,7 @@
 5. [Document Lifecycle, Payments, Client Signatures & Vector PDFs](#5-document-lifecycle-payments-client-signatures--vector-pdfs)
 6. [Field Operations: Live Job Stopwatch, Expenses & Mileage](#6-field-operations-live-job-stopwatch-expenses--mileage)
 7. [Profit & Loss Reporting, Tax Reserve & Accountant CSV Pack](#7-profit--loss-reporting-tax-reserve--accountant-csv-pack)
-8. [Cryptographic Vault Backups & Cross-Device Migration (`.lsvault`)](#8-cryptographic-vault-backups--cross-device-migration-lsvault)
+8. [Encrypted Vault Backups & Cross-Device Migration (`.lsvault`)](#8-encrypted-vault-backups--cross-device-migration-lsvault)
 9. [Edition Comparison: Starter vs. LedgerStudio Pro](#9-edition-comparison-starter-vs-ledgerstudio-pro)
 
 ---
@@ -110,10 +110,10 @@ With **LedgerStudio Pro**, export a formatted **P&L Tax PDF** or four UTF-8 CSV 
 
 ---
 
-## 8. Cryptographic Vault Backups & Cross-Device Migration (`.lsvault`)
+## 8. Encrypted Vault Backups & Cross-Device Migration (`.lsvault`)
 
-1. Open **Vault & Tax -> AES-256-GCM Encrypted Vault (.lsvault)**.
-2. Enter an encryption passphrase (at least 6 characters) and select **Export Encrypted Backup** (serializes all 9 local tables to JSON, applies GZip compression, derives a 256-bit key via **PBKDF2-HMAC-SHA256 at 100,000 iterations**, and encrypts with **AES-256-GCM**).
+1. Open **Vault & Tax -> Encrypted Vault (.lsvault)**.
+2. Enter an encryption passphrase (at least 6 characters) and select **Export Encrypted Backup** (bundles all 9 local tables and encrypts the archive locally with your passphrase).
 3. Transfer the `.lsvault` file to your destination Android or Windows device via USB, network share, or file transfer.
 4. Enter the identical passphrase on the destination device and select **Restore .lsvault File** to atomically restore all records and relational links.
 
@@ -127,7 +127,7 @@ With **LedgerStudio Pro**, export a formatted **P&L Tax PDF** or four UTF-8 CSV 
 | **PDF Generation** | Standard LedgerStudio Letter-size vector PDF | White-label branded vector PDF |
 | **Client Signatures** | Not included | On-device touch, stylus & pointer signature capture |
 | **Accounting & Tax Exports** | On-screen Profit & Loss summary | P&L Tax PDF & 4-file Accountant CSV pack |
-| **Encrypted Vault Backup** | Local device database storage | PBKDF2 + AES-256-GCM `.lsvault` export & restore |
+| **Encrypted Vault Backup** | Local device database storage | Encrypted `.lsvault` export & restore |
 | **CRM, Timer, Expenses & Mileage** | Included in full | Included in full |
 
-For technical assistance, contact `honeadevwrx@outlook.com`.
+For technical assistance, contact `support@honeadevwrx.com`.

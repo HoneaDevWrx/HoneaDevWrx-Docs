@@ -3,7 +3,7 @@
 **Effective Date:** November 27, 2026  
 **Organization:** HoneaDevWrx  
 **Supported Platforms:** Android and Windows 10/11  
-**Contact:** `honeadevwrx@outlook.com`
+**Contact:** `support@honeadevwrx.com`
 
 LedgerStudio ("the Application") is developed by **HoneaDevWrx** as an on-device business management and financial recordkeeping application for Android and Windows 10/11, enabling small businesses to manage client and financial records without cloud subscription services.
 
@@ -15,7 +15,7 @@ LedgerStudio **does not collect, transmit, rent, or sell personal, commercial, f
 
 ## 2. Encrypted Vault Backups (`.lsvault`)
 
-When exporting an `.lsvault` archive, the Application compresses and encrypts the local ledger on-device using a user-supplied passphrase (**PBKDF2-SHA256 at 100,000 iterations + AES-256-GCM**) prior to invoking the operating system file picker or share sheet. HoneaDevWrx never receives passphrases or backup archives.
+When exporting an `.lsvault` archive, the Application encrypts the local ledger on-device using a user-supplied passphrase prior to invoking the operating system file picker or share sheet. HoneaDevWrx never receives passphrases or backup archives.
 
 ## 3. Permissions & Storefront Licensing
 
@@ -28,4 +28,4 @@ All business records may be deleted immediately via **Vault & Tax -> Erase All L
 
 ## 5. Children's Privacy & Contact
 
-Intended for commercial operators and adults (18+). Inquiries regarding this policy may be directed to `honeadevwrx@outlook.com`.
+Intended for commercial operators and adults (18+). Inquiries regarding this policy may be directed to `support@honeadevwrx.com`.

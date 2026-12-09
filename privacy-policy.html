@@ -15,8 +15,8 @@
         <span>HoneaDevWrx Docs</span>
       </a>
       <nav class="nav-links">
-        <a href="https://honeadevwrx.com">HoneaDevWrx.com</a>
-        <a href="https://honeadevwrx.com/pricing">Pricing</a>
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="https://www.honeadevwrx.com/pricing">Pricing</a>
         <a href="index.html">Documentation Hub</a>
         <a href="ledgerstudio/index.html">LedgerStudio</a>
         <a href="cmakevis/index.html">CMakeVis</a>
@@ -31,11 +31,11 @@
       <span class="badge">Effective Date: December 8, 2026</span>
       <h1>HoneaDevWrx Global Privacy Policy</h1>
       <p>
-        This Privacy Policy describes how <strong>HoneaDevWrx</strong> handles data across our software applications&mdash;<strong>LedgerStudio</strong>, <strong>CMakeVis</strong>, and <strong>VibeGalaxy</strong>&mdash;and our associated web checkout and licensing services at <code>https://honeadevwrx.com</code>. All three desktop and mobile applications execute locally on user-controlled hardware without analytics SDKs, advertising identifiers, or telemetry collection.
+        This Privacy Policy describes how <strong>HoneaDevWrx</strong> handles data across our software applications&mdash;<strong>LedgerStudio</strong>, <strong>CMakeVis</strong>, and <strong>VibeGalaxy</strong>&mdash;whether deployed locally or in cloud-assisted workflows, as well as our web checkout and licensing services at <code>https://www.honeadevwrx.com</code>. HoneaDevWrx respects user privacy and does <strong>not</strong> collect, sell, or distribute user data.
       </p>
 
       <div class="callout">
-        <strong>Local-First, Zero-Telemetry Commitment:</strong> Neither <strong>LedgerStudio</strong>, <strong>CMakeVis</strong>, nor <strong>VibeGalaxy</strong> collects or transmits your source code, project files, prompts, business ledgers, or usage analytics to HoneaDevWrx. Network requests to HoneaDevWrx occur solely when you explicitly activate, refresh, deactivate, or manage an optional paid license for CMakeVis or VibeGalaxy.
+        <strong>Privacy &amp; Zero-Telemetry Commitment:</strong> Across all local and cloud-deployed applications, HoneaDevWrx respects user privacy and will not collect, sell, or distribute your source code, project files, prompts, business ledgers, or usage analytics. Neither <strong>LedgerStudio</strong>, <strong>CMakeVis</strong>, nor <strong>VibeGalaxy</strong> includes analytics SDKs, advertising identifiers, or telemetry collection. Network requests to HoneaDevWrx occur solely when you explicitly activate, refresh, deactivate, or manage an optional paid license for CMakeVis or VibeGalaxy.
       </div>
 
       <h2>Scope of Coverage</h2>
@@ -43,7 +43,7 @@
         <tbody>
           <tr>
             <th>VibeGalaxy (Developer Tools / AI Studio)</th>
-            <td>Local-first virtual AI software development studio for Windows 10/11 and Linux &mdash; <a href="vibegalaxy/privacy-policy.html">View Full Policy &rarr;</a></td>
+            <td>Virtual AI software development studio for Windows 10/11 and Linux &mdash; <a href="vibegalaxy/privacy-policy.html">View Full Policy &rarr;</a></td>
           </tr>
           <tr>
             <th>CMakeVis (Developer Tools)</th>
@@ -60,7 +60,7 @@
       <ul>
         <li><strong>VibeGalaxy:</strong> Stores studio projects, virtual team rosters, sprint histories, ceremony transcripts, and Git worktrees exclusively on your local device (<code>%LOCALAPPDATA%\VibeGalaxy</code> for unpackaged Windows, <code>%USERPROFILE%\.vibegalaxy</code> for Windows MSIX, or <code>$XDG_DATA_HOME/vibegalaxy</code> with <code>0700</code> permissions on Linux). When orchestrating user-installed third-party AI CLI engines (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>), prompts and workspace context pass directly from your local CLI binary to your chosen AI provider under that provider's own privacy policy.</li>
         <li><strong>CMakeVis &amp; VS Code Extension:</strong> Performs 100% local CMake parsing, generation, and builds strictly within user-selected project directories (<code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, <code>conanfile.txt</code>) while persisting preferences locally under <code>%LocalAppData%\CMakeVis</code> on Windows or <code>~/.local/share/CMakeVis</code> on Linux. Local developer tools (<code>cmake</code>, <code>ninja</code>, compilers, <code>vcpkg</code>, <code>conan</code>, <code>code</code>) run under your workstation environment.</li>
-        <li><strong>LedgerStudio:</strong> Stores business profiles, clients, quotations, invoices, signatures, time logs, expenses, and mileage strictly in an on-device SQLite database. Optional <code>.lsvault</code> backups are encrypted locally with PBKDF2-SHA256 and AES-256-GCM prior to export. Optional Pro licensing is handled directly by Google Play or the Microsoft Store.</li>
+        <li><strong>LedgerStudio:</strong> Stores business profiles, clients, quotations, invoices, signatures, time logs, expenses, and mileage strictly in an on-device SQLite database. Optional <code>.lsvault</code> backups are encrypted locally with your passphrase prior to export. Optional Pro licensing is handled directly by Google Play or the Microsoft Store.</li>
       </ul>
 
       <h2>2. Web Commerce, Paddle Billing (Merchant of Record) &amp; HoneaDevWrx License API</h2>
@@ -69,8 +69,8 @@
       </p>
       <ul>
         <li><strong>Paddle Billing (Merchant of Record):</strong> Payment processing, localized checkout, global VAT/GST/sales tax calculation, B2B invoicing, and subscription management are handled by <strong>Paddle.com Market Limited / Paddle.com Inc. (&ldquo;Paddle&rdquo;)</strong> as Merchant of Record. Billing details, payment instruments, tax IDs, and invoice records are processed by Paddle under Paddle's privacy policy. HoneaDevWrx does not receive or store raw credit card numbers.</li>
-        <li><strong>HoneaDevWrx License API (<code>https://honeadevwrx.com/api</code>):</strong> When you explicitly click to activate a license key, refresh a subscription lease, deactivate a machine, or open the Paddle Customer Portal (<code>https://honeadevwrx.com/manage</code>), the application contacts the HoneaDevWrx License API to verify subscription status and mint an offline-verifiable ECDSA P-256 signed license lease (<code>HDW1</code>, valid offline for up to 30 days).</li>
-        <li><strong>Minimal Licensing Fields Only:</strong> License API requests contain only the license key or lease reference, a salted SHA-256 machine hash (no raw hardware serials or MAC addresses), friendly machine name, OS platform identifier, and application version. No source code, repository paths, prompts, CMake files, or business data are ever transmitted.</li>
+        <li><strong>HoneaDevWrx License API (<code>https://www.honeadevwrx.com/api</code>):</strong> When you explicitly click to activate a license key, refresh a subscription lease, deactivate a machine, or open the Paddle Customer Portal (<code>https://www.honeadevwrx.com/manage</code>), the application contacts the HoneaDevWrx License API to verify subscription status and issue an encrypted offline license (valid offline for up to 30 days).</li>
+        <li><strong>Minimal Licensing Fields Only:</strong> License API requests contain only the license key or lease reference, an anonymized machine identifier (no raw hardware serials or MAC addresses), friendly machine name, OS platform identifier, and application version. No source code, repository paths, prompts, CMake files, or business data are ever transmitted.</li>
       </ul>
 
       <h2>3. Support Communications</h2>
@@ -88,7 +88,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="vibegalaxy/privacy-policy.html">VibeGalaxy Policy</a> &middot; <a href="cmakevis/privacy-policy.html">CMakeVis Policy</a> &middot; <a href="ledgerstudio/privacy-policy.html">LedgerStudio Policy</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="vibegalaxy/privacy-policy.html">VibeGalaxy Policy</a> &middot; <a href="cmakevis/privacy-policy.html">CMakeVis Policy</a> &middot; <a href="ledgerstudio/privacy-policy.html">LedgerStudio Policy</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>
