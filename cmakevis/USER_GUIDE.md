@@ -137,7 +137,7 @@ For VS Code preset synchronization and CLI arguments (`--open`, `--preset`, `--s
 
 ## 11. Downloads, Automatic Updates & Licensing
 
-- **CMakeVis Basic (Free)** provides full read-only inspection; **CMakeVis Pro** unlocks visual authoring, surgical/combined export, preset editing, and live build execution across up to **3 personal machines** (Windows & Linux) with a 30-day encrypted offline license.
-- **Pro License Panel:** Active Pro users see their current Pro status without upgrade prompts, an optional **Priority Support Add-On** card when not already active, and a **Switch / Replace License Key** toggle for applying a replacement key.
-- **Self-Service Portal:** Manage subscriptions, VAT/Tax ID PDF invoices, activated machines, and email-verified key rotation at [www.honeadevwrx.com/manage](https://www.honeadevwrx.com/manage).
+- **CMakeVis Basic (Free Forever)** provides full read-only inspection; **CMakeVis Pro** ($7.99/mo or $79/yr, personal/solo up to 3 Windows & Linux machines) and **CMakeVis Commercial** ($12.99/seat/mo or $129/seat/yr, transferable company seats with Priority Support) unlock visual authoring, surgical/combined export, preset editing, and live build execution with a 30-day encrypted offline license.
+- **Pro & Commercial License Panel:** Active Pro and Commercial users see their current tier status without lower-tier upgrade prompts, and a **Switch / Replace License Key** toggle for applying a replacement key.
+- **Self-Service Portal & Commercial Governance:** Manage subscriptions, B2B VAT/Tax ID PDF invoices, activated machines, and email-verified key rotation at [www.honeadevwrx.com/manage](https://www.honeadevwrx.com/manage). On Commercial accounts, shared `CMV-...` keys and encrypted offline desktop tokens are blocked from portal access (billing-owner email verification is required), and reducing seat counts automatically trims oldest-seen excess activations.
 - **Links:** [Software Development Tools](https://www.honeadevwrx.com/products/dev-tools) | [Downloads](https://www.honeadevwrx.com/downloads#cmakevis) | [Pricing](https://www.honeadevwrx.com/pricing?category=dev-tools)
