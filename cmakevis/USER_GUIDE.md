@@ -16,10 +16,13 @@
 8. [Pre-Flight Install Preview & Dual-Mode CMake Source Editor](#8-pre-flight-install-preview--dual-mode-cmake-source-editor)
 9. [Build Execution Pipeline, Smart Auto-Scroll & Diagnostic Correlation](#9-build-execution-pipeline-smart-auto-scroll--diagnostic-correlation)
 10. [Visual Studio Code Integration & CLI Reference](#10-visual-studio-code-integration--cli-reference)
+11. [Downloads, Automatic Updates & Licensing](#11-downloads-automatic-updates--licensing)
 
 ---
 
 ## 1. Projects, Subprojects & Baseline Snapshots
+
+Download the latest Windows Installer (`Setup.exe`), Windows Portable archive, or native Linux packages from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis) (latest-only release hosting with `SHA256SUMS.txt`). Standard Windows installer installations check for updates automatically on startup, every 6 hours, and via **Help -> Check for Updates...** with SHA-256 verification and silent relaunch; Microsoft Store installs remain Store-managed.
 
 - **Clean Startup Canvas:** Launching CMakeVis opens an empty workspace (`UntitledProject`, CMake `3.24`, `C++20`) with generated in-memory system default presets ready for greenfield authoring or opening an existing repository.
 - **New Project:** Select **Project -> New Project** and designate a root directory; CMakeVis initializes the workspace root without writing unsolicited files to disk.
@@ -129,3 +132,12 @@ Use **Reset Properties to Defaults** to clear properties while retaining files/l
 CMakeVis locates `code` / `code.cmd` and provides direct launch buttons in the **Project** ribbon (`Open in VS Code`), **Left Explorer** subproject rows (`VS Code`), **Target Information** (`VS Code`, `Folder in Code`, and per-file `Code`), **CMake Source** (`Open in VS Code`), and **Diagnostics** (`code -g <file>:<line>`).
 
 For VS Code preset synchronization and CLI arguments (`--open`, `--preset`, `--self-test`, and `--self-test --screenshot`), see the [VS Code Companion Extension Guide](VSCODE_EXTENSION.md).
+
+---
+
+## 11. Downloads, Automatic Updates & Licensing
+
+- **CMakeVis Basic (Free)** provides full read-only inspection; **CMakeVis Pro** unlocks visual authoring, surgical/combined export, preset editing, and live build execution across up to **3 personal machines** (Windows & Linux) with a 30-day encrypted offline license.
+- **Pro License Panel:** Active Pro users see their current Pro status without upgrade prompts, an optional **Priority Support Add-On** card when not already active, and a **Switch / Replace License Key** toggle for applying a replacement key.
+- **Self-Service Portal:** Manage subscriptions, VAT/Tax ID PDF invoices, activated machines, and email-verified key rotation at [www.honeadevwrx.com/manage](https://www.honeadevwrx.com/manage).
+- **Links:** [Software Development Tools](https://www.honeadevwrx.com/products/dev-tools) | [Downloads](https://www.honeadevwrx.com/downloads#cmakevis) | [Pricing](https://www.honeadevwrx.com/pricing?category=dev-tools)

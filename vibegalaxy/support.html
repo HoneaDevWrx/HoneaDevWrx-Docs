@@ -27,7 +27,7 @@
 
   <main class="container">
     <section class="section-card">
-      <span class="badge">Developer Support &bull; VibeGalaxy</span>
+      <span class="badge">Agentic AI Tools &bull; VibeGalaxy Support</span>
       <h1>VibeGalaxy Support, Diagnostics &amp; Troubleshooting</h1>
       <div class="callout">
         For VibeGalaxy installation, bug reports, or licensing assistance, email <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a> and attach a diagnostics bundle exported via <strong>Export Diagnostics Report</strong>. For billing, invoices, or cancellations, visit <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>.
@@ -93,7 +93,7 @@
 
       <h2>Troubleshooting ACP &amp; CLI Discovery</h2>
       <ul>
-        <li><strong>CLI Not Detected After Install:</strong> Ensure the CLI binary is available in your user <code>PATH</code>, complete interactive sign-in in the terminal (<code>claude auth login</code>, <code>copilot login</code>, or <code>codex login</code>), then click <strong>Rescan System</strong> in Onboarding.</li>
+        <li><strong>CLI Not Detected or Sign-In Prompted:</strong> Ensure the CLI binary is available in your user <code>PATH</code>. VibeGalaxy runs targeted status checks for <code>agy</code> and <code>copilot</code> so already-authenticated terminals are recognized accurately. Clicking <strong>Sign In</strong> opens the <strong>in-app graphical CLI sign-in modal</strong> (piping output/input in-app, auto-detecting verification URLs and device codes with one-click copy/open, and auto-rescanning when complete; an external terminal fallback is also available).</li>
         <li><strong>Claude Code &amp; Codex ACP Adapters:</strong> Claude Code requires <code>claude-agent-acp</code> (<code>npm install -g @agentclientprotocol/claude-agent-acp</code>) and Codex requires <code>codex-acp</code> (<code>npm install -g @agentclientprotocol/codex-acp</code>). GitHub Copilot CLI uses its native <code>copilot --acp --stdio</code> server and requires no external adapter.</li>
         <li><strong>&ldquo;ACP Ready&rdquo; vs. Paid Entitlement:</strong> A green ACP Ready status confirms the stdio handshake succeeded without spending tokens; it does not guarantee an active paid subscription with that upstream provider. If a turn fails with an authentication or quota error, verify your CLI directly in a terminal (for example, run <code>/usage</code> inside Claude Code).</li>
         <li><strong>Long MCP Teammate Consultations Timing Out:</strong> VibeGalaxy's <code>VibeGalaxy.McpHost</code> emits <code>notifications/progress</code> every 10 seconds during long <code>ask_teammate</code> calls, but some upstream agents enforce fixed client-side MCP timeouts (for example, Codex defaults to ~60 seconds). Break large architectural questions into smaller focused prompts if an upstream CLI times out.</li>
@@ -120,10 +120,21 @@
         <li>Open <strong>Ceremonies &rarr; Desk Chat</strong> and click <strong>SM Check-In</strong> to audit the persisted board and dispatch eligible active-sprint tasks.</li>
       </ol>
 
-      <h2>Licensing, Machine Transfers &amp; Refunds</h2>
+      <h2>BASIC 4-Member Active Team Cap &amp; Bench Preservation</h2>
+      <p>
+        On the free <strong>BASIC</strong> tier, VibeGalaxy enforces 1 team (<code>Core Team</code>) with up to <strong>4 active members (including the Scrum Master)</strong>. If you have 5 or more developer profiles in your local database (for example from an earlier build or after downgrading), none of your profiles are deleted &mdash; excess non-Scrum-Master developers are automatically unassigned from the active team/roster and remain safely on your studio bench.
+      </p>
+
+      <h2>Direct Downloads &amp; Automatic Updates</h2>
+      <p>
+        Official direct downloads for Windows (per-user <code>Setup.exe</code> and portable <code>.zip</code>) and Linux (<code>.deb</code>, <code>.rpm</code>, <code>.tar.gz</code>) are hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. Standard Windows installer builds check for updates automatically on startup, every 6 hours, and via <strong>Check for Updates</strong> in the About &amp; Diagnostics modal, verify SHA-256 checksums before updating, never interrupt an active sprint or ceremony, and relaunch cleanly. Microsoft Store MSIX installations remain Store-managed.
+      </p>
+
+      <h2>Licensing, Machine Transfers, Key Rotation &amp; Refunds</h2>
       <ul>
-        <li><strong>Moving to a New Computer:</strong> Use <strong>Settings &rarr; License &amp; Plan &rarr; Deactivate Machine</strong> to free a machine slot immediately before activating your <code>VGX-...</code> key on a new Windows or Linux workstation.</li>
-        <li><strong>Billing Portal &amp; Invoices:</strong> Manage payment methods, billing cycles, seats, VAT/tax IDs, or cancellations at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>.</li>
+        <li><strong>Moving to a New Computer &amp; Replacing Keys:</strong> Use <strong>Settings &rarr; License &amp; Plan &rarr; Deactivate Machine</strong> to free a slot before activating your <code>VGX-...</code> key on a new workstation. Active PRO, Ultra, and Commercial accounts show their current tier cleanly without upgrade prompts for lower/current plans.</li>
+        <li><strong>Commercial Portal Security, Key Rotation &amp; Seat Reductions:</strong> On <strong>Commercial</strong> accounts, shared <code>VGX-...</code> keys and encrypted offline desktop tokens are blocked from <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a> and the billing portal &mdash; billing-owner 6-digit email verification is required. Billing owners can view seat counts, deactivate individual machines, or <strong>rotate the license key</strong> (with an optional deactivate-all-machines toggle). Reducing Commercial seat counts automatically trims the oldest-seen excess machine activations.</li>
+        <li><strong>Billing Portal, VAT Invoices &amp; Purchase Orders:</strong> Paddle handles payment methods, seat count updates, VAT/Tax ID capture, and PDF invoices at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>; Purchase Orders &amp; Net-terms invoicing are arranged via <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a>.</li>
         <li><strong>14-Day Refund Policy:</strong> Eligible subscription purchases are covered by a 14-day refund window detailed at <a href="https://www.honeadevwrx.com/refunds">www.honeadevwrx.com/refunds</a>.</li>
       </ul>
     </section>

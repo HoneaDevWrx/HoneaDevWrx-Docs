@@ -4,28 +4,30 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 
 ## Products & Portal Structure
 
-- **Root Hub** ([`index.html`](index.html)) — Documentation directory linking to all products, support pages, legal disclosures, and [www.honeadevwrx.com](https://www.honeadevwrx.com).
+- **Root Hub** ([`index.html`](index.html)) — Documentation directory linking to all product categories, support pages, legal disclosures, [www.honeadevwrx.com/downloads](https://www.honeadevwrx.com/downloads), and [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing).
 - **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, VibeGalaxy, Paddle Billing, and the HoneaDevWrx License API.
 
-### Developer Tools
-- **VibeGalaxy** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Desktop `.NET 10 MAUI` virtual AI software development studio for Windows 10/11 (WinUI 3) and Linux (GTK4 `.deb` / `.rpm`):
-  - User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html)
-  - Support & Troubleshooting: [`vibegalaxy/support.html`](vibegalaxy/support.html)
-  - Privacy Policy: [`vibegalaxy/privacy-policy.html`](vibegalaxy/privacy-policy.html)
-  - Terms of Use: [`vibegalaxy/terms.html`](vibegalaxy/terms.html)
-- **CMakeVis** ([`cmakevis/index.html`](cmakevis/index.html)) — Visual CMake build-system designer and VS Code companion extension for Windows 10/11 and Linux:
+### Business Applications ([www.honeadevwrx.com/products/business](https://www.honeadevwrx.com/products/business))
+- **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&L reporting application for Android and Windows 10/11 (Storefront-only via Microsoft Store and Google Play):
+  - User Guide & Reference: [`ledgerstudio/index.html`](ledgerstudio/index.html) ([Markdown](ledgerstudio/USER_GUIDE.md))
+  - Privacy Policy: [`ledgerstudio/privacy-policy.html`](ledgerstudio/privacy-policy.html) ([Markdown](ledgerstudio/PRIVACY_POLICY.md))
+  - Support & FAQ: [`ledgerstudio/support.html`](ledgerstudio/support.html)
+  - Terms of Use: [`ledgerstudio/terms.html`](ledgerstudio/terms.html)
+
+### Software Development Tools ([www.honeadevwrx.com/products/dev-tools](https://www.honeadevwrx.com/products/dev-tools))
+- **CMakeVis** ([`cmakevis/index.html`](cmakevis/index.html)) — Visual CMake build-system designer and VS Code companion extension for Windows 10/11 and Linux ([Downloads](https://www.honeadevwrx.com/downloads#cmakevis)):
   - User Guide & Reference: [`cmakevis/index.html`](cmakevis/index.html) ([Markdown](cmakevis/USER_GUIDE.md))
   - VS Code Companion Extension Guide: [`cmakevis/vscode-extension.html`](cmakevis/vscode-extension.html) ([Markdown](cmakevis/VSCODE_EXTENSION.md))
   - Support & CLI Reference: [`cmakevis/support.html`](cmakevis/support.html)
   - Privacy Policy: [`cmakevis/privacy-policy.html`](cmakevis/privacy-policy.html)
   - Terms of Use: [`cmakevis/terms.html`](cmakevis/terms.html)
 
-### Business Applications
-- **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&L reporting application for Android and Windows 10/11:
-  - User Guide & Reference: [`ledgerstudio/index.html`](ledgerstudio/index.html) ([Markdown](ledgerstudio/USER_GUIDE.md))
-  - Privacy Policy: [`ledgerstudio/privacy-policy.html`](ledgerstudio/privacy-policy.html) ([Markdown](ledgerstudio/PRIVACY_POLICY.md))
-  - Support & FAQ: [`ledgerstudio/support.html`](ledgerstudio/support.html)
-  - Terms of Use: [`ledgerstudio/terms.html`](ledgerstudio/terms.html)
+### Agentic AI Tools ([www.honeadevwrx.com/products/agentic-ai](https://www.honeadevwrx.com/products/agentic-ai))
+- **VibeGalaxy** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Desktop `.NET 10 MAUI` virtual AI software development studio for Windows 10/11 (WinUI 3) and Linux (GTK4 `.deb` / `.rpm`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
+  - User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html)
+  - Support & Troubleshooting: [`vibegalaxy/support.html`](vibegalaxy/support.html)
+  - Privacy Policy: [`vibegalaxy/privacy-policy.html`](vibegalaxy/privacy-policy.html)
+  - Terms of Use: [`vibegalaxy/terms.html`](vibegalaxy/terms.html)
 
 ## Repository Layout
 

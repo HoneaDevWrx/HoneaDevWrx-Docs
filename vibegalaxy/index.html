@@ -28,13 +28,14 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Developer Tools / AI Studio &bull; VibeGalaxy</span>
+        <span class="badge">Agentic AI Tools &bull; VibeGalaxy</span>
         <h1>VibeGalaxy User Guide &amp; Reference</h1>
         <p>
           <strong>VibeGalaxy</strong> is a desktop <code>.NET 10 MAUI</code> virtual AI software development studio for <strong>Windows 10/11</strong> (WinUI 3 / MSIX) and <strong>Linux</strong> (GTK4 <code>.deb</code> &amp; <code>.rpm</code>). Act as the Stakeholder while role-based virtual developers collaborate in isolated Git worktrees using your locally installed CLI AI engines over <strong>ACP v2 &amp; v1</strong> and an authenticated local <strong>MCP</strong> team bus.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#installation">Installation</a>
+          <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#vibegalaxy">Download Free BASIC</a>
+          <a class="btn btn-outline" href="#installation">Installation</a>
           <a class="btn btn-outline" href="#cli-engines">Connecting CLI Engines</a>
           <a class="btn btn-outline" href="#licensing">Licensing &amp; Tiers</a>
           <a class="btn btn-outline" href="support.html">Support &amp; Troubleshooting</a>
@@ -86,12 +87,12 @@
         <tbody>
           <tr>
             <th>Windows 10/11 (Microsoft Store)</th>
-            <td>Signed <code>MSIX</code> package distributed via Microsoft Store and <code>winget</code> (<code>msstore</code> source). Runs native WinUI 3 with full host CLI discovery.</td>
+            <td>Signed <code>MSIX</code> package distributed via Microsoft Store and <code>winget</code> (<code>msstore</code> source). Runs native WinUI 3 with full host CLI discovery; updates remain Store-managed.</td>
             <td><code>%USERPROFILE%\.vibegalaxy</code></td>
           </tr>
           <tr>
             <th>Windows 10/11 (Direct Download)</th>
-            <td>Code-signed standalone installer downloaded directly from <a href="https://www.honeadevwrx.com">www.honeadevwrx.com</a>. Identical feature set and license portability with Store installs.</td>
+            <td>Standalone Windows installer (<code>Setup.exe</code>) &amp; portable archive hosted latest-only (no older versions) at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. Standard installs run automatic SHA-256-verified update checks (startup, every 6h, and manual <strong>Check for Updates</strong>) with silent relaunch (never interrupting active sprints); identical feature set and license portability with Store installs.</td>
             <td><code>%LOCALAPPDATA%\VibeGalaxy</code></td>
           </tr>
           <tr>
@@ -115,10 +116,10 @@
     <section class="section-card" id="demo-mode">
       <h2>2. First Launch &amp; Interactive Demo Mode</h2>
       <p>
-        VibeGalaxy includes a built-in, zero-setup <strong>Interactive Demo Mode</strong> powered by an isolated sandbox project (<em>TaskPulse</em>) and a simulated local provider (<code>demo-studio</code>). You can explore the full studio workflow immediately without installing any external AI CLI or spending tokens:
+        VibeGalaxy includes a built-in, zero-setup <strong>Interactive Demo Mode</strong> backed by an isolated canned sandbox project (<em>TaskPulse</em>) so you can walk through every studio page immediately without installing any external AI CLI, running simulated sprint executions, or spending tokens:
       </p>
       <ul>
-        <li><strong>Guided 5-Step Walkthrough:</strong> Observe the animated 2D Virtual Office, Conference Room ceremonies (Sprint Planning, Daily Stand-up, Sprint Review), parallel worktree coding, sandbox permission blocker handling, Vacation Oasis quota transitions, and side-by-side Virtual PR diffs.</li>
+        <li><strong>Guided 10-Step Walkthrough:</strong> Explore pre-populated canned studio screens across every page (Virtual Office, Team Studio, Epics, Sprint Board, Ceremonies, Virtual PRs, Governance, Sprint History, AI Engines, and Models &amp; License) plus the interactive <strong>Play Office Demo</strong> animation showcase (coding, pairing/talking, Vacation Oasis, and Rest &amp; Sleep Room).</li>
         <li><strong>Adaptive Technical Depth (<code>UserTechnicalLevel</code>):</strong> Set your stakeholder communication preference to <code>None</code>, <code>Small</code>, <code>Medium</code>, or <code>High</code>. Ceremonies, status updates, and demo launch instructions automatically adjust from plain-English explanations to Principal Engineer technical depth.</li>
         <li><strong>Clean Isolation:</strong> Exiting Demo Mode leaves your real studio database and repositories completely untouched.</li>
       </ul>
@@ -162,14 +163,14 @@
           <tr>
             <th>Antigravity &amp; Gemini CLI</th>
             <td><code>agy</code> / <code>gemini</code> (discovered automatically from system <code>PATH</code> or onboarding installer)</td>
-            <td>Interactive sign-in launched from Onboarding</td>
+            <td>In-app graphical sign-in modal (<code>agy login</code> / <code>--no-browser</code>) or external terminal fallback</td>
           </tr>
         </tbody>
       </table>
 
-      <h3>Onboarding, Rescanning &amp; Protocol Compliance</h3>
+      <h3>Onboarding, In-App Sign-In &amp; Protocol Compliance</h3>
       <ul>
-        <li><strong>Automatic Discovery &amp; Rescan:</strong> Open <strong>Onboarding</strong> to scan installed CLIs, launch setup/update scripts, and sign in. After finishing sign-in in the opened terminal, click <strong>Rescan System</strong>. Scans verify ACP readiness without sending a paid prompt by inspecting advertised session configuration options or opening an empty preview session.</li>
+        <li><strong>In-App Graphical CLI Sign-In &amp; Auto-Rescan:</strong> Open <strong>Onboarding</strong> to scan installed CLIs (with dedicated status checks for <code>agy</code> and <code>copilot</code> so already-authenticated terminals are detected accurately). Clicking <strong>Sign In</strong> opens an in-app graphical sign-in window that pipes CLI output and input directly in-app, auto-detects verification URLs and device codes with one-click open/copy actions, and automatically triggers a rescan when sign-in finishes (an external terminal fallback remains available). Scans verify ACP readiness without sending a paid prompt.</li>
         <li><strong>Dual ACP v2 &amp; v1 Negotiation:</strong> VibeGalaxy's ACP stdio client proposes <code>protocolVersion: 2</code> during <code>initialize</code> and automatically falls back to <code>protocolVersion: 1</code> for v1-only agents. An agent that does not advertise a model catalog uses its <em>provider default</em> rather than an invented model ID.</li>
         <li><strong>Single-Platform Selector (BASIC) vs. Multi-Engine (PRO+):</strong> On <strong>BASIC</strong>, if multiple CLIs are installed, select your single active engine on the Onboarding screen. You can switch your active engine between sprints (switching is locked only while a sprint is in active coding). Upgrading to <strong>PRO</strong> or higher enables all connected engines simultaneously.</li>
         <li><strong>Quota Probes &amp; Vacation Oasis:</strong> VibeGalaxy reads exposed account quota windows (such as Codex app-server rate-limit windows and Copilot SDK RPC premium-interaction balances) to render RPG-style token vitality bars. When a developer's provider hits a quota ceiling, they transition automatically to the <strong>Vacation Oasis</strong> until quota replenishes. For Claude Code limits, check <code>/usage</code> directly inside Claude Code. Missing or unsupported quota feeds remain cleanly marked unknown.</li>
@@ -202,7 +203,7 @@
         <li><strong>Templates &amp; Gap Warnings:</strong> Create teams from templates (<em>C++ Native</em>, <em>C# / .NET</em>, <em>Web Frontend</em>, <em>Python &amp; Data</em>, <em>DevOps &amp; Platform</em>), clone existing teams, or start blank. The editor flags staffing gaps such as missing builders, only one builder (peer Virtual PR review requires two), missing QA, or stack tags not covered by any member.</li>
         <li><strong>Stack Recommendation:</strong> In <strong>Ceremonies &rarr; Sprint Planning &rarr; Sprint Team</strong> (or via <strong>Staff Current Sprint</strong>), VibeGalaxy scans the sprint's epic repositories, goal, and vision text and marks the best-matching team <strong>&#9733; recommended</strong>. Selecting <strong>Whole studio</strong> staffs every developer.</li>
         <li><strong>Roster Snapshots:</strong> Once coding begins, the sprint holds a fixed roster snapshot used by dispatch, Desk Chat, stand-ups, reviews, peer review, and <code>ask_teammate</code>. Team changes apply during Sprint Planning only; to bring another developer in mid-sprint, use <strong>Reassign</strong> on the Board.</li>
-        <li><strong>Tier Caps:</strong> <strong>BASIC</strong> supports <code>Core Team</code> (1 team) with up to <strong>4 total studio members</strong> (sufficient for 1 Scrum Master + 2 builders for peer review + 1 QA). <strong>PRO</strong>, <strong>Ultra</strong>, and <strong>Commercial</strong> unlock unlimited teams and unlimited members.</li>
+        <li><strong>Tier Caps &amp; Bench Preservation:</strong> <strong>BASIC</strong> supports <code>Core Team</code> (1 team) with up to <strong>4 active members (Scrum Master counted)</strong> (sufficient for 1 Scrum Master + 2 builders for peer review + 1 QA). If your studio already contains 5+ developer profiles (for example after downgrading to BASIC), all developer profiles remain safely preserved on the studio bench while excess non-Scrum-Master members are automatically unassigned from the active team/roster. <strong>PRO</strong>, <strong>Ultra</strong>, and <strong>Commercial</strong> unlock unlimited teams and unlimited active members.</li>
       </ul>
     </section>
 
@@ -262,10 +263,10 @@
         VibeGalaxy uses unified cross-platform licensing powered by <strong>Paddle Billing</strong> (Merchant of Record) and the <strong>HoneaDevWrx License API</strong>. One paid personal license covers up to <strong>3 personal machines</strong> across Windows (Microsoft Store or Direct Download) and Linux.
       </p>
       <ul>
-        <li><strong>Activating a License:</strong> Purchase or upgrade at <a href="https://www.honeadevwrx.com/pricing">www.honeadevwrx.com/pricing</a> (or click <strong>Upgrade</strong> inside VibeGalaxy). You receive a <code>VGX-...</code> license key and automatic loopback activation; you can also paste your <code>VGX-...</code> key manually under <strong>Settings &rarr; License &amp; Plan</strong>.</li>
+        <li><strong>Activating &amp; Upgrading a License:</strong> Purchase or upgrade at <a href="https://www.honeadevwrx.com/pricing?category=agentic-ai">www.honeadevwrx.com/pricing</a> (or inside VibeGalaxy). You receive a <code>VGX-...</code> license key and automatic loopback activation, or you can paste/replace your key under <strong>Settings &rarr; License &amp; Plan</strong>. Active PRO, Ultra, and Commercial users see clear active-plan status badges rather than prompts to upgrade to lower/current tiers.</li>
         <li><strong>Encrypted Offline License:</strong> Activation stores an encrypted offline license locally inside your VibeGalaxy data directory (mode <code>0600</code> on Linux). VibeGalaxy validates the encrypted license completely offline on startup with a <strong>30-day offline grace window</strong>, so your studio keeps running on flights, trains, or intermittent networks.</li>
-        <li><strong>Managing Subscriptions &amp; Invoices:</strong> Update payment methods, switch plans, download VAT/B2B invoices, or cancel anytime through the self-service Paddle Customer Portal at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>.</li>
-        <li><strong>Non-Destructive Downgrade Guarantee:</strong> If a subscription cancels or lapses after the 30-day offline grace period, VibeGalaxy never aborts an active sprint and never deletes your extra teams, developers, style guides, model overrides, or sleep schedules from <code>vibegalaxy.db</code>. Re-subscribing restores your full configuration immediately.</li>
+        <li><strong>Managing Subscriptions, Commercial Seats &amp; Key Rotation:</strong> Update payment methods, switch plans, download B2B VAT/Tax ID PDF invoices (Purchase Orders &amp; Net-terms via <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a>), deactivate machines, or rotate license keys (with optional deactivate-all-machines) at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>. On <strong>Commercial</strong> accounts, shared <code>VGX-...</code> keys and encrypted offline desktop tokens are blocked from portal access &mdash; billing-owner 6-digit email verification is required, and reducing seat counts automatically trims the oldest-seen excess machine activations.</li>
+        <li><strong>Non-Destructive Downgrade Guarantee:</strong> If a subscription cancels or lapses after the 30-day offline grace period, VibeGalaxy never aborts an active sprint and never deletes your extra teams, developers (kept on the studio bench while clamping active BASIC rosters to 4 members including Scrum Master), style guides, model overrides, or sleep schedules from <code>vibegalaxy.db</code>. Re-subscribing restores your full configuration immediately.</li>
       </ul>
     </section>
 
@@ -301,7 +302,7 @@
           </tr>
           <tr>
             <th>Teams &amp; Studio Members</th>
-            <td>1 team (<code>Core Team</code>), up to 4 members</td>
+            <td>1 team (<code>Core Team</code>), up to 4 active members (Scrum Master counted; 5+ profiles preserved on bench)</td>
             <td>Unlimited teams &amp; members</td>
             <td>Unlimited teams &amp; members</td>
             <td>Unlimited teams &amp; members</td>
@@ -346,7 +347,7 @@
             <td>&mdash;</td>
             <td>&mdash;</td>
             <td>&mdash;</td>
-            <td>B2B VAT/invoices/POs, transferable seats, roadmap org policy baselines &amp; blueprints</td>
+            <td>B2B VAT/Tax ID &amp; PDF invoices via Paddle (POs &amp; Net-terms via support@honeadevwrx.com), billing-owner Email-OTP portal access (shared keys/tokens blocked), key rotation + optional deactivate-all, auto-trim oldest activations on seat reduction, roadmap org policy baselines</td>
           </tr>
           <tr>
             <th>Support Queue</th>
@@ -363,10 +364,12 @@
       </div>
 
       <div class="link-strip">
+        <a class="primary-link" href="https://www.honeadevwrx.com/downloads#vibegalaxy">Download Free BASIC</a>
         <a class="primary-link" href="support.html">Support &amp; Troubleshooting</a>
+        <a href="https://www.honeadevwrx.com/products/agentic-ai">Agentic AI Tools</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
-        <a href="https://www.honeadevwrx.com/pricing">View Pricing</a>
+        <a href="https://www.honeadevwrx.com/pricing?category=agentic-ai">View Pricing</a>
         <a href="../index.html">Documentation Hub</a>
       </div>
     </section>

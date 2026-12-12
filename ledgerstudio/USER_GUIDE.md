@@ -130,4 +130,6 @@ With **LedgerStudio Pro**, export a formatted **P&L Tax PDF** or four UTF-8 CSV 
 | **Encrypted Vault Backup** | Local device database storage | Encrypted `.lsvault` export & restore |
 | **CRM, Timer, Expenses & Mileage** | Included in full | Included in full |
 
+LedgerStudio is distributed and updated exclusively through **Microsoft Store** (Windows 10/11) and **Google Play** (Android) — it is not offered as a direct download. See [Business Applications](https://www.honeadevwrx.com/products/business) or [Business Pricing](https://www.honeadevwrx.com/pricing?category=business).
+
 For technical assistance, contact `support@honeadevwrx.com`.

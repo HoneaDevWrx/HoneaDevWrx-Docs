@@ -29,13 +29,14 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Developer Tools &bull; CMakeVis</span>
+        <span class="badge">Software Development Tools &bull; CMakeVis</span>
         <h1>CMakeVis User Guide &amp; Reference</h1>
         <p>
           Technical documentation for <strong>CMakeVis</strong> on Windows 10/11 and Linux: loading multi-directory <code>CMakeLists.txt</code> trees, inspecting target graphs, configuring compiler flags, managing <code>CMakePresets.json</code> inheritance, chaining <code>vcpkg</code> and Conan, previewing installs, and syncing with Visual Studio Code.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#getting-started">Getting Started</a>
+          <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#cmakevis">Download Free Basic</a>
+          <a class="btn btn-outline" href="#getting-started">Getting Started</a>
           <a class="btn btn-outline" href="#presets">Presets &amp; Toolchains</a>
           <a class="btn btn-outline" href="vscode-extension.html">VS Code Extension</a>
           <a class="btn btn-outline" href="support.html">Support &amp; CLI</a>
@@ -66,11 +67,15 @@
         <a href="#install-source">8. Install Preview &amp; CMake Source</a>
         <a href="#build-diagnostics">9. Build Pipeline &amp; Diagnostics</a>
         <a href="#vscode-integration">10. VS Code &amp; CLI Reference</a>
+        <a href="#licensing-updates">11. Licensing &amp; Automatic Updates</a>
       </div>
     </section>
 
     <section class="section-card" id="getting-started">
       <h2>1. Projects, Subprojects &amp; Baseline Snapshots</h2>
+      <p>
+        Download the latest Windows Installer (<code>Setup.exe</code>, hosted latest-only on Azure Blob Storage with <code>SHA256SUMS.txt</code> and built-in SHA-256-verified automatic update checks), Windows Portable archive, or native Linux packages directly from <a href="https://www.honeadevwrx.com/downloads#cmakevis">www.honeadevwrx.com/downloads</a>. Microsoft Store MSIX installations remain Store-managed.
+      </p>
       <ul>
         <li><strong>Clean Startup Canvas:</strong> CMakeVis launches to a clean blank workspace (<code>UntitledProject</code>, CMake 3.24, C++20 default) with in-memory system default presets, allowing immediate greenfield authoring or opening an existing repository without pre-populated template artifacts.</li>
         <li><strong>New Project:</strong> Select <strong>Project &rarr; New Project</strong> and choose a root directory; CMakeVis binds the workspace root without writing unsolicited starter files until you scaffold or export.</li>
@@ -247,9 +252,21 @@
       <p>
         CMakeVis also ships a companion Visual Studio Code extension and command-line flags (<code>--open &lt;path&gt;</code>, <code>--preset &lt;name&gt;</code>, <code>--self-test</code>, and <code>--self-test --screenshot &lt;png&gt;</code> for exporting a 1400&times;900 dependency graph snapshot). See the <a href="vscode-extension.html">CMakeVis Companion VS Code Extension Documentation &rarr;</a>
       </p>
+    </section>
+
+    <section class="section-card" id="licensing-updates">
+      <h2>11. Licensing, Pro Management &amp; Automatic Updates</h2>
+      <ul>
+        <li><strong>Pro License Panel:</strong> Once <strong>CMakeVis Pro</strong> is activated, the License modal shows your active Pro status and offline renewal date without prompting you to upgrade to Pro. Pro subscribers without Priority Support see an optional <strong>Priority Support Add-On</strong> option, and key entry is collapsed neatly behind a <strong>Switch / Replace License Key</strong> toggle.</li>
+        <li><strong>Self-Service Billing, Devices &amp; Key Rotation:</strong> Manage payment methods, VAT/Tax ID PDF invoices, activated machines (up to 3 personal machines across Windows &amp; Linux), or email-verified license key rotation (with optional deactivate-all-machines) at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>.</li>
+        <li><strong>Automatic Updates (Direct Windows Installs):</strong> Standard Windows installer (<code>Setup.exe</code>) installs check for newer releases on startup, every 6 hours, and on demand via <strong>Help &rarr; Check for Updates...</strong> (or the <strong>About</strong> modal), verify installer SHA-256 checksums before launching, never interrupt an active build, and relaunch cleanly after updating. Microsoft Store MSIX installs remain managed by the Microsoft Store.</li>
+      </ul>
 
       <div class="link-strip">
+        <a class="primary-link" href="https://www.honeadevwrx.com/downloads#cmakevis">Download Free Basic</a>
         <a class="primary-link" href="vscode-extension.html">VS Code Extension Guide</a>
+        <a href="https://www.honeadevwrx.com/products/dev-tools">Software Dev Tools</a>
+        <a href="https://www.honeadevwrx.com/pricing?category=dev-tools">Pricing</a>
         <a href="support.html">Support &amp; CLI Reference</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
