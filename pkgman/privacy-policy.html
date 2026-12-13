@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PkgMan Privacy Policy — HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Documentation Hub</a>
+        <a href="index.html">PkgMan Guide</a>
+        <a href="support.html">Support &amp; CLI</a>
+        <a class="active" href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-card">
+      <span class="badge">Software Development Tools &bull; PkgMan &bull; Effective December 12, 2026</span>
+      <h1>Privacy Policy for PkgMan</h1>
+      <p>
+        This Privacy Policy explains how <strong>HoneaDevWrx</strong> handles data in the <strong>PkgMan (Universal Package Manager)</strong> desktop application for Windows 10/11 and Linux.
+      </p>
+
+      <table class="meta-table">
+        <tbody>
+          <tr><th>Application</th><td>PkgMan (Universal Package Manager)</td></tr>
+          <tr><th>Supported Platforms</th><td>Windows 10/11 and Linux (GTK4)</td></tr>
+          <tr><th>Licensing Model</th><td>100% Freeware &bull; No Account Required</td></tr>
+          <tr><th>Core Execution Model</th><td>100% Local Execution &bull; Zero Telemetry</td></tr>
+          <tr><th>Privacy Inquiries</th><td><a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></td></tr>
+        </tbody>
+      </table>
+
+      <h2>1. Zero Telemetry &amp; Privacy Commitment</h2>
+      <p>
+        HoneaDevWrx respects user privacy and does <strong>not</strong> collect, inspect, sell, or distribute your package inventories, project paths, exported manifests, build logs, or usage analytics. PkgMan includes zero analytics SDKs, advertising identifiers, or behavioral tracking libraries, and requires no user account or sign-in.
+      </p>
+
+      <h2>2. Local Data, Workspaces &amp; Migration Storage</h2>
+      <ul>
+        <li><strong>Local SQLite &amp; Configuration State:</strong> Configured manager instances, build logs, theme settings, and local settings persist strictly on your workstation under <code>%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db</code> on Windows (or <code>~/.local/share/HoneaDevWrx/PkgMan/pkgman.db</code> on Linux). When upgrading from earlier local previews (<code>VibeGalaxy\PkgMan</code>, <code>VPkg</code>, or <code>PackageManager</code>), legacy files are copied non-destructively into the current directory.</li>
+        <li><strong>Isolated App-Managed Tool Roots:</strong> Optional App-Managed installs for <code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, and <code>NuGet</code> store packages and toolchains inside <code>%LOCALAPPDATA%\pkgman\</code> (Windows), <code>~/.pkgman/</code> (Linux), or a directory you explicitly choose.</li>
+        <li><strong>Exported Project Files:</strong> Exported configurations (such as <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, <code>CMakePresets.json</code>, <code>conanfile.txt</code>, <code>requirements.txt</code>, or <code>Directory.Packages.props</code>) are written strictly to the folder you select and never include UI preferences or machine identifiers.</li>
+      </ul>
+
+      <h2>3. Local CLI Invocation &amp; Third-Party Package Registries</h2>
+      <p>
+        When you search, install, bootstrap, or upgrade packages, PkgMan runs the local CLI tools configured on your machine (<code>pip</code>, <code>dotnet</code>/<code>nuget</code>, <code>winget</code>, <code>apt</code>, <code>yum</code>/<code>dnf</code>, <code>vcpkg</code>, <code>conan</code>, <code>git</code>) and queries package metadata directly from upstream registries (such as PyPI's public JSON API) as initiated by you. Any downloads fetched by those upstream package managers occur directly between your machine and those third-party registries under their respective privacy policies.
+      </p>
+
+      <h2>4. Support Communications</h2>
+      <p>
+        If you email <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a> with a question or diagnostic log, HoneaDevWrx uses that information solely to investigate and respond to your support request.
+      </p>
+
+      <h2>5. Contact Information</h2>
+      <p>
+        For privacy questions regarding PkgMan, contact <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">PkgMan Guide</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

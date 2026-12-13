@@ -5,7 +5,7 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 ## Products & Portal Structure
 
 - **Root Hub** ([`index.html`](index.html)) — Documentation directory linking to all product categories, support pages, legal disclosures, [www.honeadevwrx.com/downloads](https://www.honeadevwrx.com/downloads), and [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing).
-- **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, VibeGalaxy, Paddle Billing, and the HoneaDevWrx License API.
+- **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, PkgMan, VibeGalaxy, Paddle Billing, and the HoneaDevWrx License API.
 
 ### Business Applications ([www.honeadevwrx.com/products/business](https://www.honeadevwrx.com/products/business))
 - **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&L reporting application for Android and Windows 10/11 (Storefront-only via Microsoft Store and Google Play):
@@ -21,6 +21,11 @@ Official product user guides, CLI and IDE integration references, troubleshootin
   - Support & CLI Reference: [`cmakevis/support.html`](cmakevis/support.html)
   - Privacy Policy: [`cmakevis/privacy-policy.html`](cmakevis/privacy-policy.html)
   - Terms of Use: [`cmakevis/terms.html`](cmakevis/terms.html)
+- **PkgMan** ([`pkgman/index.html`](pkgman/index.html)) — 100% Free Universal Package Manager for Windows 10/11 and Linux (`vcpkg`, `Conan`, `pip`, `NuGet`, `winget`, `apt`, `yum`) ([Downloads](https://www.honeadevwrx.com/downloads#pkgman)):
+  - User Guide & Reference: [`pkgman/index.html`](pkgman/index.html) ([Markdown](pkgman/USER_GUIDE.md))
+  - Support & CLI Reference: [`pkgman/support.html`](pkgman/support.html)
+  - Privacy Policy: [`pkgman/privacy-policy.html`](pkgman/privacy-policy.html)
+  - Terms of Use: [`pkgman/terms.html`](pkgman/terms.html)
 
 ### Agentic AI Tools ([www.honeadevwrx.com/products/agentic-ai](https://www.honeadevwrx.com/products/agentic-ai))
 - **VibeGalaxy** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Desktop `.NET 10 MAUI` virtual AI software development studio for Windows 10/11 (WinUI 3) and Linux (GTK4 `.deb` / `.rpm`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
@@ -34,8 +39,8 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 - `index.html` — Product documentation hub
 - `privacy-policy.html` — Global privacy policy
 - `assets/css/styles.css` — Shared dark-theme documentation stylesheet
-- `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `cmakevis-icon.svg`, `ledgerstudio-icon.png`), and screenshots
-- `vibegalaxy/`, `cmakevis/`, `ledgerstudio/` — Product guides, support pages, privacy policies, and terms of use
+- `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `cmakevis-icon.svg`, `pkgman-icon.svg`, `ledgerstudio-icon.png`), and screenshots
+- `vibegalaxy/`, `cmakevis/`, `pkgman/`, `ledgerstudio/` — Product guides, support pages, privacy policies, and terms of use
 
 ## Contact
 

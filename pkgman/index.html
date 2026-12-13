@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PkgMan — User Guide &amp; Technical Documentation | HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Documentation Hub</a>
+        <a class="active" href="index.html">PkgMan Guide</a>
+        <a href="support.html">Support &amp; CLI</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner split">
+      <div>
+        <span class="badge">Software Development Tools &bull; PkgMan &bull; 100% Free</span>
+        <h1>PkgMan User Guide &amp; Reference</h1>
+        <p>
+          Technical documentation for <strong>PkgMan (Universal Package Manager)</strong> on Windows 10/11 and Linux: managing <code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, <code>NuGet</code>, <code>winget</code>, <code>apt</code>, and <code>yum</code>/<code>dnf</code> from one Obsidian dark-first workspace with isolated app-managed directories and CMake toolchain exports.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#pkgman">Download Free</a>
+          <a class="btn btn-outline" href="#onboarding">3-Mode Onboarding</a>
+          <a class="btn btn-outline" href="#cmake-exports">CMake Bundles</a>
+          <a class="btn btn-outline" href="support.html">Support &amp; CLI</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-img" src="../assets/images/pkgman-feature.svg" alt="PkgMan Obsidian Dark Workspace showing Environment Health Ring, 7 package managers, selected dependencies, and CMake Toolchain Bundle preview" />
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-card" id="overview">
+      <h2>Documentation Overview &amp; Contents</h2>
+      <p>
+        <strong>PkgMan</strong> is a free, local desktop application for <strong>Windows 10/11</strong> and <strong>Linux (GTK4)</strong> published by <strong>HoneaDevWrx</strong>. It unifies language, C/C++, and OS package management inside a single responsive workspace backed by local SQLite storage and direct execution of your native CLI toolchains&mdash;with zero telemetry and no accounts required.
+      </p>
+
+      <h3>Documentation Contents</h3>
+      <div class="doc-toc">
+        <a href="#installation">1. Installation &amp; Quick Start</a>
+        <a href="#onboarding">2. 3-Mode Onboarding vs. Host System Only</a>
+        <a href="#managers">3. Supported Package Managers</a>
+        <a href="#variants-elevation">4. Multi-Variant C++ Builds &amp; Elevation</a>
+        <a href="#cmake-exports">5. Selective Exports &amp; CMake Toolchain Bundles</a>
+        <a href="#theming-cli">6. Obsidian Dark/Light Theme &amp; CLI Flags</a>
+      </div>
+    </section>
+
+    <section class="section-card" id="installation">
+      <h2>1. Installation, Verification &amp; Local Storage</h2>
+      <p>
+        Download the latest official release directly from <a href="https://www.honeadevwrx.com/downloads#pkgman">www.honeadevwrx.com/downloads#pkgman</a>:
+      </p>
+      <ul>
+        <li><strong>Windows 10/11 (x64):</strong> Run the zero-UAC per-user <code>PkgMan-Setup-&lt;version&gt;-win-x64.exe</code> installer or extract the self-contained portable <code>.zip</code> archive and run <code>PackageManager.App.exe</code>.</li>
+        <li><strong>Linux (x64, GTK4):</strong> Install the native <code>.deb</code> package on Debian/Ubuntu (<code>sudo apt install ./pkgman_*.deb</code>), the <code>.rpm</code> package on Fedora/RHEL/openSUSE (<code>sudo dnf install ./pkgman-*.rpm</code>), or extract the portable <code>.tar.gz</code> archive and launch <code>./pkgman</code>.</li>
+        <li><strong>SHA-256 Checksum Verification:</strong> Every release includes <code>SHA256SUMS.txt</code> so you can verify downloads locally with PowerShell <code>Get-FileHash</code> or <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>.</li>
+        <li><strong>Local Database &amp; Seamless Migration:</strong> PkgMan persists your registered manager instances, build logs, and theme preferences locally in <code>%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db</code> on Windows (and under <code>~/.local/share/HoneaDevWrx/PkgMan/pkgman.db</code> on Linux). Legacy <code>VPkg</code> (<code>vpkg.db</code>) and earlier <code>pkgman.db</code> directories are migrated non-destructively on first launch.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="onboarding">
+      <h2>2. Three-Mode Onboarding vs. Host System Only</h2>
+      <p>
+        When clicking <strong>+ Add Package Manager</strong>, PkgMan separates cross-project developer toolchains that support isolation from operating-system package managers:
+      </p>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/pkgman-add-manager.png" alt="PkgMan Add Package Manager modal showing Existing Global, Custom Path, and App-Managed Dir modes with live CLI auto-detection" />
+        <figcaption>3-Mode Manager Onboarding &mdash; Auto-detect Existing Global installations, specify a Custom Path, or bootstrap an isolated App-Managed Dir for vcpkg, Conan, pip, and NuGet.</figcaption>
+      </figure>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Onboarding Mode</th>
+            <th>Applicable Managers</th>
+            <th>How It Works</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Existing Global</th>
+            <td><code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, <code>NuGet</code></td>
+            <td>Auto-detects installations on your workstation via <code>VCPKG_ROOT</code>, Visual Studio / <code>vswhere</code>, <code>CONAN_HOME</code>, <code>VIRTUAL_ENV</code>, <code>py -0p</code>, <code>DOTNET_ROOT</code>, and <code>PATH</code>.</td>
+          </tr>
+          <tr>
+            <th>Custom Path</th>
+            <td><code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, <code>NuGet</code></td>
+            <td>Browse to a specific repository root, virtual environment, or executable path (validates path safety and surfaces warnings for whitespace-heavy C++ tool paths).</td>
+          </tr>
+          <tr>
+            <th>App-Managed Dir</th>
+            <td><code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, <code>NuGet</code></td>
+            <td>Click <strong>Install &amp; Add Manager</strong> to bootstrap an isolated root under <code>%LOCALAPPDATA%\pkgman\</code> (Windows) or <code>~/.pkgman/</code> (Linux) with preflight checks and isolated environment variables (<code>VIRTUAL_ENV</code>, <code>PIP_CACHE_DIR</code>, <code>VCPKG_ROOT</code>, <code>CONAN_HOME</code>, <code>NUGET_PACKAGES</code>, <code>DOTNET_CLI_HOME</code>, generated <code>NuGet.Config</code>).</td>
+          </tr>
+          <tr>
+            <th>Host System Only</th>
+            <td><code>winget</code>, <code>apt</code>, <code>yum</code> / <code>dnf</code></td>
+            <td>Managed cleanly at the OS level using native system binaries and explicit opt-in elevation prompts; isolated directory creation is disabled by design.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="managers">
+      <h2>3. Supported Package Managers &amp; Project Scoping</h2>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/pkgman-pip.png" alt="PkgMan workspace displaying Python pip installed package inventory, Environment Health Ring, periodic update schedule, and connected managers sidebar" />
+        <figcaption>Installed Package Inventory &amp; Update Scheduler &mdash; Filter installed packages per manager, track CLI readiness and update schedules in the sidebar, and switch between Obsidian Dark and Light modes.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>vcpkg:</strong> Inspects classic and manifest-mode ports, supports port feature toggles (<code>PackageVariantKey</code>), custom triplets, git registry baseline detection, and directory scoping to folders containing <code>vcpkg.json</code>.</li>
+        <li><strong>Conan 2.x:</strong> Lists cached recipes and reads project requirements from both <code>conanfile.txt</code> and <code>conanfile.py</code>, lets you attach custom <code>-o key=value</code> recipe options and profiles, and supports isolated venv-backed Conan installs.</li>
+        <li><strong>pip (Python):</strong> Searches PyPI (cached metadata via <code>PyPiSearchClient</code>), manages packages in existing system/project interpreters or isolated app-managed virtualenvs, and supports <code>ProjectScopePath</code> targeting <code>.venv</code>/<code>venv</code>/<code>env</code>.</li>
+        <li><strong>NuGet (.NET):</strong> Inspects package references across <code>.csproj</code>, <code>.sln</code>, and <code>.slnx</code> scopes or manages an isolated local package/tool environment without polluting global user caches.</li>
+        <li><strong>winget (Windows) / apt &amp; yum/dnf (Linux):</strong> Search, install, upgrade, and remove native host applications and system libraries with status tracking inside the Environment Health Ring.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="variants-elevation">
+      <h2>4. Multi-Variant C++ Workflows &amp; Explicit Elevation Consent</h2>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/pkgman-search.png" alt="PkgMan vcpkg Search &amp; Install view with variant indicators, Configure Variant drawer trigger, and + Export staging buttons" />
+        <figcaption>Registry Search &amp; Variant Staging &mdash; Browse vcpkg search results with installed triplet badges, open Configure Variant for triplet/feature edits, or click + Export to stage packages.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Variant Config Drawer &amp; Compiler Build Logs:</strong> C++ ports and recipes distinguish sibling variants by target triplet/profile, features, and Conan options (showing <code>Variant N of M</code> indicators). Open <strong>Configure Variant</strong> to switch triplets, append features or <code>shared=True</code> / <code>fPIC=True</code> options, preview the exact CLI invocation, and review expandable build output logs per package.</li>
+        <li><strong>Strict Elevation Guardrails:</strong> PkgMan <strong>never</strong> silently escalates privileges. When an operation on <code>winget</code>, <code>apt</code>, <code>yum</code>, or a system Python interpreter requires admin permissions, the provider returns <code>RequiresElevation</code> and prompts you in the UI banner before invoking OS authorization (Windows UAC <code>runas</code> or Linux <code>pkexec</code>/<code>sudo</code>).</li>
+        <li><strong>Periodic Update Checks:</strong> A background scheduler refreshes package update availability on configured intervals and summarizes actionable upgrades across all managers in the sidebar Health Ring.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="cmake-exports">
+      <h2>5. Selective Dependency Exports &amp; CMake Toolchain Bundles</h2>
+      <p>
+        Rather than exporting every tool or utility in an environment blindly, PkgMan lets you check specific installed packages or stage search/variant candidates (<strong>+ Export</strong> in search cards or <strong>Stage for Export</strong> inside the Variant Drawer), filter by target triplet/toolchain, toggle version pinning or features/options, and preview generated files live before writing to your project directory:
+      </p>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/pkgman-export.png" alt="PkgMan Selective Dependency Export panel with vcpkg.json format selector, Toolchain filter, Selected only toggle, and live JSON preview" />
+        <figcaption>Selective Export &amp; Live Manifest Preview &mdash; Filter exported packages by selection and toolchain triplet, toggle version pinning or features, and inspect live vcpkg/Conan/CMake output before exporting.</figcaption>
+      </figure>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Supported Project &amp; Toolchain Export Formats</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>vcpkg</th>
+            <td><code>vcpkg.json</code>, <code>vcpkg-configuration.json</code> (git builtin baseline), <code>CMakePresets.json</code>, <code>vcpkg-toolchain.cmake</code>, and the 4-file <strong>CMake Toolchain Bundle</strong> (all four files written atomically to one directory).</td>
+          </tr>
+          <tr>
+            <th>Conan</th>
+            <td><code>conanfile.txt</code>, <code>conanfile.py</code>, <code>conan-profile.ini</code>, <code>CMakePresets.json</code>, <code>conan-toolchain.cmake</code>, and the 4-file <strong>CMake Toolchain Bundle</strong>.</td>
+          </tr>
+          <tr>
+            <th>pip</th>
+            <td><code>requirements.txt</code> (filtered cleanly to selected dependencies, with optional version pinning).</td>
+          </tr>
+          <tr>
+            <th>NuGet</th>
+            <td><code>PackageReferences.props</code>, <code>Directory.Packages.props</code> (Central Package Management), <code>packages.config</code>, and <code>dotnet-tools.json</code>.</td>
+          </tr>
+          <tr>
+            <th>winget / apt / yum</th>
+            <td><code>packages.json</code> (<code>winget import</code> manifest), <code>packages.txt</code>, and executable <code>install-packages.sh</code> bootstrap scripts.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout notice">
+        <strong>Safe Export Sanitation:</strong> PkgMan never leaks UI settings (such as workspace names or theme preferences) into exported manifest files and validates output paths and filenames against path traversal before writing.
+      </div>
+    </section>
+
+    <section class="section-card" id="theming-cli">
+      <h2>6. Obsidian Dark/Light Theme, Shortcuts &amp; CLI Flags</h2>
+      <ul>
+        <li><strong>Modern Dark-First Theme:</strong> Launches in Obsidian Dark (with matching dark Windows title bar via WinUI <code>AppWindowTitleBar</code>) and supports one-click toggling to Daylight Light mode; all semantic palettes meet WCAG AA contrast targets.</li>
+        <li><strong>Command-Line Flags:</strong>
+          <ul>
+            <li><code>--use-fakes</code> &mdash; Opens PkgMan with deterministic demo/in-memory managers so you can explore CMake toolchain exports, Search, Variant Drawers, and 3-mode onboarding without altering host packages.</li>
+            <li><code>--smoke-test</code> &mdash; Automated window initialization self-check writing diagnostics to <code>logs/startup.log</code>.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="link-strip">
+        <a class="primary-link" href="https://www.honeadevwrx.com/downloads#pkgman">Download PkgMan (Free)</a>
+        <a href="https://www.honeadevwrx.com/products/pkgman">Product Page</a>
+        <a href="https://www.honeadevwrx.com/products/dev-tools">Software Dev Tools</a>
+        <a href="support.html">Support &amp; CLI Reference</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="../index.html">Documentation Hub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
