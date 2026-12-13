@@ -16,13 +16,29 @@
       </a>
       <nav class="nav-links">
         <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a class="active" href="index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger" href="products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Category</div>
+              <a href="products.html#business-apps">
+                <strong>Business Applications</strong>
+                <span>LedgerStudio</span>
+              </a>
+              <a href="products.html#dev-tools">
+                <strong>Software Development Tools</strong>
+                <span>CMakeVis &middot; PkgMan</span>
+              </a>
+              <a href="products.html#agentic-ai">
+                <strong>Agentic AI Tools</strong>
+                <span>VibeGalaxy</span>
+              </a>
+            </div>
+          </div>
+        </div>
         <a href="https://www.honeadevwrx.com/downloads">Downloads</a>
         <a href="https://www.honeadevwrx.com/pricing">Pricing</a>
-        <a class="active" href="index.html">Documentation Hub</a>
-        <a href="ledgerstudio/index.html">LedgerStudio</a>
-        <a href="cmakevis/index.html">CMakeVis</a>
-        <a href="pkgman/index.html">PkgMan</a>
-        <a href="vibegalaxy/index.html">VibeGalaxy</a>
         <a href="privacy-policy.html">Privacy</a>
       </nav>
     </div>
@@ -34,13 +50,13 @@
         <span class="badge">docs.honeadevwrx.com &bull; Reference Portal</span>
         <h1>HoneaDevWrx Documentation Portal</h1>
         <p>
-          Technical user guides, installation instructions, CLI and integration references, troubleshooting FAQs, privacy disclosures, and licensing terms for <strong>LedgerStudio</strong>, <strong>CMakeVis</strong>, <strong>PkgMan</strong>, and <strong>VibeGalaxy</strong>.
+          Technical user guides, installation instructions, CLI and integration references, troubleshooting FAQs, privacy disclosures, and licensing terms across our product catalog.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="vibegalaxy/index.html">VibeGalaxy Guide</a>
-          <a class="btn btn-outline" href="cmakevis/index.html">CMakeVis Guide</a>
-          <a class="btn btn-outline" href="pkgman/index.html">PkgMan Guide</a>
-          <a class="btn btn-outline" href="ledgerstudio/index.html">LedgerStudio Guide</a>
+          <a class="btn btn-primary" href="products.html">Browse All Products</a>
+          <a class="btn btn-outline" href="products.html#business-apps">Business Applications</a>
+          <a class="btn btn-outline" href="products.html#dev-tools">Software Dev Tools</a>
+          <a class="btn btn-outline" href="products.html#agentic-ai">Agentic AI Tools</a>
           <a class="btn btn-outline" href="#support">Legal &amp; Support Index</a>
         </div>
       </div>
@@ -52,129 +68,56 @@
   </section>
 
   <main class="container">
-    <section class="category-section" id="business-apps">
-      <div class="category-banner">
-        <h2>Business Applications</h2>
-        <span class="category-tag">Invoicing, Operations &amp; Financial Recordkeeping</span>
+    <section class="section-card">
+      <h2>Browse Documentation by Category</h2>
+      <p>
+        Open <a href="products.html"><strong>Products</strong></a> for the full master product index, or jump straight into a category below:
+      </p>
+
+      <div class="grid">
+        <article class="card pillar-card category-hub-card" id="business-apps">
+          <div>
+            <span class="category-tag">Business Applications</span>
+            <h3>Invoicing, CRM &amp; Recordkeeping</h3>
+            <p>
+              User manual, encrypted backup transfer instructions, store support FAQs, and legal disclosures for <strong>LedgerStudio</strong> (Android &amp; Windows 10/11).
+            </p>
+          </div>
+          <div class="link-strip">
+            <a class="primary-link" href="products.html#business-apps">View Business Docs &rarr;</a>
+            <a href="ledgerstudio/index.html">LedgerStudio Guide</a>
+          </div>
+        </article>
+
+        <article class="card pillar-card purple category-hub-card" id="dev-tools">
+          <div>
+            <span class="category-tag dev">Software Development Tools</span>
+            <h3>CMake, Packages &amp; IDE Tooling</h3>
+            <p>
+              Full guides, CMake presets &amp; toolchain bundle exports, VS Code Companion references, and support docs for <strong>CMakeVis</strong> and <strong>PkgMan</strong>.
+            </p>
+          </div>
+          <div class="link-strip">
+            <a class="primary-link" href="products.html#dev-tools">View Dev Tools Docs &rarr;</a>
+            <a href="cmakevis/index.html">CMakeVis Guide</a>
+            <a href="pkgman/index.html">PkgMan Guide</a>
+          </div>
+        </article>
+
+        <article class="card pillar-card category-hub-card" id="agentic-ai">
+          <div>
+            <span class="category-tag dev">Agentic AI Tools</span>
+            <h3>Governed Multi-Agent Studios</h3>
+            <p>
+              Workspace architecture, ACP/MCP configuration, 4-tier licensing, Commercial governance, and WSL2 setup for <strong>VibeGalaxy</strong>.
+            </p>
+          </div>
+          <div class="link-strip">
+            <a class="primary-link" href="products.html#agentic-ai">View Agentic AI Docs &rarr;</a>
+            <a href="vibegalaxy/index.html">VibeGalaxy Guide</a>
+          </div>
+        </article>
       </div>
-
-      <article class="app-catalog-card">
-        <div class="app-card-header">
-          <img class="app-icon-lg" src="assets/images/ledgerstudio-icon.png" alt="LedgerStudio Application Icon" />
-          <div>
-            <h3><a href="ledgerstudio/index.html">LedgerStudio</a></h3>
-            <div class="pill-row">
-              <span class="pill biz">Business Applications</span>
-              <span class="pill biz">Android</span>
-              <span class="pill biz">Windows 10/11</span>
-              <span class="pill biz">Microsoft Store &amp; Google Play</span>
-            </div>
-          </div>
-        </div>
-        <p>
-          Offline-capable client CRM, quotation, invoicing, job stopwatch, expense tracking, business mileage, and cash-basis P&amp;L reporting utility for small shops, trades, and independent contractors, featuring local SQLite storage and encrypted <code>.lsvault</code> cross-device migration. Distributed exclusively through official storefronts (Microsoft Store and Google Play).
-        </p>
-        <div class="link-strip">
-          <a class="primary-link" href="ledgerstudio/index.html">User Guide &amp; Reference &rarr;</a>
-          <a href="https://www.honeadevwrx.com/products/business">Business Category</a>
-          <a href="ledgerstudio/support.html">Support &amp; FAQ</a>
-          <a href="ledgerstudio/privacy-policy.html">Privacy Policy</a>
-          <a href="ledgerstudio/terms.html">Terms of Use</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="category-section" id="dev-tools">
-      <div class="category-banner">
-        <h2>Software Development Tools</h2>
-        <span class="category-tag dev">Build-System Engineering &amp; IDE Tooling</span>
-      </div>
-
-      <article class="app-catalog-card">
-        <div class="app-card-header">
-          <img class="app-icon-lg" src="assets/images/cmakevis-icon.svg" alt="CMakeVis Application Icon" />
-          <div>
-            <h3><a href="cmakevis/index.html">CMakeVis</a></h3>
-            <div class="pill-row">
-              <span class="pill dev">Software Development Tools</span>
-              <span class="pill dev">Windows 10/11</span>
-              <span class="pill dev">Linux</span>
-              <span class="pill dev">VS Code Companion Extension</span>
-            </div>
-          </div>
-        </div>
-        <p>
-          Visual CMake build-system designer and dependency inspector for C/C++ repositories. Load multi-directory <code>CMakeLists.txt</code> trees, configure targets, compiler flags, <code>CMakePresets.json</code> inheritance, <code>vcpkg</code>/Conan toolchains, install previews, and build pipelines with bi-directional Visual Studio Code integration.
-        </p>
-        <div class="link-strip">
-          <a class="primary-link" href="cmakevis/index.html">User Guide &amp; Reference &rarr;</a>
-          <a class="primary-link" href="cmakevis/vscode-extension.html">VS Code Extension Guide &rarr;</a>
-          <a href="https://www.honeadevwrx.com/downloads#cmakevis">Download Free Basic</a>
-          <a href="https://www.honeadevwrx.com/products/dev-tools">Dev Tools Category</a>
-          <a href="cmakevis/support.html">Support &amp; Troubleshooting</a>
-          <a href="cmakevis/privacy-policy.html">Privacy Policy</a>
-          <a href="cmakevis/terms.html">Terms of Use</a>
-        </div>
-      </article>
-
-      <article class="app-catalog-card">
-        <div class="app-card-header">
-          <img class="app-icon-lg" src="assets/images/pkgman-icon.svg" alt="PkgMan Application Icon" />
-          <div>
-            <h3><a href="pkgman/index.html">PkgMan</a></h3>
-            <div class="pill-row">
-              <span class="pill dev">Software Development Tools</span>
-              <span class="pill dev">100% Free</span>
-              <span class="pill dev">Windows &amp; Linux</span>
-              <span class="pill dev">CMake Toolchain Bundles</span>
-            </div>
-          </div>
-        </div>
-        <p>
-          Universal Package Manager unifying <code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, <code>NuGet</code>, <code>winget</code>, <code>apt</code>, and <code>yum</code>/<code>dnf</code> with 3-mode onboarding (Existing Global, Custom Path, and isolated App-Managed Directories), multi-variant C++ build logs, and selective exports for <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, Conan files, and CMake toolchain bundles.
-        </p>
-        <div class="link-strip">
-          <a class="primary-link" href="pkgman/index.html">User Guide &amp; Reference &rarr;</a>
-          <a href="https://www.honeadevwrx.com/downloads#pkgman">Download Free</a>
-          <a href="https://www.honeadevwrx.com/products/dev-tools">Dev Tools Category</a>
-          <a href="pkgman/support.html">Support &amp; Troubleshooting</a>
-          <a href="pkgman/privacy-policy.html">Privacy Policy</a>
-          <a href="pkgman/terms.html">Terms of Use</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="category-section" id="agentic-ai">
-      <div class="category-banner">
-        <h2>Agentic AI Tools</h2>
-        <span class="category-tag dev">Governed Multi-Agent Engineering Studios</span>
-      </div>
-
-      <article class="app-catalog-card">
-        <div class="app-card-header">
-          <img class="app-icon-lg" src="assets/images/vibegalaxy-icon.svg" alt="VibeGalaxy Application Icon" />
-          <div>
-            <h3><a href="vibegalaxy/index.html">VibeGalaxy</a></h3>
-            <div class="pill-row">
-              <span class="pill dev">Agentic AI Tools</span>
-              <span class="pill dev">Windows 10/11 (WinUI 3)</span>
-              <span class="pill dev">Linux (GTK4 .deb / .rpm)</span>
-              <span class="pill dev">ACP v2 &amp; v1 + MCP</span>
-            </div>
-          </div>
-        </div>
-        <p>
-          Virtual AI software development studio for desktop backed by <code>.NET 10 MAUI</code>. Orchestrates parallel CLI AI coding engines (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>) in isolated Git worktrees with Scrum ceremonies, guided 10-step Demo Mode, peer-reviewed Virtual PRs, and pre-merge Live Demos.
-        </p>
-        <div class="link-strip">
-          <a class="primary-link" href="vibegalaxy/index.html">User Guide &amp; Reference &rarr;</a>
-          <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">Download Free BASIC</a>
-          <a href="https://www.honeadevwrx.com/products/agentic-ai">Agentic AI Category</a>
-          <a href="vibegalaxy/support.html">Support &amp; Troubleshooting</a>
-          <a href="vibegalaxy/privacy-policy.html">Privacy Policy</a>
-          <a href="vibegalaxy/terms.html">Terms of Use</a>
-        </div>
-      </article>
     </section>
 
     <section class="section-card" id="support">
@@ -216,7 +159,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="https://www.honeadevwrx.com/downloads">Downloads</a> &middot; <a href="https://www.honeadevwrx.com/pricing">Pricing</a> &middot; <a href="vibegalaxy/index.html">VibeGalaxy</a> &middot; <a href="cmakevis/index.html">CMakeVis</a> &middot; <a href="pkgman/index.html">PkgMan</a> &middot; <a href="ledgerstudio/index.html">LedgerStudio</a> &middot; <a href="privacy-policy.html">Privacy</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="products.html">Products</a> &middot; <a href="https://www.honeadevwrx.com/downloads">Downloads</a> &middot; <a href="https://www.honeadevwrx.com/pricing">Pricing</a> &middot; <a href="privacy-policy.html">Privacy</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

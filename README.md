@@ -4,7 +4,8 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 
 ## Products & Portal Structure
 
-- **Root Hub** ([`index.html`](index.html)) — Documentation directory linking to all product categories, support pages, legal disclosures, [www.honeadevwrx.com/downloads](https://www.honeadevwrx.com/downloads), and [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing).
+- **Root Hub** ([`index.html`](index.html)) — Documentation overview organized by category with quick-reference support &amp; legal index, [www.honeadevwrx.com/downloads](https://www.honeadevwrx.com/downloads), and [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing).
+- **Master Product Index** ([`products.html`](products.html)) — Categorized catalog of all HoneaDevWrx product documentation (`Business Applications`, `Software Development Tools`, `Agentic AI Tools`), targeted by the top-bar **Products** navigation menu.
 - **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, PkgMan, VibeGalaxy, Paddle Billing, and the HoneaDevWrx License API.
 
 ### Business Applications ([www.honeadevwrx.com/products/business](https://www.honeadevwrx.com/products/business))
@@ -36,7 +37,8 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 
 ## Repository Layout
 
-- `index.html` — Product documentation hub
+- `index.html` — Documentation portal overview
+- `products.html` — Categorized master product documentation index (`Business Applications`, `Software Development Tools`, `Agentic AI Tools`)
 - `privacy-policy.html` — Global privacy policy
 - `assets/css/styles.css` — Shared dark-theme documentation stylesheet
 - `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `cmakevis-icon.svg`, `pkgman-icon.svg`, `ledgerstudio-icon.png`), and screenshots
