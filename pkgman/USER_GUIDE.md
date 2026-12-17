@@ -10,8 +10,9 @@ Technical documentation for **PkgMan (Universal Package Manager)** on Windows 10
 
 Download the latest release from [www.honeadevwrx.com/downloads#pkgman](https://www.honeadevwrx.com/downloads#pkgman):
 
-* **Windows 10/11 (x64):** Run the zero-UAC per-user `PkgMan-Setup-<version>-win-x64.exe` installer or extract `PkgMan-<version>-win-x64-portable.zip` and run `PackageManager.App.exe`.
-* **Linux (x64, GTK4):** Install `pkgman_<ver>_amd64.deb`, `pkgman-<ver>.x86_64.rpm`, or extract `PkgMan-<ver>-linux-x64.tar.gz` and run `./pkgman`.
+* **Windows 10/11 (x64):** Install via **Microsoft Store** (signed MSIX), run the modern **PackWrx** per-user `PkgMan-Setup-<version>-win-x64.exe` installer, or extract `PkgMan-<version>-win-x64-portable.zip` and run `PackageManager.App.exe`.
+* **Linux (x64, GTK4):** Run the **PackWrx** Linux installer (`chmod +x pkgman-installer-<ver>-linux-x64.run && ./pkgman-installer-<ver>-linux-x64.run`) or extract `PkgMan-<ver>-linux-x64.tar.gz` and launch `./pkgman`.
+* **Automatic Updates:** Direct Windows & Linux PackWrx installs check `https://www.honeadevwrx.com/api/downloads?product=pkgman` and verify SHA-256 digests automatically and via **Check Updates**; Microsoft Store MSIX installs defer updates to Microsoft Store.
 * **Local SQLite Database:** Stored at `%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db` (Windows) or `~/.local/share/HoneaDevWrx/PkgMan/pkgman.db` (Linux), with non-destructive migration from legacy `vpkg.db` / `packagemanager.db` directories.
 
 ---

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CMakeVis â€” User Guide &amp; Technical Documentation | HoneaDevWrx</title>
+  <title>CMakeVis — User Guide &amp; Technical Documentation | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -32,7 +32,7 @@
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
               </a>
             </div>
           </div>
@@ -94,7 +94,7 @@
     <section class="section-card" id="getting-started">
       <h2>1. Projects, Subprojects &amp; Baseline Snapshots</h2>
       <p>
-        Download the latest Windows Installer (<code>Setup.exe</code>, hosted latest-only on Azure Blob Storage with <code>SHA256SUMS.txt</code> and built-in SHA-256-verified automatic update checks), Windows Portable archive, or native Linux packages directly from <a href="https://www.honeadevwrx.com/downloads#cmakevis">www.honeadevwrx.com/downloads</a>. Microsoft Store MSIX installations remain Store-managed.
+        Download the latest Windows Installer (PackWrx <code>Setup.exe</code>, hosted latest-only on Azure Blob Storage with <code>SHA256SUMS.txt</code>), Windows Portable archive (<code>.zip</code>), or Linux GTK4 PackWrx installer (<code>.run</code>) &amp; tarball (<code>.tar.gz</code>) directly from <a href="https://www.honeadevwrx.com/downloads#cmakevis">www.honeadevwrx.com/downloads</a>. Direct Windows and Linux installer builds perform built-in SHA-256-verified update checks automatically, while Microsoft Store MSIX installations remain Store-managed.
       </p>
       <ul>
         <li><strong>Clean Startup Canvas:</strong> CMakeVis launches to a clean blank workspace (<code>UntitledProject</code>, CMake 3.24, C++20 default) with in-memory system default presets, allowing immediate greenfield authoring or opening an existing repository without pre-populated template artifacts.</li>
@@ -114,7 +114,7 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/cmakevis-workspace-graph.png" alt="CMakeVis full workspace layout showing Top Ribbon, Left Explorer, Subproject Clusters Dependency Graph, Right Target Information Inspector, and Bottom Build Console" />
-        <figcaption>CMakeVis Workspace â€” Collapsible Build &amp; Toolchain Ribbon, Left Explorer drawers, Subproject Clusters graph canvas, Right Target Information Inspector, and Bottom Build Console.</figcaption>
+        <figcaption>CMakeVis Workspace — Collapsible Build &amp; Toolchain Ribbon, Left Explorer drawers, Subproject Clusters graph canvas, Right Target Information Inspector, and Bottom Build Console.</figcaption>
       </figure>
 
       <ul>
@@ -141,7 +141,7 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/cmakevis-graph-focus.png" alt="CMakeVis Layered Flow dependency graph showing cli_probe selected with transitive dependency tree highlighting and inline C2065 diagnostic badge" />
-        <figcaption>Layered Flow &amp; Transitive Highlighting â€” Selecting <code>cli_probe</code> illuminates its downstream dependency chain (<code>dsp_engine</code>, <code>core_math</code>, <code>fmt::fmt</code>, <code>spdlog::spdlog</code>) and displays inline build diagnostics while attenuating unrelated targets.</figcaption>
+        <figcaption>Layered Flow &amp; Transitive Highlighting — Selecting <code>cli_probe</code> illuminates its downstream dependency chain (<code>dsp_engine</code>, <code>core_math</code>, <code>fmt::fmt</code>, <code>spdlog::spdlog</code>) and displays inline build diagnostics while attenuating unrelated targets.</figcaption>
       </figure>
 
       <h3>Navigation &amp; Wiring Controls (<code>Tools</code> / <code>Filter</code> / <code>Layout</code> Tabs)</h3>
@@ -208,7 +208,7 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/cmakevis-presets-designer.png" alt="CMakeVis Modern CMake Presets and Inheritance Designer showing inheritance hierarchy, chained vcpkg and Conan selection, and resolved configuration provenance" />
-        <figcaption>CMake Presets &amp; Inheritance Designer â€” Multi-level inheritance tree, cycle-safe parent selection, simultaneous vcpkg + Conan toolchain chaining, and origin provenance summary.</figcaption>
+        <figcaption>CMake Presets &amp; Inheritance Designer — Multi-level inheritance tree, cycle-safe parent selection, simultaneous vcpkg + Conan toolchain chaining, and origin provenance summary.</figcaption>
       </figure>
 
       <ul>
@@ -245,7 +245,7 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/cmakevis-install-flags.png" alt="CMakeVis Install Preview pre-flight deployment tree alongside token-level Compiler and Linker Flag management" />
-        <figcaption>Pre-Flight Install Preview &amp; Token-Level Flags â€” Simulated installation directory hierarchy with PLANNED artifact tracking alongside interactive compiler/linker flag token controls.</figcaption>
+        <figcaption>Pre-Flight Install Preview &amp; Token-Level Flags — Simulated installation directory hierarchy with PLANNED artifact tracking alongside interactive compiler/linker flag token controls.</figcaption>
       </figure>
 
       <ul>
@@ -279,7 +279,7 @@
       <ul>
         <li><strong>Pro &amp; Commercial License Panel:</strong> Once <strong>CMakeVis Pro</strong> or <strong>CMakeVis Commercial</strong> is activated, the License modal shows your active tier status and offline renewal date cleanly without lower-tier upgrade prompts. Pro ($7.99/mo or $79/yr) covers up to 3 personal machines (Windows &amp; Linux) for personal, educational, open-source, or micro-indie (&lt; 5 developers and &lt; $1M ARR) use; Commercial ($12.99/seat/mo or $129/seat/yr) covers companies and organizations with transferable seats (3 activations per seat) and <strong>Priority Support</strong>. Key entry is collapsed neatly behind a <strong>Switch / Replace License Key</strong> toggle.</li>
         <li><strong>Self-Service Billing, Devices &amp; Key Rotation:</strong> Manage payment methods, B2B VAT/Tax ID PDF invoices (Purchase Orders &amp; Net-terms via <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a>), activated machines, or email-verified license key rotation (with optional deactivate-all-machines) at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>. On Commercial accounts, shared <code>CMV-...</code> keys and encrypted offline desktop tokens are blocked from portal access &mdash; billing-owner 6-digit email verification is required, and reducing seat counts automatically trims the oldest-seen excess machine activations.</li>
-        <li><strong>Automatic Updates (Direct Windows Installs):</strong> Standard Windows installer (<code>Setup.exe</code>) installs check for newer releases on startup, every 6 hours, and on demand via <strong>Help &rarr; Check for Updates...</strong> (or the <strong>About</strong> modal), verify installer SHA-256 checksums before launching, never interrupt an active build, and relaunch cleanly after updating. Microsoft Store MSIX installs remain managed by the Microsoft Store.</li>
+        <li><strong>Automatic Updates (Windows &amp; Linux Direct Installs):</strong> Standard PackWrx installer builds (Windows <code>Setup.exe</code> and Linux <code>.run</code>) check for newer releases on startup, every 6 hours, and on demand via <strong>Help &rarr; Check for Updates...</strong> (or the <strong>About</strong> modal), verify installer SHA-256 checksums before launching, never interrupt an active build, and relaunch cleanly after updating. Microsoft Store MSIX installs remain managed by the Microsoft Store.</li>
       </ul>
 
       <div class="link-strip">
@@ -291,26 +291,6 @@
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
         <a href="../index.html">Docs Hub</a>
-        <div class="nav-dropdown">
-          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
-          <div class="nav-dropdown-menu">
-            <div class="nav-dropdown-panel">
-              <div class="nav-dropdown-label">Browse by Category</div>
-              <a href="../products.html#business-apps">
-                <strong>Business Applications</strong>
-                <span>LedgerStudio</span>
-              </a>
-              <a href="../products.html#dev-tools">
-                <strong>Software Development Tools</strong>
-                <span>CMakeVis &middot; PkgMan</span>
-              </a>
-              <a href="../products.html#agentic-ai">
-                <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   </main>

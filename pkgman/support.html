@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PkgMan Support, FAQ &amp; CLI Reference â€” HoneaDevWrx</title>
+  <title>PkgMan Support, FAQ &amp; CLI Reference — HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -32,7 +32,7 @@
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
               </a>
             </div>
           </div>
@@ -87,9 +87,9 @@ cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=./vcpkg-toolchain.cmake
 cmake --list-presets
 cmake -S . --preset pkgman-vcpkg-default</code></pre>
 
-      <h2>Linux Runtime Dependencies</h2>
+      <h2>Linux Runtime Dependencies &amp; Self-Updates</h2>
       <p>
-        Installing the <code>.deb</code> or <code>.rpm</code> package pulls required runtime packages automatically. If running from the generic <code>.tar.gz</code> archive on Linux, ensure GTK 4 (<code>libgtk-4-1</code> on Debian/Ubuntu or <code>gtk4</code> on Fedora/RHEL) and Fontconfig are installed.
+        Both the PackWrx <code>pkgman-installer-&lt;ver&gt;-linux-x64.run</code> installer (which checks for GTK4 libraries during pre-flight) and the portable <code>.tar.gz</code> archive require GTK 4 (<code>libgtk-4-1</code> on Debian/Ubuntu or <code>gtk4</code> on Fedora/RHEL) and Fontconfig. Direct Windows and Linux PackWrx installs also support one-click SHA-256 verified updates via the top-bar <strong>Check Updates</strong> button (Microsoft Store MSIX builds are updated automatically by Microsoft Store).
       </p>
 
       <h2>CLI Reference &amp; Environment Overrides</h2>

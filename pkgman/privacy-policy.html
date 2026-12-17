@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PkgMan Privacy Policy â€” HoneaDevWrx</title>
+  <title>PkgMan Privacy Policy — HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -32,7 +32,7 @@
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
               </a>
             </div>
           </div>
@@ -47,7 +47,7 @@
 
   <main class="container">
     <section class="section-card">
-      <span class="badge">Software Development Tools &bull; PkgMan &bull; Effective December 12, 2026</span>
+      <span class="badge">Software Development Tools &bull; PkgMan &bull; Effective December 16, 2026</span>
       <h1>Privacy Policy for PkgMan</h1>
       <p>
         This Privacy Policy explains how <strong>HoneaDevWrx</strong> handles data in the <strong>PkgMan (Universal Package Manager)</strong> desktop application for Windows 10/11 and Linux.
@@ -56,7 +56,7 @@
       <table class="meta-table">
         <tbody>
           <tr><th>Application</th><td>PkgMan (Universal Package Manager)</td></tr>
-          <tr><th>Supported Platforms</th><td>Windows 10/11 and Linux (GTK4)</td></tr>
+          <tr><th>Supported Platforms</th><td>Windows 10/11 (MSIX, PackWrx &amp; Portable) and Linux (GTK4 PackWrx <code>.run</code> &amp; <code>.tar.gz</code>)</td></tr>
           <tr><th>Licensing Model</th><td>100% Freeware &bull; No Account Required</td></tr>
           <tr><th>Core Execution Model</th><td>100% Local Execution &bull; Zero Telemetry</td></tr>
           <tr><th>Privacy Inquiries</th><td><a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></td></tr>
@@ -75,9 +75,9 @@
         <li><strong>Exported Project Files:</strong> Exported configurations (such as <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, <code>CMakePresets.json</code>, <code>conanfile.txt</code>, <code>requirements.txt</code>, or <code>Directory.Packages.props</code>) are written strictly to the folder you select and never include UI preferences or machine identifiers.</li>
       </ul>
 
-      <h2>3. Local CLI Invocation &amp; Third-Party Package Registries</h2>
+      <h2>3. Local CLI Invocation, Registries &amp; Auto-Update Checks</h2>
       <p>
-        When you search, install, bootstrap, or upgrade packages, PkgMan runs the local CLI tools configured on your machine (<code>pip</code>, <code>dotnet</code>/<code>nuget</code>, <code>winget</code>, <code>apt</code>, <code>yum</code>/<code>dnf</code>, <code>vcpkg</code>, <code>conan</code>, <code>git</code>) and queries package metadata directly from upstream registries (such as PyPI's public JSON API) as initiated by you. Any downloads fetched by those upstream package managers occur directly between your machine and those third-party registries under their respective privacy policies.
+        When you search, install, bootstrap, or upgrade packages, PkgMan runs the local CLI tools configured on your machine (<code>pip</code>, <code>dotnet</code>/<code>nuget</code>, <code>winget</code>, <code>apt</code>, <code>yum</code>/<code>dnf</code>, <code>vcpkg</code>, <code>conan</code>, <code>git</code>) and queries package metadata directly from upstream registries (such as PyPI's public JSON API) as initiated by you. Any downloads fetched by those upstream package managers occur directly between your machine and those third-party registries under their respective privacy policies. Direct-download installs (Windows <code>Setup.exe</code> and Linux <code>.run</code>) also perform anonymous read-only update checks against <code>https://www.honeadevwrx.com/api/downloads?product=pkgman</code> and verify SHA-256 digests before updating; Microsoft Store MSIX builds skip update API calls and defer to the Store.
       </p>
 
       <h2>4. Support Communications</h2>

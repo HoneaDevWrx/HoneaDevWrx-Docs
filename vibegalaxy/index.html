@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VibeGalaxy â€” User Guide &amp; Technical Documentation | HoneaDevWrx</title>
+  <title>VibeGalaxy — User Guide &amp; Technical Documentation | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -32,12 +32,13 @@
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
               </a>
             </div>
           </div>
         </div>
         <a class="active" href="index.html">VibeGalaxy Guide</a>
+        <a href="cli.html">CLI Guide</a>
         <a href="support.html">Support</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms</a>
@@ -51,10 +52,11 @@
         <span class="badge">Agentic AI Tools &bull; VibeGalaxy</span>
         <h1>VibeGalaxy User Guide &amp; Reference</h1>
         <p>
-          <strong>VibeGalaxy</strong> is a desktop <code>.NET 10 MAUI</code> virtual AI software development studio for <strong>Windows 10/11</strong> (WinUI 3 / MSIX) and <strong>Linux</strong> (GTK4 <code>.deb</code> &amp; <code>.rpm</code>). Act as the Stakeholder while role-based virtual developers collaborate in isolated Git worktrees using your locally installed CLI AI engines over <strong>ACP v2 &amp; v1</strong> and an authenticated local <strong>MCP</strong> team bus.
+          <strong>VibeGalaxy</strong> is available as both a desktop <code>.NET 10 MAUI</code> Studio GUI (Windows WinUI 3 / MSIX &amp; Linux GTK4) and a standalone interactive terminal CLI (<a href="cli.html"><code>vibeglxy</code> / <code>vibegalaxy</code></a> for Windows, Linux, Microsoft Store, WinGet, and <code>npm</code>/<code>npx</code>). Act as the Stakeholder while role-based virtual developers collaborate in isolated Git worktrees using your locally installed CLI AI engines over <strong>ACP v2 &amp; v1</strong> and an authenticated local <strong>MCP</strong> team bus &mdash; unlocked by a single shared license.
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#vibegalaxy">Download Free BASIC</a>
+          <a class="btn btn-outline" href="cli.html">Interactive CLI Guide (vibeglxy)</a>
           <a class="btn btn-outline" href="#installation">Installation</a>
           <a class="btn btn-outline" href="#cli-engines">Connecting CLI Engines</a>
           <a class="btn btn-outline" href="#licensing">Licensing &amp; Tiers</a>
@@ -77,7 +79,7 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-studio.png" alt="VibeGalaxy 2D Virtual Office studio canvas showing virtual developers working at desks, conference room, and sprint status" />
-        <figcaption>VibeGalaxy Virtual Studio â€” Live 2D office canvas showing role-based virtual developers at desks, ceremony rooms, and active sprint progress.</figcaption>
+        <figcaption>VibeGalaxy Virtual Studio — Live 2D office canvas showing role-based virtual developers at desks, ceremony rooms, and active sprint progress.</figcaption>
       </figure>
 
       <h3>Documentation Contents</h3>
@@ -111,19 +113,19 @@
             <td><code>%USERPROFILE%\.vibegalaxy</code></td>
           </tr>
           <tr>
-            <th>Windows 10/11 (Direct Download)</th>
-            <td>Standalone Windows installer (<code>Setup.exe</code>) &amp; portable archive hosted latest-only (no older versions) at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. Standard installs run automatic SHA-256-verified update checks (startup, every 6h, and manual <strong>Check for Updates</strong>) with silent relaunch (never interrupting active sprints); identical feature set and license portability with Store installs.</td>
+            <th>Windows 10/11 &mdash; Studio GUI (Direct / WinGet)</th>
+            <td>Modern <strong>PackWrx</strong> per-user installer (<code>VibeGalaxy-Setup-*-win-x64.exe</code>), WinGet (<code>winget install HoneaDevWrx.VibeGalaxy</code>), &amp; portable archive (<code>VibeGalaxy-*-win-x64-portable.zip</code>) hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. Standard installs run automatic SHA-256-verified update checks with silent relaunch (never interrupting active sprints).</td>
             <td><code>%LOCALAPPDATA%\VibeGalaxy</code></td>
           </tr>
           <tr>
-            <th>Linux (Debian / Ubuntu)</th>
-            <td>Native <code>.NET 10 MAUI GTK4</code> self-contained <code>.deb</code> package (requires <code>libgtk-4-1</code> and host <code>git</code>). Install via <code>sudo apt install ./vibegalaxy_*.deb</code>.</td>
+            <th>Linux &mdash; Studio GUI (PackWrx Installer &amp; Tarball)</th>
+            <td>Per-user <code>.NET 10 MAUI GTK4</code> <strong>PackWrx</strong> installer (<code>chmod +x vibegalaxy-installer-*-linux-x64.run &amp;&amp; ./vibegalaxy-installer-*-linux-x64.run</code>, registering XDG launcher &amp; <code>~/.local/bin/vibegalaxy-gui</code> with automatic SHA-256 self-updates) or portable <code>vibegalaxy-*-linux-x64.tar.gz</code> archive. Runs side by side with <code>vibegalaxy-cli</code>.</td>
             <td><code>$XDG_DATA_HOME/vibegalaxy</code> (default <code>~/.local/share/vibegalaxy</code>, mode <code>0700</code>)</td>
           </tr>
           <tr>
-            <th>Linux (Fedora / RHEL / openSUSE)</th>
-            <td>Native <code>.NET 10 MAUI GTK4</code> self-contained <code>.rpm</code> package. Install via <code>sudo dnf install ./vibegalaxy-*.rpm</code>.</td>
-            <td><code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>)</td>
+            <th>VibeGalaxy CLI (Standalone App &mdash; <code>vibeglxy</code> / <code>vibegalaxy</code>)</th>
+            <td>Dedicated interactive terminal studio distributed via <code>npx @honeadevwrx/vibegalaxy</code>, <code>npm install -g @honeadevwrx/vibegalaxy</code>, WinGet (<code>HoneaDevWrx.VibeGalaxyCLI</code>), Microsoft Store (<code>MSIX</code> with AppExecutionAlias), PackWrx Windows <code>.exe</code> &amp; portable <code>.zip</code>, and headless Linux PackWrx <code>.run</code> / <code>.tar.gz</code> (supports <code>vibeglxy update</code> &amp; <code>/update</code>). See the <a href="cli.html">VibeGalaxy CLI Guide</a>.</td>
+            <td>MSIX: <code>%USERPROFILE%\.vibegalaxy</code><br />Windows Direct/npm/WinGet: <code>%LOCALAPPDATA%\VibeGalaxy</code><br />Linux: <code>$XDG_DATA_HOME/vibegalaxy</code></td>
           </tr>
         </tbody>
       </table>
@@ -153,7 +155,7 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-ai-engines.png" alt="VibeGalaxy AI Engines onboarding and provider configuration screen showing detected CLI coding agents and ACP readiness" />
-        <figcaption>AI Engines &amp; ACP Discovery â€” Automatic detection, sign-in verification, and ACP v2/v1 readiness status across installed CLI coding agents.</figcaption>
+        <figcaption>AI Engines &amp; ACP Discovery — Automatic detection, sign-in verification, and ACP v2/v1 readiness status across installed CLI coding agents.</figcaption>
       </figure>
 
       <table class="meta-table">
@@ -202,7 +204,7 @@
       <h3>Developer Builder &amp; Custom Avatars</h3>
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-teams.png" alt="VibeGalaxy Team Catalog and Developer Roster showing specialized role-based virtual developers and team templates" />
-        <figcaption>Team Catalog &amp; Developer Roster â€” Maintain specialized stack teams, inspect staffing coverage, and configure individual developer roles and personas.</figcaption>
+        <figcaption>Team Catalog &amp; Developer Roster — Maintain specialized stack teams, inspect staffing coverage, and configure individual developer roles and personas.</figcaption>
       </figure>
       <ul>
         <li><strong>Roles &amp; Skills:</strong> Create virtual developers across engineering roles (Scrum Master, Architect, Backend, Frontend, Full-Stack, QA, DevOps, Security) with interactive 2D <code>SkiaSharp</code> avatars, desk customization, skill tiers, and custom persona instructions (<code>CustomDescription</code>).</li>
@@ -212,7 +214,7 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-models.png" alt="VibeGalaxy AI Model Settings screen showing skill-tier model mappings and per-developer tuning options" />
-        <figcaption>AI Model Settings (Ultra &amp; Commercial) â€” Customize how discovered models map across skill tiers and pin specific agents, models, or effort levels.</figcaption>
+        <figcaption>AI Model Settings (Ultra &amp; Commercial) — Customize how discovered models map across skill tiers and pin specific agents, models, or effort levels.</figcaption>
       </figure>
 
       <h3>Team Catalog: Specialized Teams per Sprint</h3>
@@ -231,7 +233,7 @@
       <h2>5. Sprint Ceremonies, Cadence &amp; Sleep Windows</h2>
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-epics.png" alt="VibeGalaxy Epics and Sprint Planning view showing project goals, backlog epics, and sprint scoping" />
-        <figcaption>Epics &amp; Sprint Planning â€” Define repository-backed epics, project vision, and sprint goals before staffing the sprint roster.</figcaption>
+        <figcaption>Epics &amp; Sprint Planning — Define repository-backed epics, project vision, and sprint goals before staffing the sprint roster.</figcaption>
       </figure>
       <ul>
         <li><strong>Animated 2D Virtual Office &amp; Conference Room:</strong> Watch developers work at desks, display live inter-agent consultation arcs, attend Conference Room ceremonies (<strong>Sprint Planning</strong>, <strong>Daily Stand-up</strong>, <strong>Sprint Review</strong>), and rest in the Rest/Sleep Room or Vacation Oasis. All ceremony transcripts are persisted locally and exportable.</li>
@@ -241,7 +243,7 @@
       </ul>
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-chat.png" alt="VibeGalaxy Desk Chat and ceremony coordination interface for interacting directly with virtual developers and the Scrum Master" />
-        <figcaption>Desk Chat &amp; Ceremonies â€” Communicate directly with the Scrum Master and developers, review ceremony transcripts, and coordinate blockers.</figcaption>
+        <figcaption>Desk Chat &amp; Ceremonies — Communicate directly with the Scrum Master and developers, review ceremony transcripts, and coordinate blockers.</figcaption>
       </figure>
     </section>
 
@@ -252,7 +254,7 @@
       </p>
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-board.png" alt="VibeGalaxy Sprint Board showing task columns, assigned virtual developers, and isolated branch status" />
-        <figcaption>Sprint Board &amp; Worktree Tracking â€” Monitor active sprint tasks across columns, inspect branch ownership, and reassign work cleanly.</figcaption>
+        <figcaption>Sprint Board &amp; Worktree Tracking — Monitor active sprint tasks across columns, inspect branch ownership, and reassign work cleanly.</figcaption>
       </figure>
       <ul>
         <li><strong>Isolated Git Worktrees &amp; Remote-Push Seclusion:</strong> Each virtual developer works in an isolated branch and Git worktree under the local <code>workspaces/</code> directory. Remote pushes are blocked by default (<code>AllowAgentRemotePush = false</code>).</li>
@@ -263,7 +265,7 @@
       </ul>
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-review.png" alt="VibeGalaxy Virtual PR Review and side-by-side diff viewer showing peer review feedback before merging" />
-        <figcaption>Virtual PR Peer Review &amp; Diff Viewer â€” Inspect peer-reviewed diffs and verify changes before accepting into your target branch.</figcaption>
+        <figcaption>Virtual PR Peer Review &amp; Diff Viewer — Inspect peer-reviewed diffs and verify changes before accepting into your target branch.</figcaption>
       </figure>
     </section>
 
@@ -280,7 +282,7 @@
     <section class="section-card" id="licensing">
       <h2>8. Licensing, Activation &amp; Offline Lease</h2>
       <p>
-        VibeGalaxy uses unified cross-platform licensing powered by <strong>Paddle Billing</strong> (Merchant of Record) and the <strong>HoneaDevWrx License API</strong>. One paid personal license covers up to <strong>3 personal machines</strong> across Windows (Microsoft Store or Direct Download) and Linux.
+        VibeGalaxy uses unified cross-platform licensing powered by <strong>Paddle Billing</strong> (Merchant of Record) and the <strong>HoneaDevWrx License API</strong>. <strong>One <code>VGX-...</code> license unlocks both VibeGalaxy Studio (GUI) and VibeGalaxy CLI (<code>vibeglxy</code> / <code>vibegalaxy</code>)</strong> on the same machine, and one paid personal license covers up to <strong>3 personal machines</strong> across Windows (Microsoft Store, WinGet, npm, or Direct Download) and Linux.
       </p>
       <ul>
         <li><strong>Activating &amp; Upgrading a License:</strong> Purchase or upgrade at <a href="https://www.honeadevwrx.com/pricing?category=agentic-ai">www.honeadevwrx.com/pricing</a> (or inside VibeGalaxy). You receive a <code>VGX-...</code> license key and automatic loopback activation, or you can paste/replace your key under <strong>Settings &rarr; License &amp; Plan</strong>. Active PRO, Ultra, and Commercial users see clear active-plan status badges rather than prompts to upgrade to lower/current tiers.</li>
@@ -406,7 +408,7 @@
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
               </a>
             </div>
           </div>

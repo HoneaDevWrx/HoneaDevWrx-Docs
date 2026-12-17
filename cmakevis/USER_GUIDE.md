@@ -22,7 +22,7 @@
 
 ## 1. Projects, Subprojects & Baseline Snapshots
 
-Download the latest Windows Installer (`Setup.exe`), Windows Portable archive, or native Linux packages from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis) (latest-only release hosting with `SHA256SUMS.txt`). Standard Windows installer installations check for updates automatically on startup, every 6 hours, and via **Help -> Check for Updates...** with SHA-256 verification and silent relaunch; Microsoft Store installs remain Store-managed.
+Download the latest PackWrx Windows Installer (`Setup.exe`), Windows Portable `.zip`, or Linux GTK4 PackWrx installer (`.run`) & portable `.tar.gz` from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis) (latest-only release hosting with `SHA256SUMS.txt`). Direct Windows & Linux PackWrx installs check for updates automatically on startup, every 6 hours, and via **Help -> Check for Updates...** with SHA-256 verification and silent relaunch; Microsoft Store MSIX installs remain Store-managed.
 
 - **Clean Startup Canvas:** Launching CMakeVis opens an empty workspace (`UntitledProject`, CMake `3.24`, `C++20`) with generated in-memory system default presets ready for greenfield authoring or opening an existing repository.
 - **New Project:** Select **Project -> New Project** and designate a root directory; CMakeVis initializes the workspace root without writing unsolicited files to disk.

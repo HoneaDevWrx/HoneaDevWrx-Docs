@@ -22,15 +22,16 @@ Official product user guides, CLI and IDE integration references, troubleshootin
   - Support & CLI Reference: [`cmakevis/support.html`](cmakevis/support.html)
   - Privacy Policy: [`cmakevis/privacy-policy.html`](cmakevis/privacy-policy.html)
   - Terms of Use: [`cmakevis/terms.html`](cmakevis/terms.html)
-- **PkgMan** ([`pkgman/index.html`](pkgman/index.html)) — 100% Free Universal Package Manager for Windows 10/11 and Linux (`vcpkg`, `Conan`, `pip`, `NuGet`, `winget`, `apt`, `yum`) ([Downloads](https://www.honeadevwrx.com/downloads#pkgman)):
+- **PkgMan** ([`pkgman/index.html`](pkgman/index.html)) — 100% Free Universal Package Manager for Windows 10/11 (MSIX, PackWrx `.exe`, `.zip`) and Linux (GTK4 PackWrx `.run`, `.tar.gz`) (`vcpkg`, `Conan`, `pip`, `NuGet`, `winget`, `apt`, `yum`) ([Downloads](https://www.honeadevwrx.com/downloads#pkgman)):
   - User Guide & Reference: [`pkgman/index.html`](pkgman/index.html) ([Markdown](pkgman/USER_GUIDE.md))
   - Support & CLI Reference: [`pkgman/support.html`](pkgman/support.html)
   - Privacy Policy: [`pkgman/privacy-policy.html`](pkgman/privacy-policy.html)
   - Terms of Use: [`pkgman/terms.html`](pkgman/terms.html)
 
 ### Agentic AI Tools ([www.honeadevwrx.com/products/agentic-ai](https://www.honeadevwrx.com/products/agentic-ai))
-- **VibeGalaxy** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Desktop `.NET 10 MAUI` virtual AI software development studio for Windows 10/11 (WinUI 3) and Linux (GTK4 `.deb` / `.rpm`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
-  - User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html)
+- **VibeGalaxy (GUI & CLI)** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Virtual AI software development studio for Windows 10/11 (WinUI 3 / MSIX / PackWrx `.exe` / WinGet) and Linux (GTK4 PackWrx `.run` / `.tar.gz`) plus standalone Interactive CLI (`vibeglxy` / `vibegalaxy`, including `npm`/`npx`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
+  - Studio GUI User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html)
+  - Interactive CLI Guide & Command Reference: [`vibegalaxy/cli.html`](vibegalaxy/cli.html)
   - Support & Troubleshooting: [`vibegalaxy/support.html`](vibegalaxy/support.html)
   - Privacy Policy: [`vibegalaxy/privacy-policy.html`](vibegalaxy/privacy-policy.html)
   - Terms of Use: [`vibegalaxy/terms.html`](vibegalaxy/terms.html)

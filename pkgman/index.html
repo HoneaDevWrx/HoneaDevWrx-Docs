@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PkgMan â€” User Guide &amp; Technical Documentation | HoneaDevWrx</title>
+  <title>PkgMan — User Guide &amp; Technical Documentation | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -32,7 +32,7 @@
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
               </a>
             </div>
           </div>
@@ -80,7 +80,7 @@
         <a href="#managers">3. Supported Package Managers</a>
         <a href="#variants-elevation">4. Multi-Variant C++ Builds &amp; Elevation</a>
         <a href="#cmake-exports">5. Selective Exports &amp; CMake Toolchain Bundles</a>
-        <a href="#theming-cli">6. Obsidian Dark/Light Theme &amp; CLI Flags</a>
+        <a href="#theming-cli">6. Obsidian Dark/Light Theme &amp; Auto-Updates</a>
       </div>
     </section>
 
@@ -90,8 +90,9 @@
         Download the latest official release directly from <a href="https://www.honeadevwrx.com/downloads#pkgman">www.honeadevwrx.com/downloads#pkgman</a>:
       </p>
       <ul>
-        <li><strong>Windows 10/11 (x64):</strong> Run the zero-UAC per-user <code>PkgMan-Setup-&lt;version&gt;-win-x64.exe</code> installer or extract the self-contained portable <code>.zip</code> archive and run <code>PackageManager.App.exe</code>.</li>
-        <li><strong>Linux (x64, GTK4):</strong> Install the native <code>.deb</code> package on Debian/Ubuntu (<code>sudo apt install ./pkgman_*.deb</code>), the <code>.rpm</code> package on Fedora/RHEL/openSUSE (<code>sudo dnf install ./pkgman-*.rpm</code>), or extract the portable <code>.tar.gz</code> archive and launch <code>./pkgman</code>.</li>
+        <li><strong>Windows 10/11 (x64):</strong> Install from <strong>Microsoft Store</strong> (signed <code>MSIX</code>), run the modern <strong>PackWrx</strong> per-user installer (<code>PkgMan-Setup-&lt;version&gt;-win-x64.exe</code>), or extract the self-contained portable <code>.zip</code> archive and run <code>PackageManager.App.exe</code>.</li>
+        <li><strong>Linux (x64, GTK4):</strong> Run the per-user <strong>PackWrx</strong> Linux installer (<code>chmod +x pkgman-installer-&lt;version&gt;-linux-x64.run &amp;&amp; ./pkgman-installer-&lt;version&gt;-linux-x64.run</code>) for XDG menu &amp; <code>~/.local/bin/pkgman</code> setup, or extract the portable <code>PkgMan-&lt;version&gt;-linux-x64.tar.gz</code> archive and launch <code>./pkgman</code>.</li>
+        <li><strong>Automatic &amp; On-Demand Self-Updates:</strong> Direct Windows (<code>Setup.exe</code>) and Linux PackWrx (<code>.run</code>) installs check <code>https://www.honeadevwrx.com/api/downloads?product=pkgman</code> automatically and via the top-bar <strong>Check Updates</strong> button, verify SHA-256 checksums, and invoke PackWrx cleanly without interrupting your workspace. Microsoft Store MSIX installations defer automatically to Microsoft Store updates.</li>
         <li><strong>SHA-256 Checksum Verification:</strong> Every release includes <code>SHA256SUMS.txt</code> so you can verify downloads locally with PowerShell <code>Get-FileHash</code> or <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>.</li>
         <li><strong>Local Database &amp; Seamless Migration:</strong> PkgMan persists your registered manager instances, build logs, and theme preferences locally in <code>%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db</code> on Windows (and under <code>~/.local/share/HoneaDevWrx/PkgMan/pkgman.db</code> on Linux). Legacy <code>VPkg</code> (<code>vpkg.db</code>) and earlier <code>pkgman.db</code> directories are migrated non-destructively on first launch.</li>
       </ul>
@@ -246,7 +247,7 @@
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
               </a>
             </div>
           </div>

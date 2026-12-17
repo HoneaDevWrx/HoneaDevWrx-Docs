@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VibeGalaxy CLI Guide &amp; Command Reference | HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Category</div>
+              <a href="../products.html#business-apps">
+                <strong>Business Applications</strong>
+                <span>LedgerStudio</span>
+              </a>
+              <a href="../products.html#dev-tools">
+                <strong>Software Development Tools</strong>
+                <span>CMakeVis &middot; PkgMan</span>
+              </a>
+              <a href="../products.html#agentic-ai">
+                <strong>Agentic AI Tools</strong>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="index.html">VibeGalaxy Guide</a>
+        <a class="active" href="cli.html">CLI Guide</a>
+        <a href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner split">
+      <div>
+        <span class="badge">Agentic AI Tools &bull; VibeGalaxy CLI</span>
+        <h1>VibeGalaxy CLI Guide &amp; Reference</h1>
+        <p>
+          <strong>VibeGalaxy CLI</strong> (<code>vibeglxy</code> / <code>vibegalaxy</code>) is a standalone interactive terminal studio inspired by modern terminal copilots. Switch tabs and Scrum modes live, manage AI engines and virtual teams, inspect Virtual PRs, launch runnable validation demos directly, and receive OS notifications &mdash; backed by the exact same workspace and single license as VibeGalaxy Studio GUI.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">Download / Install CLI</a>
+          <a class="btn btn-outline" href="#install">npm, WinGet, Store &amp; Standalone</a>
+          <a class="btn btn-outline" href="#commands">Slash &amp; CLI Commands</a>
+          <a class="btn btn-outline" href="#licensing">Shared GUI + CLI Licensing</a>
+          <a class="btn btn-outline" href="index.html">Studio GUI Guide</a>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="../assets/images/vibegalaxy-icon.svg" alt="VibeGalaxy CLI Icon" />
+        <span class="hero-emblem-caption">VibeGalaxy CLI &bull; vibeglxy / vibegalaxy</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-card" id="overview">
+      <h2>Overview &amp; Feature Parity</h2>
+      <p>
+        VibeGalaxy CLI ships in VibeGalaxy signature terminal colors, renders its stylized brand logo on launch, and maintains full orchestration parity with the VibeGalaxy desktop GUI (without 2D sprite graphics): isolated Git worktrees, ACP v2 &amp; v1 engines, authenticated local <code>VibeGalaxy.McpHost</code> stdio/named-pipe bus, speaker-tagged developer responses, policy blockers, OS alerts, Interactive Demo Mode (<code>--demo</code>), and runnable demo launching.
+      </p>
+      <div class="doc-toc">
+        <a href="#install">1. Packaging &amp; Installation</a>
+        <a href="#tui">2. Copilot-Style TUI Modes &amp; Tabs</a>
+        <a href="#commands">3. Slash &amp; Subcommands</a>
+        <a href="#demos">4. Runnable Demos &amp; Virtual PRs</a>
+        <a href="#notifications">5. OS Notifications &amp; Data Paths</a>
+        <a href="#licensing">6. One License Unlocks GUI &amp; CLI</a>
+      </div>
+    </section>
+
+    <section class="section-card" id="install">
+      <h2>1. Packaging &amp; Installation Channels</h2>
+      <p>
+        VibeGalaxy CLI is packaged independently from the GUI application so you can install either app alone or run both side by side with zero binary conflicts.
+      </p>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Channel / Platform</th>
+            <th>Command or Artifact</th>
+            <th>Notes &amp; Data Directory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Instant Run (<code>npx</code>)</th>
+            <td><code>npx @honeadevwrx/vibegalaxy</code><br /><code>npx @honeadevwrx/vibegalaxy --demo</code></td>
+            <td>Downloads the wrapper and your OS-specific binary package (<code>win32-x64</code> or <code>linux-x64</code>) from npm and starts immediately with <code>vibeglxy</code>/<code>vibegalaxy</code>.</td>
+          </tr>
+          <tr>
+            <th>Global Install (<code>npm</code>)</th>
+            <td><code>npm install -g @honeadevwrx/vibegalaxy</code></td>
+            <td>Installs global <code>vibeglxy</code> and <code>vibegalaxy</code> commands on Windows and Linux. Data defaults to OS standard path below.</td>
+          </tr>
+          <tr>
+            <th>Windows &mdash; WinGet</th>
+            <td><code>winget install HoneaDevWrx.VibeGalaxyCLI</code></td>
+            <td>Installs the signed per-user PackWrx Windows CLI package and adds <code>vibeglxy</code> / <code>vibegalaxy</code> to user <code>PATH</code>.</td>
+          </tr>
+          <tr>
+            <th>Windows &mdash; Microsoft Store</th>
+            <td><strong>VibeGalaxy CLI</strong> (<code>MSIX</code>)</td>
+            <td>Registers console AppExecutionAliases (<code>vibeglxy.exe</code> and <code>vibegalaxy.exe</code>) in Windows Terminal / PowerShell / CMD. Updates remain Store-managed. Shares <code>%USERPROFILE%\.vibegalaxy</code> with GUI Store builds.</td>
+          </tr>
+          <tr>
+            <th>Windows &mdash; Direct Installer &amp; Portable</th>
+            <td><code>VibeGalaxy-CLI-Setup-&lt;ver&gt;-win-x64.exe</code><br /><code>VibeGalaxy-CLI-&lt;ver&gt;-win-x64-portable.zip</code></td>
+            <td>Built with PackWrx and hosted latest-only with <code>SHA256SUMS.txt</code> at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">www.honeadevwrx.com/downloads</a>. Run <code>vibeglxy update</code> to self-update automatically. Data defaults to <code>%LOCALAPPDATA%\VibeGalaxy</code>.</td>
+          </tr>
+          <tr>
+            <th>Linux Standalone (PackWrx <code>.run</code> &amp; <code>.tar.gz</code>)</th>
+            <td><code>chmod +x vibegalaxy-cli-installer-&lt;ver&gt;-linux-x64.run &amp;&amp; ./vibegalaxy-cli-installer-&lt;ver&gt;-linux-x64.run</code><br /><code>vibegalaxy-cli-&lt;ver&gt;-linux-x64.tar.gz</code></td>
+            <td>Zero GTK4 dependencies (headless server friendly). PackWrx symlinks <code>~/.local/bin/vibeglxy</code> &amp; <code>vibegalaxy</code> cleanly alongside GUI <code>vibegalaxy-gui</code> and supports <code>vibeglxy update</code> SHA-256 self-updates. Data: <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Override Data Directory:</strong> Pass <code>--data-dir &lt;path&gt;</code> on any launch (for example when using sandbox demos or keeping CLI + GUI aligned across custom storage paths).
+      </div>
+    </section>
+
+    <section class="section-card" id="tui">
+      <h2>2. Interactive Copilot-Style TUI Modes &amp; Tabs</h2>
+      <p>
+        Running <code>vibeglxy</code> or <code>vibegalaxy</code> without a subcommand launches the interactive full-terminal UI framed in VibeGalaxy palette colors:
+      </p>
+      <ul>
+        <li><strong>Stylized Startup Branding:</strong> Prints the VibeGalaxy emblem and stylized header on startup (also available standalone via <code>vibeglxy logo</code> or <code>/logo</code>).</li>
+        <li><strong>Switchable Workspace Tabs (<code>--tab</code>):</strong> Switch between <code>ceremony</code>, <code>team</code>, <code>engines</code>, <code>epics</code>, <code>prs</code>, <code>demos</code>, and <code>board</code> using top-level navigation keys or slash commands (<code>/team</code>, <code>/engines</code>, <code>/epics</code>, <code>/prs</code>, <code>/demo</code>, <code>/board</code>, <code>/history</code>, <code>/settings</code>).</li>
+        <li><strong>Instant Ceremony Modes (<code>--mode</code>):</strong> Jump directly between <code>planning</code> (<code>/planning</code>), <code>standup</code> (<code>/standup</code>), <code>review</code> (<code>/review</code>), and <code>checkin</code> (<code>/checkin</code>).</li>
+        <li><strong>Clear Virtual Developer Speaker Attribution:</strong> Every response in ceremonies, desk check-ins, and review threads explicitly identifies which virtual developer is speaking by name, role, and engine attribution so parallel multi-agent discussions remain unmistakable without 2D desk avatars.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="commands">
+      <h2>3. Interactive Slash Commands &amp; Subcommands</h2>
+      <p>
+        VibeGalaxy CLI supports both interactive slash commands (type <code>/</code> to filter live autocomplete) and direct scriptable subcommands from your shell:
+      </p>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Interactive Slash Commands</th>
+            <th>Direct Shell Subcommands</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Modes &amp; Ceremonies</th>
+            <td><code>/planning</code>, <code>/standup</code>, <code>/review</code>, <code>/checkin [run]</code>, <code>/begin</code>, <code>/draft-plan</code>, <code>/end-ceremony</code>, <code>/export [all]</code>, <code>/doc [#|path]</code></td>
+            <td><code>vibeglxy checkin</code><br /><code>vibeglxy --mode planning</code></td>
+          </tr>
+          <tr>
+            <th>Team &amp; Memory</th>
+            <td><code>/team [add|edit|recommend|remove|catalog|create|clone|archive|restore|use|fingerprint]</code>, <code>/memory &lt;name|#&gt; [compact|clear]</code></td>
+            <td><code>vibeglxy team list</code><br /><code>vibeglxy team add &lt;name&gt;</code></td>
+          </tr>
+          <tr>
+            <th>AI Engines &amp; Models</th>
+            <td><code>/engines</code>, <code>/engine rescan</code>, <code>/engine quota [id|all]</code>, <code>/engine install &lt;id&gt;</code>, <code>/engine update &lt;id|all&gt;</code>, <code>/engine signin &lt;id&gt;</code>, <code>/engine select &lt;id|#&gt;</code>, <code>/model [heal|rebalance]</code></td>
+            <td><code>vibeglxy engines list</code><br /><code>vibeglxy engines rescan</code><br /><code>vibeglxy engines select &lt;id&gt;</code></td>
+          </tr>
+          <tr>
+            <th>Epics, PRs &amp; Sprint</th>
+            <td><code>/epics</code>, <code>/epic add|edit|assign|delete</code>, <code>/story edit</code>, <code>/prs</code>, <code>/pr diff|accept|remediate|demo|push</code>, <code>/sprint start|pause|end-early|cancel|next|status</code>, <code>/wakeup</code>, <code>/reassign</code></td>
+            <td><code>vibeglxy epics list</code><br /><code>vibeglxy epics add &lt;title&gt;</code><br /><code>vibeglxy prs list</code><br /><code>vibeglxy status</code> · <code>vibeglxy history</code></td>
+          </tr>
+          <tr>
+            <th>Blockers, Demos, Updates &amp; Licensing</th>
+            <td><code>/blockers [approve-all]</code>, <code>/blocker approve|allow|deny</code>, <code>/unblock</code>, <code>/demo [list|run &lt;#&gt;]</code>, <code>/demo-mode &lt;on|off|reset&gt;</code>, <code>/settings</code>, <code>/update [check|install]</code>, <code>/license [activate|refresh|deactivate|upgrade|portal]</code></td>
+            <td><code>vibeglxy blockers list</code><br /><code>vibeglxy demos list</code> · <code>vibeglxy demo run &lt;#&gt;</code><br /><code>vibeglxy update [check|install]</code><br /><code>vibeglxy settings</code> · <code>vibeglxy license status|activate|refresh|deactivate</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="demos">
+      <h2>4. Direct Validation Demos &amp; Virtual PR Review</h2>
+      <p>
+        Rather than printing manual steps for you to look up yourself, VibeGalaxy CLI discovers and runs validation demos directly from your sprint staging or target checkout:
+      </p>
+      <ul>
+        <li>Type <code>/demo</code> (or run <code>vibeglxy demos list</code>) to display available runnable validation demos detected for pending Virtual PRs or your repository layout.</li>
+        <li>Select a demo interactively in the <strong>PRs &amp; Demos</strong> view or execute <code>/demo run &lt;#&gt;</code> (or <code>/pr demo &lt;#&gt;</code>) to launch the build/run command right from the CLI, inspect live output, and then accept (<code>/pr accept &lt;#&gt;</code>) or request remediation (<code>/pr remediate &lt;#&gt; &lt;feedback&gt;</code>).</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="notifications">
+      <h2>5. OS Notifications &amp; Local Workspace Layout</h2>
+      <ul>
+        <li><strong>Real System Notifications:</strong> Both VibeGalaxy Studio GUI and VibeGalaxy CLI dispatch native desktop notifications (Windows toast/balloon and Linux <code>notify-send</code> when available) when a policy blocker needs your decision, a sprint ends early, or sprint review is ready. Notifications also appear inside the in-TUI <strong>Board &amp; Notifications</strong> tab (<code>/board</code>).</li>
+        <li><strong>Shared Data Directory:</strong> MSIX Microsoft Store packages of both GUI and CLI use <code>%USERPROFILE%\.vibegalaxy</code>; direct/WinGet/npm Windows installs use <code>%LOCALAPPDATA%\VibeGalaxy</code>; Linux builds use <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>). When GUI and CLI resolve the same data directory, they operate on the same <code>vibegalaxy.db</code> SQLite database and encrypted offline license file.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="licensing">
+      <h2>6. One License Key Unlocks Both Studio GUI and CLI</h2>
+      <p>
+        VibeGalaxy licensing covers <strong>both applications together</strong> &mdash; there is no separate SKU or extra fee for VibeGalaxy CLI:
+      </p>
+      <ul>
+        <li><strong>Single Activation Across GUI + CLI:</strong> Activate your <code>VGX-...</code> key once in either the Studio GUI (<strong>Settings &rarr; License &amp; Plan</strong>) or the CLI (<code>vibeglxy license activate VGX-...</code> or <code>/license activate VGX-...</code>). Both apps share the same machine entitlement, tier limits (BASIC, PRO, Ultra, Commercial), and encrypted offline license (valid offline for up to <strong>30 days</strong>).</li>
+        <li><strong>Same Feature &amp; Quota Governance:</strong> Your tier controls simultaneous active engines (1 active engine between sprints on BASIC; all connected engines on PRO+), team size clamping (4 active members including Scrum Master on BASIC), custom sprint cadences, manual model pins, and external integrations consistently across both interfaces.</li>
+        <li><strong>Zero Telemetry &amp; Local Privacy:</strong> Both GUI and CLI communicate only with user-configured third-party AI CLIs and <code>https://www.honeadevwrx.com/api</code> for optional subscription activation/lease refreshes.</li>
+      </ul>
+
+      <div class="link-strip">
+        <a class="primary-link" href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">Download / Install VibeGalaxy CLI</a>
+        <a class="primary-link" href="index.html">VibeGalaxy Studio GUI Guide</a>
+        <a href="support.html">Support &amp; Troubleshooting</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="https://www.honeadevwrx.com/pricing?category=agentic-ai">Pricing &amp; Plans</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">VibeGalaxy Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

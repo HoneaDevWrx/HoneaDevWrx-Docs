@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VibeGalaxy Support &amp; Troubleshooting â€” HoneaDevWrx</title>
+  <title>VibeGalaxy Support &amp; Troubleshooting — HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -32,12 +32,13 @@
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy</span>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
               </a>
             </div>
           </div>
         </div>
         <a href="index.html">VibeGalaxy Guide</a>
+        <a href="cli.html">CLI Guide</a>
         <a class="active" href="support.html">Support</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms</a>
@@ -100,10 +101,10 @@
 
       <h2>Exporting a Diagnostics Report (<code>ExportDiagnosticsReport</code>)</h2>
       <p>
-        Before opening a support ticket, run <strong>Export Diagnostics Report</strong> inside VibeGalaxy (implemented by <code>ExportDiagnosticsReport</code> / <code>ExportDiagnosticsReportAsync</code>). The generated report packages:
+        Before opening a support ticket, run <strong>Export Diagnostics Report</strong> inside VibeGalaxy GUI (or inspect <code>vibeglxy status</code> / diagnostics logs for <a href="cli.html">VibeGalaxy CLI</a>). The generated report packages:
       </p>
       <ul>
-        <li>Application version, distribution channel (Microsoft Store, Direct Windows, or Linux GTK4), and OS runtime details.</li>
+        <li>Application version, interface (Studio GUI or Interactive CLI), distribution channel (Microsoft Store MSIX, PackWrx Windows <code>.exe</code> / Linux <code>.run</code>, WinGet, <code>npm</code>/<code>npx</code>, or Portable <code>.zip</code> / <code>.tar.gz</code>), and OS runtime details.</li>
         <li>Detected CLI engine statuses, ACP protocol version negotiated (v2 or v1), and recent rolling studio/crash logs (<code>logs/</code>, <code>crash.log</code>).</li>
         <li>Your active <strong>License Tier</strong> and non-secret <strong><code>keyId</code></strong> so paid support entitlement is verified immediately without sharing private keys.</li>
       </ul>
@@ -123,8 +124,8 @@
       <h2>Linux GTK4 &amp; WSL2 / WSLg Tips</h2>
       <ul>
         <li><strong>Run From Native Linux <code>ext4</code> in WSL2:</strong> Avoid placing Git repositories or VibeGalaxy workspaces on Windows mounts (<code>/mnt/c</code>, <code>/mnt/d</code>) when running the Linux build under WSL2; 9P filesystem overhead slows Git worktrees and file watchers dramatically.</li>
-        <li><strong>WSLg Graphics Flicker:</strong> If Mesa or Vulkan rendering flickers under WSLg, launch VibeGalaxy with Cairo rendering:
-          <pre><code>GSK_RENDERER=cairo vibegalaxy</code></pre>
+        <li><strong>WSLg Graphics Flicker:</strong> If Mesa or Vulkan rendering flickers under WSLg, launch VibeGalaxy Studio with Cairo rendering:
+          <pre><code>GSK_RENDERER=cairo vibegalaxy-gui</code></pre>
         </li>
         <li><strong>GTK4 Runtime Dependency:</strong> Verify <code>libgtk-4-1</code> (Debian/Ubuntu) or <code>gtk4</code> (Fedora/RHEL) and <code>git</code> are installed on your system.</li>
         <li><strong>Local Data Directory &amp; Permissions:</strong> Linux builds store state under <code>$XDG_DATA_HOME/vibegalaxy</code> (default <code>~/.local/share/vibegalaxy</code>) with owner-only <code>0700</code> permissions (and <code>0600</code> on local encrypted license data).</li>
@@ -147,7 +148,7 @@
 
       <h2>Direct Downloads &amp; Automatic Updates</h2>
       <p>
-        Official direct downloads for Windows (per-user <code>Setup.exe</code> and portable <code>.zip</code>) and Linux (<code>.deb</code>, <code>.rpm</code>, <code>.tar.gz</code>) are hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. Standard Windows installer builds check for updates automatically on startup, every 6 hours, and via <strong>Check for Updates</strong> in the About &amp; Diagnostics modal, verify SHA-256 checksums before updating, never interrupt an active sprint or ceremony, and relaunch cleanly. Microsoft Store MSIX installations remain Store-managed.
+        Official direct downloads for Windows (PackWrx per-user <code>Setup.exe</code> and portable <code>.zip</code>) and Linux (PackWrx <code>.run</code> installer and <code>.tar.gz</code> tarball) for both VibeGalaxy Studio and VibeGalaxy CLI are hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. PackWrx installer builds check for updates automatically on startup, every 6 hours, via <strong>Check for Updates</strong> (GUI), or via <code>vibeglxy update</code> / <code>/update</code> (CLI), verify SHA-256 checksums before updating, never interrupt an active sprint or ceremony, and relaunch cleanly. Microsoft Store MSIX installations remain Store-managed.
       </p>
 
       <h2>Licensing, Machine Transfers, Key Rotation &amp; Refunds</h2>
