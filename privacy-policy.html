@@ -28,7 +28,7 @@
               </a>
               <a href="products.html#dev-tools">
                 <strong>Software Development Tools</strong>
-                <span>CMakeVis &middot; PkgMan</span>
+                <span>CMakeVis &middot; PkgMan &middot; PackWrx</span>
               </a>
               <a href="products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
@@ -72,6 +72,10 @@
             <td>Free Universal Package Manager with isolated tool roots and CMake toolchain exports for Windows 10/11 and Linux &mdash; <a href="pkgman/privacy-policy.html">View Full Policy &rarr;</a></td>
           </tr>
           <tr>
+            <th>PackWrx (Software Development Tools)</th>
+            <td>Free, open-source MIT Pure-Python &amp; PySide6 cross-platform installer builder for Windows 10/11 and Linux &mdash; <a href="packwrx/privacy-policy.html">View Full Policy &rarr;</a></td>
+          </tr>
+          <tr>
             <th>LedgerStudio (Business Applications)</th>
             <td>Offline invoicing, client management, time tracking, expense, and tax recordkeeping app for Android and Windows 10/11 &mdash; <a href="ledgerstudio/privacy-policy.html">View Full Policy &rarr;</a></td>
           </tr>
@@ -83,6 +87,7 @@
         <li><strong>VibeGalaxy:</strong> Stores studio projects, virtual team rosters, sprint histories, ceremony transcripts, and Git worktrees exclusively on your local device (<code>%LOCALAPPDATA%\VibeGalaxy</code> for unpackaged Windows, <code>%USERPROFILE%\.vibegalaxy</code> for Windows MSIX, or <code>$XDG_DATA_HOME/vibegalaxy</code> with <code>0700</code> permissions on Linux). When orchestrating user-installed third-party AI CLI engines (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>), prompts and workspace context pass directly from your local CLI binary to your chosen AI provider under that provider's own privacy policy.</li>
         <li><strong>CMakeVis &amp; VS Code Extension:</strong> Performs 100% local CMake parsing, generation, and builds strictly within user-selected project directories (<code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, <code>conanfile.txt</code>) while persisting preferences locally under <code>%LocalAppData%\CMakeVis</code> on Windows or <code>~/.local/share/CMakeVis</code> on Linux. Local developer tools (<code>cmake</code>, <code>ninja</code>, compilers, <code>vcpkg</code>, <code>conan</code>, <code>code</code>) run under your workstation environment.</li>
         <li><strong>PkgMan:</strong> Stores managed provider instances, build logs, and theme settings locally in SQLite (<code>%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db</code> on Windows or <code>~/.local/share/HoneaDevWrx/PkgMan/pkgman.db</code> on Linux) with optional isolated app-managed roots under <code>%LOCALAPPDATA%\pkgman\</code> or <code>~/.pkgman/</code>. Package lookups and installs execute directly against your local CLI tools (<code>vcpkg</code>, <code>conan</code>, <code>pip</code>, <code>dotnet</code>/<code>nuget</code>, <code>winget</code>, <code>apt</code>, <code>yum</code>/<code>dnf</code>) and upstream registries without HoneaDevWrx telemetry.</li>
+        <li><strong>PackWrx:</strong> Open-source MIT installer framework that packages payloads and runs installers locally with zero telemetry, analytics, or user accounts. Optional <code>packwrx update</code> invocations fetch only public release manifests and verify SHA-256 digests over HTTPS.</li>
         <li><strong>LedgerStudio:</strong> Stores business profiles, clients, quotations, invoices, signatures, time logs, expenses, and mileage strictly in an on-device SQLite database. Optional <code>.lsvault</code> backups are encrypted locally with your passphrase prior to export. Optional Pro licensing is handled directly by Google Play or the Microsoft Store.</li>
       </ul>
 
@@ -111,7 +116,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="products.html">Products</a> &middot; <a href="vibegalaxy/privacy-policy.html">VibeGalaxy Policy</a> &middot; <a href="cmakevis/privacy-policy.html">CMakeVis Policy</a> &middot; <a href="pkgman/privacy-policy.html">PkgMan Policy</a> &middot; <a href="ledgerstudio/privacy-policy.html">LedgerStudio Policy</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="products.html">Products</a> &middot; <a href="vibegalaxy/privacy-policy.html">VibeGalaxy Policy</a> &middot; <a href="cmakevis/privacy-policy.html">CMakeVis Policy</a> &middot; <a href="pkgman/privacy-policy.html">PkgMan Policy</a> &middot; <a href="packwrx/privacy-policy.html">PackWrx Policy</a> &middot; <a href="ledgerstudio/privacy-policy.html">LedgerStudio Policy</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

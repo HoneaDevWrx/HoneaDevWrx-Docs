@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PackWrx — User Guide &amp; Installer Framework Docs | HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Category</div>
+              <a href="../products.html#business-apps">
+                <strong>Business Applications</strong>
+                <span>LedgerStudio</span>
+              </a>
+              <a href="../products.html#dev-tools">
+                <strong>Software Development Tools</strong>
+                <span>CMakeVis &middot; PkgMan &middot; PackWrx</span>
+              </a>
+              <a href="../products.html#agentic-ai">
+                <strong>Agentic AI Tools</strong>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a class="active" href="index.html">PackWrx Guide</a>
+        <a href="support.html">Support &amp; CLI</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">MIT License</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner split">
+      <div>
+        <span class="badge">Software Development Tools &bull; PackWrx (MIT Open Source)</span>
+        <h1>PackWrx User Guide &amp; Reference</h1>
+        <p>
+          <strong>PackWrx</strong> is a modern Pure-Python &amp; PySide6 cross-platform installer builder released under the permissive <strong>MIT License</strong>. Package <code>.zip</code> or <code>.7z</code> payloads, SVG/ICO branding, custom JSON wizard pages, dependency probes, and Python hooks into single-file Windows (<code>.exe</code>) and Linux (<code>.run</code>) installers &mdash; powering HoneaDevWrx desktop tools and your own software.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#packwrx">Download PackWrx</a>
+          <a class="btn btn-outline" href="https://www.honeadevwrx.com/products/packwrx">Product Overview</a>
+          <a class="btn btn-outline" href="https://github.com/HoneaDevWrx/PackWrx">GitHub (MIT)</a>
+          <a class="btn btn-outline" href="#cli-workflow">CLI &amp; Manifests</a>
+          <a class="btn btn-outline" href="support.html">Support &amp; Doctor</a>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="../assets/images/packwrx-icon.svg" alt="PackWrx Installer Framework Logo" />
+        <span class="hero-emblem-caption">PackWrx &bull; Windows &amp; Linux (MIT)</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-card" id="overview">
+      <h2>Overview &amp; MIT Open-Source Licensing</h2>
+      <p>
+        Legacy Windows setup wizards look dated and force Windows-only DSL scripts, while Linux users are often left with raw tarballs without desktop launchers or clean uninstall paths. <strong>PackWrx</strong> solves both with a declarative <code>*.packwrx.json</code> schema, curated dark PySide6 wizard themes, headless ANSI fallback over SSH, silent automation flags, and Python lifecycle hooks &mdash; 100% free and MIT-licensed for everyone.
+      </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/packwrx-welcome.png" alt="PackWrx self-installer welcome screen showing modern dark frameless Qt6 wizard" />
+        <figcaption>PackWrx Self-Installer Welcome — Dark frameless Qt6 setup wizard featuring curated brand accents, step navigation rail, and feature highlight cards.</figcaption>
+      </figure>
+
+      <div class="doc-toc">
+        <a href="#installation">1. Installing PackWrx</a>
+        <a href="#cli-workflow">2. CLI Commands &amp; Doctor</a>
+        <a href="#themes-showcase">3. Themes, Custom Pages &amp; Hooks</a>
+        <a href="#install-receipts">4. Zero-UAC Installs, Receipts &amp; Uninstallers</a>
+        <a href="#self-update">5. Automatic SHA-256 Self-Updates</a>
+      </div>
+    </section>
+
+    <section class="section-card" id="installation">
+      <h2>1. Installing PackWrx (Windows, Linux &amp; Python)</h2>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Distribution Channel</th>
+            <th>Package Format &amp; Notes</th>
+            <th>Default Destination / Binary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Windows 10/11 (Self-Installer)</th>
+            <td>Zero-UAC PackWrx setup executable (<code>PackWrx-Setup-*-win-x64.exe</code>) built by PackWrx itself. Registers user <code>PATH</code> (<code>bin/</code>), Start Menu entry, and ARP uninstall entry; supports <code>packwrx update install</code>.</td>
+            <td><code>%LOCALAPPDATA%\Programs\PackWrx</code></td>
+          </tr>
+          <tr>
+            <th>Windows 10/11 (Portable Zip)</th>
+            <td>Lightweight portable source/package zip (<code>PackWrx-*-win-x64-portable.zip</code>) with <code>SHA256SUMS-windows.txt</code>.</td>
+            <td>User-chosen directory</td>
+          </tr>
+          <tr>
+            <th>Linux (PackWrx Installer &amp; Tarball)</th>
+            <td>Per-user single-file bundle (<code>chmod +x packwrx-installer-*-linux-x64.run &amp;&amp; ./packwrx-installer-*-linux-x64.run</code>) or portable <code>packwrx-*-linux-x64.tar.gz</code>.</td>
+            <td><code>~/.local/share/packwrx</code> &amp; <code>~/.local/bin/packwrx</code></td>
+          </tr>
+          <tr>
+            <th>Python Package (Source / CI)</th>
+            <td>Install directly into any Python 3.11+ virtualenv from the public MIT repository: <code>pip install git+https://github.com/HoneaDevWrx/PackWrx.git</code>.</td>
+            <td><code>packwrx</code> console entrypoint</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/packwrx-options.png" alt="PackWrx destination folder and integration options screen" />
+        <figcaption>Destination &amp; Integration Options — Per-user zero-UAC folder selector, disk space validation, and optional PATH integration toggles.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section-card" id="cli-workflow">
+      <h2>2. CLI Commands, Manifest Validation &amp; Toolchain Doctor</h2>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th><code>packwrx doctor</code></th>
+            <td>Prints PackWrx version, Python runtime path, and availability of <code>PySide6</code>, <code>py7zr</code>, <code>psutil</code>, <code>pydantic</code>, and <code>PyInstaller</code>.</td>
+          </tr>
+          <tr>
+            <th><code>packwrx init --name MyApp --theme honeadevwrx</code></th>
+            <td>Scaffolds a starter <code>*.packwrx.json</code> manifest and Python lifecycle hook module.</td>
+          </tr>
+          <tr>
+            <th><code>packwrx validate manifest.packwrx.json</code></th>
+            <td>Validates the declarative JSON schema, artwork paths, theme overrides, and dependency probe definitions before packaging.</td>
+          </tr>
+          <tr>
+            <th><code>packwrx build manifest.packwrx.json --payload archive.7z</code></th>
+            <td>Packages the payload, artwork, custom wizard pages, and hooks into a self-contained single-file Windows <code>.exe</code> or Linux <code>.run</code> installer.</td>
+          </tr>
+          <tr>
+            <th><code>packwrx inspect &lt;installer&gt;</code></th>
+            <td>Displays embedded manifest metadata and payload inventory for built installers or install receipts.</td>
+          </tr>
+          <tr>
+            <th><code>packwrx update check</code> / <code>install</code></th>
+            <td>Queries the public HTTPS release feed, compares CalVer/SemVer tags, downloads the platform asset, verifies SHA-256 digests, and stages an in-place upgrade.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="themes-showcase">
+      <h2>3. Curated Theme Presets, Custom Pages &amp; Python Hooks</h2>
+      <p>
+        Set <code>"theme": { "preset": "..." }</code> in your <code>*.packwrx.json</code> manifest to adopt any curated theme preset (<code>honeadevwrx</code>, <code>vibegalaxy</code>, <code>cmakevis</code>, <code>pkgman</code>, <code>ledgerstudio</code>, <code>neon_slate</code>, or <code>midnight_teal</code>), or customize accent colors, dark surface tones, SVG/ICO icons, and custom wizard pages directly in JSON.
+      </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/packwrx-theme-vibegalaxy.png" alt="PackWrx VibeGalaxy theme preset installer wizard" />
+        <figcaption>Theme Preset: <code>vibegalaxy</code> — Indigo &amp; sky accents tailored for VibeGalaxy Studio and VibeGalaxy CLI installers.</figcaption>
+      </figure>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/packwrx-theme-cmakevis.png" alt="PackWrx CMakeVis theme preset installer wizard" />
+        <figcaption>Theme Preset: <code>cmakevis</code> — Emerald-cyan palette matching the CMakeVis visual CMake build-system designer.</figcaption>
+      </figure>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/packwrx-theme-pkgman.png" alt="PackWrx PkgMan theme preset installer wizard" />
+        <figcaption>Theme Preset: <code>pkgman</code> — Violet developer palette matching the PkgMan Universal Package Manager.</figcaption>
+      </figure>
+
+      <h3>Supported Dependency Probes &amp; Hook Lifecycle</h3>
+      <ul>
+        <li><strong>Pre-Install Dependency Checks:</strong> Declare <code>command</code> (e.g., <code>git</code>, <code>cmake</code>), <code>env</code>, <code>linux_lib</code>, <code>windows_registry</code>, or <code>python</code> checks with required/recommended severity and helpful remediation hints.</li>
+        <li><strong>Python Hooks Module:</strong> Reference a local <code>hooks/*.py</code> script exporting <code>pre_install(ctx)</code>, <code>post_install(ctx)</code>, <code>pre_uninstall(ctx)</code>, or <code>post_uninstall(ctx)</code> functions with access to selected custom page options and destination path.</li>
+        <li><strong>Headless &amp; Silent Execution:</strong> Every PackWrx installer supports <code>--silent --dir &lt;path&gt; --no-launch --no-add-to-path</code> for automated CI smoke tests and WinGet silent installs.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="install-receipts">
+      <h2>4. Zero-UAC Installs, OS Integration &amp; Clean Uninstall</h2>
+      <ul>
+        <li><strong>Per-User Scope by Default:</strong> Installs without Administrator/root prompts, keeping user PATH entries isolated cleanly (for instance, keeping <code>VibeGalaxy Studio GUI</code> from shadowing CLI <code>vibeglxy</code> / <code>vibegalaxy</code>).</li>
+        <li><strong>Structured <code>.hdw-install.json</code> Receipts:</strong> Records app ID, installed version, source channel (<code>packwrx</code>), installed files, symlinks, and created shortcuts so both apps and uninstallers can verify state cleanly.</li>
+        <li><strong>Linux <code>.desktop</code> &amp; Clean Directory Pruning:</strong> Generates standard <code>~/.local/share/applications/*.desktop</code> files using resolved absolute <code>Exec=</code> paths and prunes empty subdirectories bottom-up during uninstall across Windows and Linux.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="self-update">
+      <h2>5. Automatic SHA-256 Self-Updates</h2>
+      <p>
+        Standalone installs of PackWrx check <code>https://www.honeadevwrx.com/api/downloads?product=packwrx</code> via <code>packwrx update check</code> and <code>packwrx update install</code>, verify the downloaded asset's 64-character SHA-256 digest before staging any executable, and exit cleanly if you are already up to date.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. PackWrx released under the MIT License.</span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">MIT License</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -28,7 +28,7 @@
               </a>
               <a href="../products.html#dev-tools">
                 <strong>Software Development Tools</strong>
-                <span>CMakeVis &middot; PkgMan</span>
+                <span>CMakeVis &middot; PkgMan &middot; PackWrx</span>
               </a>
               <a href="../products.html#agentic-ai">
                 <strong>Agentic AI Tools</strong>
@@ -73,8 +73,13 @@
     <section class="section-card" id="overview">
       <h2>Overview &amp; Feature Parity</h2>
       <p>
-        VibeGalaxy CLI ships in VibeGalaxy signature terminal colors, renders its stylized brand logo on launch, and maintains full orchestration parity with the VibeGalaxy desktop GUI (without 2D sprite graphics): isolated Git worktrees, ACP v2 &amp; v1 engines, authenticated local <code>VibeGalaxy.McpHost</code> stdio/named-pipe bus, speaker-tagged developer responses, policy blockers, OS alerts, Interactive Demo Mode (<code>--demo</code>), and runnable demo launching.
+        VibeGalaxy CLI ships in VibeGalaxy signature terminal colors, renders its stylized brand logo on launch, and maintains full orchestration parity with the VibeGalaxy desktop GUI (without 2D sprite graphics): isolated Git worktrees, ACP v2 &amp; v1 engines, authenticated local <code>VibeGalaxy.McpHost</code> stdio/named-pipe bus, speaker-tagged developer responses, policy blockers, OS alerts, Interactive Demo Mode (<code>--demo</code>), and runnable demo launching. One <code>VGX-...</code> license unlocks both Studio GUI and Interactive CLI.
       </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/vibegalaxy-cli-ceremony.png" alt="VibeGalaxy CLI ceremony studio showing ASCII logo, sprint status header, and slash command autocomplete" />
+        <figcaption>Ceremony Studio &amp; Slash Commands (<code>vibeglxy --demo</code>) — Interactive 24-bit ANSI terminal workspace with Scrum updates and live <code>/</code> command completion.</figcaption>
+      </figure>
       <div class="doc-toc">
         <a href="#install">1. Packaging &amp; Installation</a>
         <a href="#tui">2. Copilot-Style TUI Modes &amp; Tabs</a>
@@ -142,6 +147,11 @@
       <p>
         Running <code>vibeglxy</code> or <code>vibegalaxy</code> without a subcommand launches the interactive full-terminal UI framed in VibeGalaxy palette colors:
       </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/vibegalaxy-cli-engines.png" alt="VibeGalaxy CLI AI Engines tab showing connected agents and model roster" />
+        <figcaption>AI CLI Engines &amp; Models Tab (<code>Alt+3</code>) — Inspect detected CLI providers, verify authentication status, probe quotas, and select active models.</figcaption>
+      </figure>
       <ul>
         <li><strong>Stylized Startup Branding:</strong> Prints the VibeGalaxy emblem and stylized header on startup (also available standalone via <code>vibeglxy logo</code> or <code>/logo</code>).</li>
         <li><strong>Switchable Workspace Tabs (<code>--tab</code>):</strong> Switch between <code>ceremony</code>, <code>team</code>, <code>engines</code>, <code>epics</code>, <code>prs</code>, <code>demos</code>, and <code>board</code> using top-level navigation keys or slash commands (<code>/team</code>, <code>/engines</code>, <code>/epics</code>, <code>/prs</code>, <code>/demo</code>, <code>/board</code>, <code>/history</code>, <code>/settings</code>).</li>
@@ -198,6 +208,11 @@
       <p>
         Rather than printing manual steps for you to look up yourself, VibeGalaxy CLI discovers and runs validation demos directly from your sprint staging or target checkout:
       </p>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/vibegalaxy-cli-prs.png" alt="VibeGalaxy CLI Virtual PRs and Runnable Validation Demos tab" />
+        <figcaption>Virtual PR Diffs &amp; Runnable Validation Demos (<code>Alt+5</code> / <code>/prs</code>) — Inspect peer-approved Git worktree branches and run pre-merge demos with <code>[d]</code> or <code>/demo</code>.</figcaption>
+      </figure>
       <ul>
         <li>Type <code>/demo</code> (or run <code>vibeglxy demos list</code>) to display available runnable validation demos detected for pending Virtual PRs or your repository layout.</li>
         <li>Select a demo interactively in the <strong>PRs &amp; Demos</strong> view or execute <code>/demo run &lt;#&gt;</code> (or <code>/pr demo &lt;#&gt;</code>) to launch the build/run command right from the CLI, inspect live output, and then accept (<code>/pr accept &lt;#&gt;</code>) or request remediation (<code>/pr remediate &lt;#&gt; &lt;feedback&gt;</code>).</li>
@@ -206,6 +221,10 @@
 
     <section class="section-card" id="notifications">
       <h2>5. OS Notifications &amp; Local Workspace Layout</h2>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/vibegalaxy-cli-board.png" alt="VibeGalaxy CLI Sprint Board and System Notifications tab" />
+        <figcaption>Sprint Board, Worktrees &amp; System Notifications (<code>Alt+6</code> / <code>/board</code>) — Track sprint stories, blockers, and OS alerts while running alongside the desktop GUI.</figcaption>
+      </figure>
       <ul>
         <li><strong>Real System Notifications:</strong> Both VibeGalaxy Studio GUI and VibeGalaxy CLI dispatch native desktop notifications (Windows toast/balloon and Linux <code>notify-send</code> when available) when a policy blocker needs your decision, a sprint ends early, or sprint review is ready. Notifications also appear inside the in-TUI <strong>Board &amp; Notifications</strong> tab (<code>/board</code>).</li>
         <li><strong>Shared Data Directory:</strong> MSIX Microsoft Store packages of both GUI and CLI use <code>%USERPROFILE%\.vibegalaxy</code>; direct/WinGet/npm Windows installs use <code>%LOCALAPPDATA%\VibeGalaxy</code>; Linux builds use <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>). When GUI and CLI resolve the same data directory, they operate on the same <code>vibegalaxy.db</code> SQLite database and encrypted offline license file.</li>

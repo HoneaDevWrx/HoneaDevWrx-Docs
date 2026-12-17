@@ -6,7 +6,7 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 
 - **Root Hub** ([`index.html`](index.html)) — Documentation overview organized by category with quick-reference support &amp; legal index, [www.honeadevwrx.com/downloads](https://www.honeadevwrx.com/downloads), and [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing).
 - **Master Product Index** ([`products.html`](products.html)) — Categorized catalog of all HoneaDevWrx product documentation (`Business Applications`, `Software Development Tools`, `Agentic AI Tools`), targeted by the top-bar **Products** navigation menu.
-- **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, PkgMan, VibeGalaxy, Paddle Billing, and the HoneaDevWrx License API.
+- **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, PkgMan, PackWrx (MIT), VibeGalaxy, Paddle Billing, and the HoneaDevWrx License API.
 
 ### Business Applications ([www.honeadevwrx.com/products/business](https://www.honeadevwrx.com/products/business))
 - **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&L reporting application for Android and Windows 10/11 (Storefront-only via Microsoft Store and Google Play):
@@ -27,6 +27,11 @@ Official product user guides, CLI and IDE integration references, troubleshootin
   - Support & CLI Reference: [`pkgman/support.html`](pkgman/support.html)
   - Privacy Policy: [`pkgman/privacy-policy.html`](pkgman/privacy-policy.html)
   - Terms of Use: [`pkgman/terms.html`](pkgman/terms.html)
+- **PackWrx** ([`packwrx/index.html`](packwrx/index.html)) — Free & Open Source (**MIT License**) Pure-Python & PySide6 cross-platform installer framework (`HoneaDevWrx/PackWrx`) building themed single-file Windows (`.exe`) and Linux (`.run`) installers ([Downloads](https://www.honeadevwrx.com/downloads#packwrx)):
+  - User Guide & Reference: [`packwrx/index.html`](packwrx/index.html) ([Markdown](packwrx/USER_GUIDE.md))
+  - Support & CLI Reference: [`packwrx/support.html`](packwrx/support.html)
+  - Privacy Policy: [`packwrx/privacy-policy.html`](packwrx/privacy-policy.html)
+  - MIT License & Terms: [`packwrx/terms.html`](packwrx/terms.html)
 
 ### Agentic AI Tools ([www.honeadevwrx.com/products/agentic-ai](https://www.honeadevwrx.com/products/agentic-ai))
 - **VibeGalaxy (GUI & CLI)** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Virtual AI software development studio for Windows 10/11 (WinUI 3 / MSIX / PackWrx `.exe` / WinGet) and Linux (GTK4 PackWrx `.run` / `.tar.gz`) plus standalone Interactive CLI (`vibeglxy` / `vibegalaxy`, including `npm`/`npx`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
@@ -42,8 +47,8 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 - `products.html` — Categorized master product documentation index (`Business Applications`, `Software Development Tools`, `Agentic AI Tools`)
 - `privacy-policy.html` — Global privacy policy
 - `assets/css/styles.css` — Shared dark-theme documentation stylesheet
-- `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `cmakevis-icon.svg`, `pkgman-icon.svg`, `ledgerstudio-icon.png`), and screenshots
-- `vibegalaxy/`, `cmakevis/`, `pkgman/`, `ledgerstudio/` — Product guides, support pages, privacy policies, and terms of use
+- `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `cmakevis-icon.svg`, `pkgman-icon.svg`, `packwrx-icon.svg`, `ledgerstudio-icon.png`), and screenshots (`packwrx-*.png`, `vibegalaxy-cli-*.png`, studio & app UI captures)
+- `vibegalaxy/`, `cmakevis/`, `pkgman/`, `packwrx/`, `ledgerstudio/` — Product guides, support pages, privacy policies, and terms of use / MIT license
 
 ## Contact
 

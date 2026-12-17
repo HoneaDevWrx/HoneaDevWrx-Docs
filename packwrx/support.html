@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PackWrx Support, FAQ &amp; CLI Reference — HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Category</div>
+              <a href="../products.html#business-apps">
+                <strong>Business Applications</strong>
+                <span>LedgerStudio</span>
+              </a>
+              <a href="../products.html#dev-tools">
+                <strong>Software Development Tools</strong>
+                <span>CMakeVis &middot; PkgMan &middot; PackWrx</span>
+              </a>
+              <a href="../products.html#agentic-ai">
+                <strong>Agentic AI Tools</strong>
+                <span>VibeGalaxy &middot; VibeGalaxy CLI</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="index.html">PackWrx Guide</a>
+        <a class="active" href="support.html">Support &amp; CLI</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">MIT License</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-card">
+      <span class="badge">Software Development Tools &bull; PackWrx Support &bull; MIT Open Source</span>
+      <h1>PackWrx Support, FAQ &amp; CLI Troubleshooting</h1>
+      <div class="callout">
+        Need help or want to report a bug in PackWrx? Open an issue on <a href="https://github.com/HoneaDevWrx/PackWrx/issues">GitHub Issues</a> or contact <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a> with your operating system, Python version, and the output of <code>packwrx doctor</code>.
+      </div>
+
+      <h2>Toolchain Diagnostics (<code>packwrx doctor</code>)</h2>
+      <p>
+        Before building installers locally or in CI, run <code>packwrx doctor</code> to verify runtime dependencies (<code>PySide6</code>, <code>py7zr</code>, <code>psutil</code>, <code>pydantic</code>, <code>PyInstaller</code>) and active install metadata.
+      </p>
+      <ul>
+        <li><strong>Manifest Validation:</strong> Always run <code>packwrx validate &lt;manifest.packwrx.json&gt;</code> before <code>packwrx build</code> to catch missing SVG/ICO artwork, broken Python hook imports, or invalid theme keys early.</li>
+        <li><strong>Headless Linux / Container Builds:</strong> Set <code>QT_QPA_PLATFORM=offscreen</code> when testing Qt6 wizard instantiation on headless CI runners without an X11/Wayland display server.</li>
+        <li><strong>PATH Refresh After Self-Install:</strong> When installing PackWrx on Windows with PATH integration enabled, open a new PowerShell or terminal window so updated User <code>PATH</code> entries (<code>%LOCALAPPDATA%\Programs\PackWrx\bin</code>) take effect.</li>
+      </ul>
+
+      <h2>Installer &amp; Uninstaller Runtime Flags</h2>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Flag / Environment Variable</th>
+            <th>Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th><code>--silent</code></th>
+            <td>Runs installation or uninstallation unattended without displaying GUI wizard dialogs (used by WinGet and CI smoke tests).</td>
+          </tr>
+          <tr>
+            <th><code>--dir &lt;path&gt;</code></th>
+            <td>Overrides the default per-user destination directory during silent or interactive installer execution.</td>
+          </tr>
+          <tr>
+            <th><code>--no-add-to-path</code></th>
+            <td>Skips user <code>PATH</code> modifications even if enabled in the manifest defaults.</td>
+          </tr>
+          <tr>
+            <th><code>--no-launch</code></th>
+            <td>Prevents launching the target application at the end of silent installation.</td>
+          </tr>
+          <tr>
+            <th><code>PACKWRX_PYTHON</code></th>
+            <td>Used by HoneaDevWrx build scripts (<code>publish-windows.ps1</code>, <code>publish-linux.sh</code>, etc.) to target a specific virtualenv Python interpreter containing PackWrx.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. PackWrx released under the MIT License.</span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">PackWrx Guide</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">MIT License</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
