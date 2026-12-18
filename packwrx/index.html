@@ -197,7 +197,7 @@
       <ul>
         <li><strong>Pre-Install Dependency Checks:</strong> Declare <code>command</code> (e.g., <code>git</code>, <code>cmake</code>), <code>env</code>, <code>linux_lib</code>, <code>windows_registry</code>, or <code>python</code> checks with required/recommended severity and helpful remediation hints.</li>
         <li><strong>Python Hooks Module:</strong> Reference a local <code>hooks/*.py</code> script exporting <code>before_install(ctx)</code>, <code>after_extract(ctx)</code>, <code>after_install(ctx)</code>, <code>before_uninstall(ctx)</code>, or <code>after_uninstall(ctx)</code> (plus optional <code>check_dependencies</code> / <code>build_custom_pages</code>) with access to selected custom page options and destination path.</li>
-        <li><strong>Headless &amp; Silent Execution:</strong> Every PackWrx installer supports <code>--silent --dir &lt;path&gt; --no-launch --no-add-to-path</code> for automated CI smoke tests and WinGet silent installs.</li>
+        <li><strong>Headless &amp; Silent Execution:</strong> Every PackWrx installer supports <code>--silent --dir &lt;path&gt; --no-launch --no-add-to-path</code> for automated CI smoke tests and unattended enterprise installs.</li>
       </ul>
     </section>
 

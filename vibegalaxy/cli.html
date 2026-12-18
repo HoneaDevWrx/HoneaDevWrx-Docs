@@ -56,7 +56,7 @@
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">Download / Install CLI</a>
-          <a class="btn btn-outline" href="#install">npm, WinGet, Store &amp; Standalone</a>
+          <a class="btn btn-outline" href="#install">PackWrx Installers &amp; Microsoft Store</a>
           <a class="btn btn-outline" href="#commands">Slash &amp; CLI Commands</a>
           <a class="btn btn-outline" href="#licensing">Shared GUI + CLI Licensing</a>
           <a class="btn btn-outline" href="index.html">Studio GUI Guide</a>
@@ -104,21 +104,6 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th>Instant Run (<code>npx</code>)</th>
-            <td><code>npx @honeadevwrx/vibegalaxy</code><br /><code>npx @honeadevwrx/vibegalaxy --demo</code></td>
-            <td>Downloads the wrapper and your OS-specific binary package (<code>win32-x64</code> or <code>linux-x64</code>) from npm and starts immediately with <code>vibeglxy</code>/<code>vibegalaxy</code>.</td>
-          </tr>
-          <tr>
-            <th>Global Install (<code>npm</code>)</th>
-            <td><code>npm install -g @honeadevwrx/vibegalaxy</code></td>
-            <td>Installs global <code>vibeglxy</code> and <code>vibegalaxy</code> commands on Windows and Linux. Data defaults to OS standard path below.</td>
-          </tr>
-          <tr>
-            <th>Windows &mdash; WinGet</th>
-            <td><code>winget install HoneaDevWrx.VibeGalaxyCLI</code></td>
-            <td>Installs the signed per-user PackWrx Windows CLI package and adds <code>vibeglxy</code> / <code>vibegalaxy</code> to user <code>PATH</code>.</td>
-          </tr>
           <tr>
             <th>Windows &mdash; Microsoft Store</th>
             <td><strong>VibeGalaxy CLI</strong> (<code>MSIX</code>)</td>
@@ -227,7 +212,7 @@
       </figure>
       <ul>
         <li><strong>Real System Notifications:</strong> Both VibeGalaxy Studio GUI and VibeGalaxy CLI dispatch native desktop notifications (Windows toast/balloon and Linux <code>notify-send</code> when available) when a policy blocker needs your decision, a sprint ends early, or sprint review is ready. Notifications also appear inside the in-TUI <strong>Board &amp; Notifications</strong> tab (<code>/board</code>).</li>
-        <li><strong>Shared Data Directory:</strong> MSIX Microsoft Store packages of both GUI and CLI use <code>%USERPROFILE%\.vibegalaxy</code>; direct/WinGet/npm Windows installs use <code>%LOCALAPPDATA%\VibeGalaxy</code>; Linux builds use <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>). When GUI and CLI resolve the same data directory, they operate on the same <code>vibegalaxy.db</code> SQLite database and encrypted offline license file.</li>
+        <li><strong>Shared Data Directory:</strong> MSIX Microsoft Store packages of both GUI and CLI use <code>%USERPROFILE%\.vibegalaxy</code>; direct Windows PackWrx installs use <code>%LOCALAPPDATA%\VibeGalaxy</code>; Linux builds use <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>). When GUI and CLI resolve the same data directory, they operate on the same <code>vibegalaxy.db</code> SQLite database and encrypted offline license file.</li>
       </ul>
     </section>
 

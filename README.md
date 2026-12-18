@@ -34,7 +34,7 @@ Official product user guides, CLI and IDE integration references, troubleshootin
   - MIT License & Terms: [`packwrx/terms.html`](packwrx/terms.html)
 
 ### Agentic AI Tools ([www.honeadevwrx.com/products/agentic-ai](https://www.honeadevwrx.com/products/agentic-ai))
-- **VibeGalaxy (GUI & CLI)** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Virtual AI software development studio for Windows 10/11 (WinUI 3 / MSIX / PackWrx Online & Offline `.exe` / WinGet) and Linux (GTK4 PackWrx Online & Offline `.run`) plus standalone Interactive CLI (`vibeglxy` / `vibegalaxy`, including `npm`/`npx`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
+- **VibeGalaxy (GUI & CLI)** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Virtual AI software development studio for Windows 10/11 (WinUI 3 / MSIX / PackWrx Online & Offline `.exe`) and Linux (GTK4 PackWrx Online & Offline `.run`) plus standalone Interactive CLI (`vibeglxy` / `vibegalaxy`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
   - Studio GUI User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html)
   - Interactive CLI Guide & Command Reference: [`vibegalaxy/cli.html`](vibegalaxy/cli.html)
   - Support & Troubleshooting: [`vibegalaxy/support.html`](vibegalaxy/support.html)
@@ -49,6 +49,29 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 - `assets/css/styles.css` — Shared dark-theme documentation stylesheet
 - `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `cmakevis-icon.svg`, `pkgman-icon.svg`, `packwrx-icon.svg`, `ledgerstudio-icon.png`), and screenshots (`packwrx-*.png`, `vibegalaxy-cli-*.png`, studio & app UI captures)
 - `vibegalaxy/`, `cmakevis/`, `pkgman/`, `packwrx/`, `ledgerstudio/` — Product guides, support pages, privacy policies, and terms of use / MIT license
+
+## Getting Started: Preview, Build & Publish
+
+This portal is pure static HTML5 and CSS served verbatim by GitHub Pages (`.nojekyll`, `CNAME` → `docs.honeadevwrx.com`) — no bundler or build step is required.
+
+### How to Run & Preview Locally
+```powershell
+# Option A: Python built-in HTTP server
+python -m http.server 8080
+
+# Option B: Node.js static server (PowerShell 5.1: use npx.cmd)
+npx.cmd serve -l 8080 .
+```
+Open `http://localhost:8080` in a browser to verify pages, CSS, and relative asset paths.
+
+### Exporting & Verifying Package for Publishing
+- GitHub Pages publishes directly from the repository root on pushes to `main` (preserving `.nojekyll` and `CNAME`).
+- Before committing, check that all referenced image files under `assets/images/` exist and relative links between product guides resolve cleanly.
+
+## Developer Reference (`DevDocs`)
+
+- [HoneaDevWrx/DevDocs — HoneaDevWrx-Docs](https://github.com/HoneaDevWrx/DevDocs/tree/main/HoneaDevWrx-Docs)
+- [HoneaDevWrx/DevDocs Repository](https://github.com/HoneaDevWrx/DevDocs)
 
 ## Contact
 
