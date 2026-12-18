@@ -125,14 +125,14 @@
             <td>Registers console AppExecutionAliases (<code>vibeglxy.exe</code> and <code>vibegalaxy.exe</code>) in Windows Terminal / PowerShell / CMD. Updates remain Store-managed. Shares <code>%USERPROFILE%\.vibegalaxy</code> with GUI Store builds.</td>
           </tr>
           <tr>
-            <th>Windows &mdash; Direct Installer &amp; Portable</th>
-            <td><code>VibeGalaxy-CLI-Setup-&lt;ver&gt;-win-x64.exe</code><br /><code>VibeGalaxy-CLI-&lt;ver&gt;-win-x64-portable.zip</code></td>
-            <td>Built with PackWrx and hosted latest-only with <code>SHA256SUMS.txt</code> at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">www.honeadevwrx.com/downloads</a>. Run <code>vibeglxy update</code> to self-update automatically. Data defaults to <code>%LOCALAPPDATA%\VibeGalaxy</code>.</td>
+            <th>Windows &mdash; Direct Online &amp; Offline Installers</th>
+            <td><code>VibeGalaxy-CLI-Online-Setup-&lt;ver&gt;-win-x64.exe</code><br /><code>VibeGalaxy-CLI-Setup-&lt;ver&gt;-win-x64.exe</code></td>
+            <td>Built with PackWrx (Per-User or Global UAC scope, existing-install replacement) and hosted latest-only with <code>SHA256SUMS.txt</code> at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">www.honeadevwrx.com/downloads</a>. PackWrx schedules periodic checks and <code>vibeglxy update</code> delegates cleanly to <code>packwrx-updater.exe</code>. Data defaults to <code>%LOCALAPPDATA%\VibeGalaxy</code>.</td>
           </tr>
           <tr>
-            <th>Linux Standalone (PackWrx <code>.run</code> &amp; <code>.tar.gz</code>)</th>
-            <td><code>chmod +x vibegalaxy-cli-installer-&lt;ver&gt;-linux-x64.run &amp;&amp; ./vibegalaxy-cli-installer-&lt;ver&gt;-linux-x64.run</code><br /><code>vibegalaxy-cli-&lt;ver&gt;-linux-x64.tar.gz</code></td>
-            <td>Zero GTK4 dependencies (headless server friendly). PackWrx symlinks <code>~/.local/bin/vibeglxy</code> &amp; <code>vibegalaxy</code> cleanly alongside GUI <code>vibegalaxy-gui</code> and supports <code>vibeglxy update</code> SHA-256 self-updates. Data: <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>).</td>
+            <th>Linux Standalone (PackWrx Online &amp; Offline <code>.run</code>)</th>
+            <td><code>chmod +x vibegalaxy-cli-online-installer-&lt;ver&gt;-linux-x64.run &amp;&amp; ./vibegalaxy-cli-online-installer-&lt;ver&gt;-linux-x64.run</code><br /><code>vibegalaxy-cli-installer-&lt;ver&gt;-linux-x64.run</code></td>
+            <td>Zero GTK4 dependencies (headless server friendly, Per-User or Global <code>/opt</code> + <code>pkexec</code>/<code>sudo</code>). PackWrx registers <code>vibeglxy</code> &amp; <code>vibegalaxy</code> commands cleanly alongside GUI <code>vibegalaxy-gui</code> and manages periodic SHA-256 updates via <code>packwrx-updater</code>. Data: <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>).</td>
           </tr>
         </tbody>
       </table>

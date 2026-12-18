@@ -104,7 +104,7 @@
         Before opening a support ticket, run <strong>Export Diagnostics Report</strong> inside VibeGalaxy GUI (or inspect <code>vibeglxy status</code> / diagnostics logs for <a href="cli.html">VibeGalaxy CLI</a>). The generated report packages:
       </p>
       <ul>
-        <li>Application version, interface (Studio GUI or Interactive CLI), distribution channel (Microsoft Store MSIX, PackWrx Windows <code>.exe</code> / Linux <code>.run</code>, WinGet, <code>npm</code>/<code>npx</code>, or Portable <code>.zip</code> / <code>.tar.gz</code>), and OS runtime details.</li>
+        <li>Application version, interface (Studio GUI or Interactive CLI), distribution channel (Microsoft Store MSIX, PackWrx Windows <code>.exe</code> / Linux <code>.run</code>, WinGet, or <code>npm</code>/<code>npx</code>), and OS runtime details.</li>
         <li>Detected CLI engine statuses, ACP protocol version negotiated (v2 or v1), and recent rolling studio/crash logs (<code>logs/</code>, <code>crash.log</code>).</li>
         <li>Your active <strong>License Tier</strong> and non-secret <strong><code>keyId</code></strong> so paid support entitlement is verified immediately without sharing private keys.</li>
       </ul>
@@ -146,9 +146,9 @@
         On the free <strong>BASIC</strong> tier, VibeGalaxy enforces 1 team (<code>Core Team</code>) with up to <strong>4 active members (including the Scrum Master)</strong>. If you have 5 or more developer profiles in your local database (for example from an earlier build or after downgrading), none of your profiles are deleted &mdash; excess non-Scrum-Master developers are automatically unassigned from the active team/roster and remain safely on your studio bench.
       </p>
 
-      <h2>Direct Downloads &amp; Automatic Updates</h2>
+      <h2>Direct Downloads &amp; Managed Updates</h2>
       <p>
-        Official direct downloads for Windows (PackWrx per-user <code>Setup.exe</code> and portable <code>.zip</code>) and Linux (PackWrx <code>.run</code> installer and <code>.tar.gz</code> tarball) for both VibeGalaxy Studio and VibeGalaxy CLI are hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. PackWrx installer builds check for updates automatically on startup, every 6 hours, via <strong>Check for Updates</strong> (GUI), or via <code>vibeglxy update</code> / <code>/update</code> (CLI), verify SHA-256 checksums before updating, never interrupt an active sprint or ceremony, and relaunch cleanly. Microsoft Store MSIX installations remain Store-managed.
+        Official direct downloads for Windows (PackWrx Online &amp; Offline <code>.exe</code> installers) and Linux (PackWrx Online &amp; Offline <code>.run</code> installers) for both VibeGalaxy Studio and VibeGalaxy CLI are hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. Installers support Per-User or Global (UAC / <code>pkexec</code>) scope, automatically detect and cleanly replace older versions, and register PackWrx-managed periodic SHA-256 update checks (also accessible via <strong>Check for Updates</strong> in GUI or <code>vibeglxy update</code> / <code>/update</code> in CLI) without interrupting active sprints. Microsoft Store MSIX installations remain Store-managed.
       </p>
 
       <h2>Licensing, Machine Transfers, Key Rotation &amp; Refunds</h2>

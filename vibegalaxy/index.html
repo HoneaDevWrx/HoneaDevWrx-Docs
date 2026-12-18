@@ -117,18 +117,18 @@
             <td><code>%USERPROFILE%\.vibegalaxy</code></td>
           </tr>
           <tr>
-            <th>Windows 10/11 &mdash; Studio GUI (Direct / WinGet)</th>
-            <td>Modern <strong>PackWrx</strong> per-user installer (<code>VibeGalaxy-Setup-*-win-x64.exe</code>), WinGet (<code>winget install HoneaDevWrx.VibeGalaxy</code>), &amp; portable archive (<code>VibeGalaxy-*-win-x64-portable.zip</code>) hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. Standard installs run automatic SHA-256-verified update checks with silent relaunch (never interrupting active sprints).</td>
+            <th>Windows 10/11 &mdash; Studio GUI (Online/Offline PackWrx &amp; WinGet)</th>
+            <td>Modern <strong>PackWrx</strong> Online &amp; Offline installers (<code>VibeGalaxy-Online-Setup-*-win-x64.exe</code> &amp; <code>VibeGalaxy-Setup-*-win-x64.exe</code>, supporting Per-User or Global UAC installation and existing-install replacement) and WinGet (<code>winget install HoneaDevWrx.VibeGalaxy</code>), hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. PackWrx schedules periodic SHA-256-verified update checks cleanly without interrupting active sprints.</td>
             <td><code>%LOCALAPPDATA%\VibeGalaxy</code></td>
           </tr>
           <tr>
-            <th>Linux &mdash; Studio GUI (PackWrx Installer &amp; Tarball)</th>
-            <td>Per-user <code>.NET 10 MAUI GTK4</code> <strong>PackWrx</strong> installer (<code>chmod +x vibegalaxy-installer-*-linux-x64.run &amp;&amp; ./vibegalaxy-installer-*-linux-x64.run</code>, registering XDG launcher &amp; <code>~/.local/bin/vibegalaxy-gui</code> with automatic SHA-256 self-updates) or portable <code>vibegalaxy-*-linux-x64.tar.gz</code> archive. Runs side by side with <code>vibegalaxy-cli</code>.</td>
+            <th>Linux &mdash; Studio GUI (Online/Offline PackWrx)</th>
+            <td><code>.NET 10 MAUI GTK4</code> <strong>PackWrx</strong> Online &amp; Offline installers (<code>chmod +x vibegalaxy-*installer-*-linux-x64.run &amp;&amp; ./vibegalaxy-*installer-*-linux-x64.run</code>, supporting Per-User or Global <code>/opt</code> + <code>pkexec</code>/<code>sudo</code>, XDG launcher, <code>vibegalaxy-gui</code> command, and managed periodic SHA-256 updates). Runs side by side with <code>vibegalaxy-cli</code>.</td>
             <td><code>$XDG_DATA_HOME/vibegalaxy</code> (default <code>~/.local/share/vibegalaxy</code>, mode <code>0700</code>)</td>
           </tr>
           <tr>
             <th>VibeGalaxy CLI (Standalone App &mdash; <code>vibeglxy</code> / <code>vibegalaxy</code>)</th>
-            <td>Dedicated interactive terminal studio distributed via <code>npx @honeadevwrx/vibegalaxy</code>, <code>npm install -g @honeadevwrx/vibegalaxy</code>, WinGet (<code>HoneaDevWrx.VibeGalaxyCLI</code>), Microsoft Store (<code>MSIX</code> with AppExecutionAlias), PackWrx Windows <code>.exe</code> &amp; portable <code>.zip</code>, and headless Linux PackWrx <code>.run</code> / <code>.tar.gz</code> (supports <code>vibeglxy update</code> &amp; <code>/update</code>). See the <a href="cli.html">VibeGalaxy CLI Guide</a>.</td>
+            <td>Dedicated interactive terminal studio distributed via <code>npx @honeadevwrx/vibegalaxy</code>, <code>npm install -g @honeadevwrx/vibegalaxy</code>, WinGet (<code>HoneaDevWrx.VibeGalaxyCLI</code>), Microsoft Store (<code>MSIX</code> with AppExecutionAlias), and Windows/Linux PackWrx Online &amp; Offline installers (<code>.exe</code> / <code>.run</code>, supporting managed periodic updates and <code>vibeglxy update</code> / <code>/update</code>). See the <a href="cli.html">VibeGalaxy CLI Guide</a>.</td>
             <td>MSIX: <code>%USERPROFILE%\.vibegalaxy</code><br />Windows Direct/npm/WinGet: <code>%LOCALAPPDATA%\VibeGalaxy</code><br />Linux: <code>$XDG_DATA_HOME/vibegalaxy</code></td>
           </tr>
         </tbody>

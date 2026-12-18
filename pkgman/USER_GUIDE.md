@@ -10,9 +10,9 @@ Technical documentation for **PkgMan (Universal Package Manager)** on Windows 10
 
 Download the latest release from [www.honeadevwrx.com/downloads#pkgman](https://www.honeadevwrx.com/downloads#pkgman):
 
-* **Windows 10/11 (x64):** Install via **Microsoft Store** (signed MSIX), run the modern **PackWrx** per-user `PkgMan-Setup-<version>-win-x64.exe` installer, or extract `PkgMan-<version>-win-x64-portable.zip` and run `PackageManager.App.exe`.
-* **Linux (x64, GTK4):** Run the **PackWrx** Linux installer (`chmod +x pkgman-installer-<ver>-linux-x64.run && ./pkgman-installer-<ver>-linux-x64.run`) or extract `PkgMan-<ver>-linux-x64.tar.gz` and launch `./pkgman`.
-* **Automatic Updates:** Direct Windows & Linux PackWrx installs check `https://www.honeadevwrx.com/api/downloads?product=pkgman` and verify SHA-256 digests automatically and via **Check Updates**; Microsoft Store MSIX installs defer updates to Microsoft Store.
+* **Windows 10/11 (x64):** Install via **Microsoft Store** (signed MSIX) or run the modern **PackWrx** Windows Online or Offline installer (`PkgMan-Online-Setup-<version>-win-x64.exe` / `PkgMan-Setup-<version>-win-x64.exe`, supporting Per-User or Global UAC installation).
+* **Linux (x64, GTK4):** Run the **PackWrx** Linux Online or Offline installer (`chmod +x pkgman-*installer-<ver>-linux-x64.run && ./pkgman-*installer-<ver>-linux-x64.run`) with Per-User or Global (`pkexec`/`sudo`) scope.
+* **Managed Periodic Updates:** Direct Windows & Linux PackWrx installs register PackWrx-managed periodic SHA-256 update checks (also launchable via **Check Updates** in PkgMan); Microsoft Store MSIX installs defer updates to Microsoft Store.
 * **Local SQLite Database:** Stored at `%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db` (Windows) or `~/.local/share/HoneaDevWrx/PkgMan/pkgman.db` (Linux), with non-destructive migration from legacy `vpkg.db` / `packagemanager.db` directories.
 
 ---

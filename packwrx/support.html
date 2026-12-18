@@ -74,15 +74,31 @@
         <tbody>
           <tr>
             <th><code>--silent</code></th>
-            <td>Runs installation or uninstallation unattended without displaying GUI wizard dialogs (used by WinGet and CI smoke tests).</td>
+            <td>Runs installation or uninstallation unattended without displaying GUI wizard dialogs (used by WinGet, schedulers, and CI smoke tests).</td>
+          </tr>
+          <tr>
+            <th><code>--scope user|machine</code></th>
+            <td>Selects Per-User (<code>user</code>) or Global All-Users system installation (<code>machine</code>, triggering UAC / <code>pkexec</code> elevation). Shortcuts <code>--per-user</code> and <code>--all-users</code> / <code>--global</code> are also supported.</td>
+          </tr>
+          <tr>
+            <th><code>--replace-existing</code></th>
+            <td>Confirms unattended removal of an existing installation before deploying the replacement version.</td>
           </tr>
           <tr>
             <th><code>--dir &lt;path&gt;</code></th>
-            <td>Overrides the default per-user destination directory during silent or interactive installer execution.</td>
+            <td>Overrides the default destination directory during silent, updater, or interactive installer execution.</td>
+          </tr>
+          <tr>
+            <th><code>--check-updates</code> / <code>--apply-update</code></th>
+            <td>Invoked on installed <code>uninstall.exe</code> or <code>packwrx-updater</code> to check for or apply SHA-256 verified online updates (supports <code>--update-ui</code> and <code>--json</code>).</td>
           </tr>
           <tr>
             <th><code>--no-add-to-path</code></th>
-            <td>Skips user <code>PATH</code> modifications even if enabled in the manifest defaults.</td>
+            <td>Skips User/Machine <code>PATH</code> modifications even if enabled in the manifest defaults.</td>
+          </tr>
+          <tr>
+            <th><code>--no-auto-update</code></th>
+            <td>Opt out of registering background periodic update checks during silent installation.</td>
           </tr>
           <tr>
             <th><code>--no-launch</code></th>

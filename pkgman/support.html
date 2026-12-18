@@ -87,9 +87,9 @@ cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=./vcpkg-toolchain.cmake
 cmake --list-presets
 cmake -S . --preset pkgman-vcpkg-default</code></pre>
 
-      <h2>Linux Runtime Dependencies &amp; Self-Updates</h2>
+      <h2>Linux Runtime Dependencies &amp; Managed Updates</h2>
       <p>
-        Both the PackWrx <code>pkgman-installer-&lt;ver&gt;-linux-x64.run</code> installer (which checks for GTK4 libraries during pre-flight) and the portable <code>.tar.gz</code> archive require GTK 4 (<code>libgtk-4-1</code> on Debian/Ubuntu or <code>gtk4</code> on Fedora/RHEL) and Fontconfig. Direct Windows and Linux PackWrx installs also support one-click SHA-256 verified updates via the top-bar <strong>Check Updates</strong> button (Microsoft Store MSIX builds are updated automatically by Microsoft Store).
+        Both the PackWrx Online and Offline <code>.run</code> Linux installers check for GTK 4 (<code>libgtk-4-1</code> on Debian/Ubuntu or <code>gtk4</code> on Fedora/RHEL) and Fontconfig during pre-flight. Direct Windows and Linux PackWrx installs register PackWrx-managed periodic SHA-256 update checks and can also open the PackWrx updater via the top-bar <strong>Check Updates</strong> button (Microsoft Store MSIX builds are updated automatically by Microsoft Store).
       </p>
 
       <h2>CLI Reference &amp; Environment Overrides</h2>

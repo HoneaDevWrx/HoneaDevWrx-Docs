@@ -16,13 +16,13 @@
 8. [Pre-Flight Install Preview & Dual-Mode CMake Source Editor](#8-pre-flight-install-preview--dual-mode-cmake-source-editor)
 9. [Build Execution Pipeline, Smart Auto-Scroll & Diagnostic Correlation](#9-build-execution-pipeline-smart-auto-scroll--diagnostic-correlation)
 10. [Visual Studio Code Integration & CLI Reference](#10-visual-studio-code-integration--cli-reference)
-11. [Downloads, Automatic Updates & Licensing](#11-downloads-automatic-updates--licensing)
+11. [Downloads, Managed Periodic Updates & Licensing](#11-downloads-managed-periodic-updates--licensing)
 
 ---
 
 ## 1. Projects, Subprojects & Baseline Snapshots
 
-Download the latest PackWrx Windows Installer (`Setup.exe`), Windows Portable `.zip`, or Linux GTK4 PackWrx installer (`.run`) & portable `.tar.gz` from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis) (latest-only release hosting with `SHA256SUMS.txt`). Direct Windows & Linux PackWrx installs check for updates automatically on startup, every 6 hours, and via **Help -> Check for Updates...** with SHA-256 verification and silent relaunch; Microsoft Store MSIX installs remain Store-managed.
+Download the latest PackWrx Windows Online or Offline Installer (`CMakeVis-Online-Setup-*.exe` / `CMakeVis-Setup-*.exe`) or Linux GTK4 PackWrx Online or Offline Installer (`.run`) from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis) (latest-only release hosting with `SHA256SUMS.txt`). Installers support Per-User or Global (UAC / `pkexec`) scope, detect and cleanly replace older versions, and register **PackWrx** periodic SHA-256 update checks (also accessible via **Help -> Check for Updates...**); Microsoft Store MSIX installs remain Store-managed.
 
 - **Clean Startup Canvas:** Launching CMakeVis opens an empty workspace (`UntitledProject`, CMake `3.24`, `C++20`) with generated in-memory system default presets ready for greenfield authoring or opening an existing repository.
 - **New Project:** Select **Project -> New Project** and designate a root directory; CMakeVis initializes the workspace root without writing unsolicited files to disk.
@@ -135,7 +135,7 @@ For VS Code preset synchronization and CLI arguments (`--open`, `--preset`, `--s
 
 ---
 
-## 11. Downloads, Automatic Updates & Licensing
+## 11. Downloads, Managed Periodic Updates & Licensing
 
 - **CMakeVis Basic (Free Forever)** provides full read-only inspection; **CMakeVis Pro** ($7.99/mo or $79/yr, personal/solo up to 3 Windows & Linux machines) and **CMakeVis Commercial** ($12.99/seat/mo or $129/seat/yr, transferable company seats with Priority Support) unlock visual authoring, surgical/combined export, preset editing, and live build execution with a 30-day encrypted offline license.
 - **Pro & Commercial License Panel:** Active Pro and Commercial users see their current tier status without lower-tier upgrade prompts, and a **Switch / Replace License Key** toggle for applying a replacement key.
