@@ -128,4 +128,38 @@ Personal plans cover individuals and micro-indie builders with **fewer than 5 em
 
 Licenses use a **30-day encrypted offline lease with up to 30 days of offline grace** before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid plans carry a **14-day refund window** ([honeadevwrx.com/refunds](https://www.honeadevwrx.com/refunds)).
 
+---
+
+## 8. Which Model Should I Pick? (Measured Cheat Sheet)
+
+Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)**:
+
+| If you want to… | Recommended Model | Speed & VRAM | Notes |
+| :--- | :--- | :---: | :--- |
+| Write code, SQL, strict JSON, or technical docs | **`Qwen2.5-Coder-7B-Q4_K_M`** | `60–80 tok/s` · `4.36 GiB` | Best all-around coding daily driver; `75%` KV cache reuse on multi-turn edits. |
+| Chat, write emails/summaries, or run on 4–8 GiB GPUs | **`Llama-3.2-3B-Q4_K_M`** | `110–182 tok/s` · `1.88 GiB` | Fastest quality general/writing specialist; co-resides in VRAM alongside Qwen 7B. |
+| Explore MoE routing, carving, or RAM offload | **`OLMoE-1B-7B-Q4_K_M`** | `180–210 tok/s` · `3.92 GiB` | Blazing fast 64-expert MoE; weaker on strict arithmetic/JSON. |
+| Smoke-test IPC or tiny hardware | **`SmolLM2-360M-Q4_K_M`** | `120–169 tok/s` · `258 MiB` | Test/edge model only; not recommended for real coding or analysis. |
+
+> **Tip for Complex Programs:** Single-shot generation on 3B–7B models runs cleanly without repetition loops, but complex multi-function scripts can still contain subtle logic bugs. Use **iterative multi-turn chat** or `neural agent` so tests run and verify the code, pair a **Coder → Reviewer** team, or step up to `qwen25-14b-q4` (`8.37 GiB`).
+
+---
+
+## 9. Simple vs. Advanced Mode, Specialty Tagging & Model Teams
+
+- **Simple / Advanced Mode Toggle:** Use **`✦ Simple` / `⚙ Advanced`** in the top bar to switch between guided, mid-level-friendly workflows (default) and low-level engine knobs in **Compaction**, **Subdivision**, and **Training**.
+- **Specialty Tagging & `⚡ Probe`:** In **Model Hub**, each model card displays specialty pills (e.g., `Coding`, `General`, `Writing`, `Fast`, `MoE`). Click **`🏷 Tags`** to assign labels manually or **`⚡ Probe`** to measure real domain scores and `tok/s` automatically (`neural probe-label <id>`).
+- **Stitching General + Coding Models Behind the Router *(Pro / Ultimate)*:**
+  1. Download `qwen25-coder-7b-q4`, `llama32-3b-q4`, and `nomic-embed-v15-q8`.
+  2. Tag `Qwen2.5-Coder-7B` as `Coding,ToolUse,Reasoning` and `Llama-3.2-3B` as `General,Writing,Chat`, then click **`→ Router`** on both.
+  3. Load `Qwen2.5-Coder-7B` as primary and `nomic-embed-text-v1.5.Q8_0` as the CPU semantic router (`0` GPU VRAM).
+  4. In **Auto** mode, coding prompts route to Qwen (`~78 tok/s`), writing/explanation prompts route to Llama-3.2-3B (`~182 tok/s`), and mixed prompts split into 2 optimally paired parallel branches combined by the Arbiter (`100%` single-domain routing accuracy at `~10 ms` plan latency in our tests).
+- **Visual Model Teams *(Pro / Ultimate)*:** Drag model cards and wire edges right on the **Graph Workbench** canvas to build repeatable 2-wave teams (e.g., `Qwen Coder → Llama Reviewer`, completed in `4.05 s` with automatic upstream context forwarding) and run them from the GUI or `neural dag --team <team-id>`.
+- **Low-VRAM Controls (`Free Idle VRAM`, `neural memory`, `neural fit`):**
+  - Click **`Free Idle VRAM`** in Studio (or run `neural memory --evict`) to unload idle pooled specialists immediately.
+  - Run `neural memory` to inspect active VRAM/RAM pool slots and hit rates.
+  - Run `neural fit <model-id>` to inspect `HardwareFitAdvisor`'s recommended GPU layers, KV cache type, and MoE selective RAM offload (`exps=CPU`) plan before loading.
+
+---
+
 For support, contact `support@honeadevwrx.com`.
