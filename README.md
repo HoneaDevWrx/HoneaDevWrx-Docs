@@ -6,7 +6,7 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 
 - **Root Hub** ([`index.html`](index.html)) — Documentation overview organized by category with quick-reference support &amp; legal index, [www.honeadevwrx.com/downloads](https://www.honeadevwrx.com/downloads), and [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing).
 - **Master Product Index** ([`products.html`](products.html)) — Categorized catalog of all HoneaDevWrx product documentation (`Business Applications`, `Software Development Tools`, `Agentic AI Tools`), targeted by the top-bar **Products** navigation menu.
-- **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, PkgMan, PackWrx (MIT), VibeGalaxy, Paddle Billing, and the HoneaDevWrx License API.
+- **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, PkgMan, PackWrx (MIT), VibeGalaxy, Neural Studio, Paddle Billing, and the HoneaDevWrx License API.
 
 ### Business Applications ([www.honeadevwrx.com/products/business](https://www.honeadevwrx.com/products/business))
 - **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&L reporting application for Android and Windows 10/11 (Storefront-only via Microsoft Store and Google Play):
@@ -40,6 +40,12 @@ Official product user guides, CLI and IDE integration references, troubleshootin
   - Support & Troubleshooting: [`vibegalaxy/support.html`](vibegalaxy/support.html)
   - Privacy Policy: [`vibegalaxy/privacy-policy.html`](vibegalaxy/privacy-policy.html)
   - Terms of Use: [`vibegalaxy/terms.html`](vibegalaxy/terms.html)
+- **Neural Studio (GUI & CLI)** ([`neuralstudio/index.html`](neuralstudio/index.html)) — Local-first AI model engineering workbench built on a pure C++20 `neural-engine` (`llama.cpp` / `ggml`) with a 5-level SkiaSharp canvas and interactive `neural` / `nstudio` CLI agent (zero Python, zero telemetry, 1 license unlocks both GUI & CLI):
+  - Studio User Guide & Reference: [`neuralstudio/index.html`](neuralstudio/index.html) ([Markdown](neuralstudio/USER_GUIDE.md))
+  - Interactive CLI Guide & Command Reference: [`neuralstudio/cli.html`](neuralstudio/cli.html)
+  - Support & Troubleshooting: [`neuralstudio/support.html`](neuralstudio/support.html)
+  - Privacy Policy: [`neuralstudio/privacy-policy.html`](neuralstudio/privacy-policy.html)
+  - Terms of Use: [`neuralstudio/terms.html`](neuralstudio/terms.html)
 
 ## Repository Layout
 
@@ -47,8 +53,8 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 - `products.html` — Categorized master product documentation index (`Business Applications`, `Software Development Tools`, `Agentic AI Tools`)
 - `privacy-policy.html` — Global privacy policy
 - `assets/css/styles.css` — Shared dark-theme documentation stylesheet
-- `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `cmakevis-icon.svg`, `pkgman-icon.svg`, `packwrx-icon.svg`, `ledgerstudio-icon.png`), and screenshots (`packwrx-*.png`, `vibegalaxy-cli-*.png`, studio & app UI captures)
-- `vibegalaxy/`, `cmakevis/`, `pkgman/`, `packwrx/`, `ledgerstudio/` — Product guides, support pages, privacy policies, and terms of use / MIT license
+- `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `neuralstudio-icon.svg`, `cmakevis-icon.svg`, `pkgman-icon.svg`, `packwrx-icon.svg`, `ledgerstudio-icon.png`), and screenshots (`packwrx-*.png`, `vibegalaxy-cli-*.png`, studio & app UI captures)
+- `vibegalaxy/`, `neuralstudio/`, `cmakevis/`, `pkgman/`, `packwrx/`, `ledgerstudio/` — Product guides, support pages, privacy policies, and terms of use / MIT license
 
 ## Getting Started: Preview, Build & Publish
 

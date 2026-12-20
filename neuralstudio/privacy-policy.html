@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neural Studio Privacy Policy — HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Category</div>
+              <a href="../products.html#business-apps"><strong>Business Applications</strong><span>LedgerStudio</span></a>
+              <a href="../products.html#dev-tools"><strong>Software Development Tools</strong><span>CMakeVis &middot; PkgMan &middot; PackWrx</span></a>
+              <a href="../products.html#agentic-ai"><strong>Agentic AI Tools</strong><span>VibeGalaxy &middot; Neural Studio</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="index.html">Neural Studio Guide</a>
+        <a href="cli.html">CLI Guide</a>
+        <a href="support.html">Support</a>
+        <a class="active" href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-card">
+      <span class="badge">Agentic AI Tools &bull; Neural Studio &bull; Effective December 19, 2026</span>
+      <h1>Privacy Policy for Neural Studio</h1>
+      <p>
+        This Privacy Policy explains how <strong>HoneaDevWrx</strong> handles data in <strong>Neural Studio Desktop</strong> and <a href="cli.html"><strong>Neural CLI</strong></a> (<code>neural</code> / <code>nstudio</code>) for Windows and Linux.
+      </p>
+
+      <table class="meta-table">
+        <tbody>
+          <tr><th>Applications</th><td>Neural Studio Desktop &amp; Neural CLI (<code>neural</code> / <code>nstudio</code>)</td></tr>
+          <tr><th>Publisher</th><td>HoneaDevWrx</td></tr>
+          <tr><th>Supported Platforms</th><td>Windows 10/11 (WinUI 3, PackWrx Online/Offline <code>.exe</code>) &amp; Linux (GTK4 / CLI, PackWrx <code>.run</code>)</td></tr>
+          <tr><th>Core Execution Model</th><td>On-Device Pure C++20 Engine &bull; Air-Gap ON by Default &bull; Zero Telemetry</td></tr>
+          <tr><th>Privacy Contact</th><td><a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></td></tr>
+        </tbody>
+      </table>
+
+      <h2>1. Zero-Telemetry Commitment</h2>
+      <p>
+        HoneaDevWrx does <strong>not</strong> collect telemetry, usage analytics, advertising identifiers, prompts, model outputs, ingested documents, RAG embeddings, LoRA adapters, or training datasets from Neural Studio or Neural CLI. All model inference, quantization, probing, ingestion, and training run locally on your hardware.
+      </p>
+
+      <h2>2. Local Data Stored on Your Device</h2>
+      <ul>
+        <li><strong>Windows:</strong> <code>%LOCALAPPDATA%\NeuralStudio</code> (and optional IT policy at <code>%ProgramData%\NeuralStudio\org-policy.json</code>)</li>
+        <li><strong>Linux:</strong> <code>$XDG_DATA_HOME/NeuralStudio</code> (default <code>~/.local/share/NeuralStudio</code>, and optional IT policy at <code>/etc/neuralstudio/org-policy.json</code>)</li>
+      </ul>
+      <p>Local files include <code>models/</code> (downloaded or imported GGUFs), <code>neuralstudio.db</code> (SQLite history, regions, DAG layouts, benchmarks, and metadata), optional HNSW vector indexes (<code>.nshnsw</code>), trained <code>.lora.gguf</code> adapters, and <code>license.json</code> (if you activate a paid plan). You may delete this directory at any time.</p>
+
+      <h2>3. Air-Gap Lock, Model Downloads &amp; Opt-In External Connections</h2>
+      <ul>
+        <li><strong>Air-Gap Local-Only Lock (ON by default):</strong> Prevents outbound HTTP tool calls (<code>web_fetch</code>, <code>web_search</code>) and BYOK cloud model specialists from transmitting data off your machine.</li>
+        <li><strong>Hugging Face Model Downloads:</strong> Initiated solely by you when browsing or pulling open-source GGUF models.</li>
+        <li><strong>Opt-In BYOK Cloud APIs &amp; CLI Agents (Pro+):</strong> If you disable Air-Gap and configure API keys (Gemini, OpenAI, Anthropic) in your local encrypted vault or connect local CLI agents (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>), requests go directly from your machine to that third-party provider under their own terms and privacy policy.</li>
+      </ul>
+
+      <h2>4. Updates &amp; Optional Paid Licensing</h2>
+      <p>
+        Using the free <strong>Basic</strong> tier requires no account and sends zero telemetry. PackWrx installs may perform anonymous read-only update checks to verify newer versions and SHA-256 digests (configurable or opt-out during install). If you purchase a paid plan (Commercial Basic, Pro, Commercial Pro, Ultimate, or Commercial Ultimate), billing is handled by <strong>Paddle Billing</strong> as Merchant of Record, and license activation exchanges only your key, an anonymized machine identifier, OS family, and app version with the HoneaDevWrx License API. Air-gapped users may paste encrypted offline lease tokens with zero network calls.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="index.html">Neural Studio Guide</a> &middot; <a href="cli.html">CLI Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neural Studio — User Guide &amp; Reference | HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Category</div>
+              <a href="../products.html#business-apps"><strong>Business Applications</strong><span>LedgerStudio</span></a>
+              <a href="../products.html#dev-tools"><strong>Software Development Tools</strong><span>CMakeVis &middot; PkgMan &middot; PackWrx</span></a>
+              <a href="../products.html#agentic-ai"><strong>Agentic AI Tools</strong><span>VibeGalaxy &middot; Neural Studio</span></a>
+            </div>
+          </div>
+        </div>
+        <a class="active" href="index.html">Neural Studio Guide</a>
+        <a href="cli.html">CLI Guide</a>
+        <a href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner split">
+      <div>
+        <span class="badge">Agentic AI Tools &bull; Neural Studio 2026.12.19-1</span>
+        <h1>Neural Studio User Guide &amp; Reference</h1>
+        <p>
+          <strong>Neural Studio</strong> pairs a pure C++20 multi-device <code>llama.cpp</code> / <code>ggml</code> engine daemon with a <code>.NET 10 MAUI</code> 5-level visual graph workbench and the interactive <a href="cli.html"><strong>Neural CLI</strong></a> (<code>neural</code> / <code>nstudio</code>). Download, visualize, route, compress, probe, steer, carve, merge, and fine-tune local GGUF models with zero Python and zero telemetry.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#installation">Install &amp; Components</a>
+          <a class="btn btn-outline" href="cli.html">Interactive CLI Guide</a>
+          <a class="btn btn-outline" href="#canvas">5-Level Graph Workbench</a>
+          <a class="btn btn-outline" href="#licensing">Licensing &amp; Plans</a>
+          <a class="btn btn-outline" href="support.html">Support</a>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="../assets/images/neuralstudio-icon.svg" alt="Neural Studio Icon" />
+        <span class="hero-emblem-caption">Neural Studio &bull; Windows &amp; Linux</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-card" id="overview">
+      <h2>Overview &amp; Contents</h2>
+      <p>
+        Neural Studio executes every tensor operation locally inside an isolated pure C++20 daemon (<code>neural-engine</code>) communicating over Named Pipes / Unix Domain Sockets and lock-free shared-memory telemetry. One encrypted offline license unlocks both <strong>Neural Studio Desktop</strong> and <strong>Neural CLI</strong>.
+      </p>
+      <div class="doc-toc">
+        <a href="#installation">1. PackWrx Installation &amp; Components</a>
+        <a href="#model-hub">2. Model Hub &amp; Auto-Tuner</a>
+        <a href="#canvas">3. 5-Level SkiaSharp Workbench</a>
+        <a href="#orchestration">4. Hybrid Router &amp; Parallel DAG</a>
+        <a href="#tools">5. Sandboxed Tools, Air-Gap &amp; MCP</a>
+        <a href="#probing">6. Probing &amp; Circuit Lab</a>
+        <a href="#compaction">7. Compaction &amp; Safetensors Import</a>
+        <a href="#training">8. HNSW RAG, LoRA Training &amp; Lineage</a>
+        <a href="#licensing">9. 6-Plan Licensing &amp; Feature Matrix</a>
+      </div>
+    </section>
+
+    <section class="section-card" id="installation">
+      <h2>1. Installation via PackWrx &amp; Selectable Components</h2>
+      <p>
+        Neural Studio ships as both an <strong>Offline Installer</strong> (<code>NeuralStudio-Setup-2026.12.19-1-win-x64.exe</code>) and a leaner <strong>Thin Online Installer</strong> (<code>NeuralStudio-Online-Setup-2026.12.19-1-win-x64.exe</code>) built with PackWrx (CalVer <code>YYYY.MM.DD-build</code>). Model weights are never bundled inside the installer so updates remain fast. You can select individual components in the desktop setup wizard or directly from a terminal using <code>--list-components</code>, <code>--headless</code> / <code>--tui</code>, <code>--components</code>, and <code>--skip-components</code>.
+      </p>
+      <table class="meta-table">
+        <thead><tr><th>Component</th><th>Default</th><th>Required</th><th>What It Installs</th></tr></thead>
+        <tbody>
+          <tr><th>Core Engine (<code>core-engine</code>)</th><td>ON</td><td>Yes</td><td>Pure C++20 <code>neural-engine</code> daemon, <code>llama</code> / <code>ggml</code> runtime, dynamic CPU SIMD backend, and protocol schemas.</td></tr>
+          <tr><th>Model Management &amp; Desktop (<code>studio-gui</code>)</th><td>ON</td><td>No</td><td>Self-contained <code>.NET 10 MAUI</code> GUI (WinUI 3 / GTK4), Model Hub downloader, and 5-level SkiaSharp canvas.</td></tr>
+          <tr><th>Neural CLI Agent (<code>cli-agent</code>)</th><td>ON</td><td>No</td><td>Self-contained <code>neural</code> &amp; <code>nstudio</code> interactive TUI, subcommands, 14 sandboxed tools, and VibeGalaxy ACP bridge.</td></tr>
+          <tr><th>NVIDIA CUDA Backend (<code>cuda-backend</code>)</th><td>ON</td><td>No</td><td>Dynamic <code>ggml-cuda</code> GPU backend. Uncheck for smaller CPU-only installations.</td></tr>
+          <tr><th>Vulkan Backend (<code>vulkan-backend</code>)</th><td>OFF</td><td>No</td><td>Optional cross-vendor AMD/Intel/NVIDIA Vulkan GPU backend (when built with Vulkan SDK).</td></tr>
+          <tr><th>Plugin SDK &amp; Samples (<code>native-sdk-samples</code>)</th><td>OFF</td><td>No</td><td>C ABI headers (<code>tool_plugin_api.h</code>, <code>trainer_plugin_api.h</code>, <code>telemetry_shm.h</code>) and sample plugins.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>Terminal Component Selection:</strong> List components with <code>--list-components</code>, launch the interactive terminal menu with <code>--headless</code> (or <code>--tui</code>), or pass <code>--components core-engine,cli-agent</code> (tokens: <code>all</code>, <code>default</code>, <code>minimal</code>, <code>none</code>) and <code>--skip-components &lt;id&gt;</code> for unattended setups. Unknown component IDs exit with code <code>2</code>.
+      </div>
+      <div class="callout">
+        <strong>Shared Data Paths:</strong> Windows stores models, SQLite state, and your shared license in <code>%LOCALAPPDATA%\NeuralStudio</code>; Linux uses <code>$XDG_DATA_HOME/NeuralStudio</code> (default <code>~/.local/share/NeuralStudio</code>). Under WSL2/WSLg, keep models on native Linux <code>ext4</code> and run with <code>DISPLAY=:0</code>.
+      </div>
+    </section>
+
+    <section class="section-card" id="model-hub">
+      <h2>2. Model Hub &amp; Hardware Fit Auto-Tuner (Basic &mdash; Free)</h2>
+      <p>
+        Open <strong>Model Hub</strong> to browse curated GGUF starters (such as <code>SmolLM2-360M-Instruct-Q8_0</code>, <code>nomic-embed-text-v1.5</code>, and <code>OLMoE-1B-7B</code>) or search Hugging Face live. Every model receives a Hardware Fit rating (<code>FullGpu</code>, <code>HybridGpuRam</code>, <code>CompressRecommended</code>, <code>CpuOnly</code>, or <code>TooLarge</code>). Downloads support resume and SHA-256 verification. Choose <code>AutoTune</code>, <code>MaxSpeed</code>, <code>LowVram</code>, or <code>Benchmark</code> presets to automatically configure GPU offload layers, FlashAttention, KV cache quantization, and thread counts.
+      </p>
+    </section>
+
+    <section class="section-card" id="canvas">
+      <h2>3. 5-Level Live SkiaSharp Graph Workbench</h2>
+      <p>
+        Neural Studio renders real-time activations, routing paths, and frame performance at 60 FPS using a zero-allocation SkiaSharp canvas with a toggleable <strong>FPS ON/OFF</strong> overlay (FPS, frame ms, render ms, SHM <code>seq/s</code>, KV Hit rate, and 60-sample sparkline).
+      </p>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/neuralstudio-l1-macro.png" alt="Neural Studio L1 Macro Model live layer grid with VRAM/RAM badges and 60 FPS overlay" />
+        <figcaption>Level 1 (Macro Model) &mdash; Live layer grid showing VRAM/RAM residency tiers, active energy bars, HUD telemetry badge, and 60 FPS sparkline.</figcaption>
+      </figure>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/neuralstudio-l0-dag.png" alt="Neural Studio L0 Orchestration DAG with custom emerald wire edge and pulsing amber halo" />
+        <figcaption>Level 0 (Orchestration DAG) &mdash; Visual router, parallel specialists, tool slots, Arbiter synthesis, custom emerald <code>wire</code> edges, and SQLite-persisted layouts (Pro).</figcaption>
+      </figure>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/neuralstudio-l2-block.png" alt="Neural Studio L2 Block Internals with QKV attention sub-blocks and 8-expert MoE routing grid" />
+        <figcaption>Level 2 (Block Internals) &mdash; RMSNorm / Q / K / V / O attention energies alongside interactive 8-expert and 64-expert MoE routing grids.</figcaption>
+      </figure>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/neuralstudio-l4-lineage.png" alt="Neural Studio L4 Model Lineage Tree showing parent-child models and dashed violet LoRA adapter pills" />
+        <figcaption>Level 4 (Model Lineage Tree) &mdash; Parent&rarr;child model derivations (quantized, carved MoE, baked) and dashed violet LoRA adapter pills; double-click to load or hot-swap (Ultimate).</figcaption>
+      </figure>
+    </section>
+
+    <section class="section-card" id="orchestration">
+      <h2>4. Hybrid Model Router &amp; Parallel DAG (Pro)</h2>
+      <p>
+        Load an embedding model (<code>nomic-embed-text-v1.5</code>) as the Stage-1 semantic router, then switch the bottom console to <strong>Parallel DAG</strong>. Prompts fan out concurrently across local multi-LoRA workers, MoE routing profiles, heterogeneous GPU+CPU secondary workers (<code>exec-config</code>), and optional BYOK cloud models (Gemini, OpenAI, Anthropic) or external CLI agents (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>). The Arbiter Synthesizer merges responses with automatic contradiction detection.
+      </p>
+    </section>
+
+    <section class="section-card" id="tools">
+      <h2>5. Sandboxed Tools, Air-Gap &amp; MCP</h2>
+      <p>
+        <strong>Air-Gap Local-Only Lock</strong> is ON by default and blocks outbound HTTP requests and cloud APIs. All 14 built-in tools run inside a 3-tier sandbox (Tier 1 read-only auto, Tier 2 workspace/clipboard mutation approval, Tier 3 privileged shell/desktop/SSRF-guarded web approval). <strong>Pro</strong> unlocks the opt-in loopback <code>127.0.0.1:11435</code> OpenAI-compatible &amp; <code>/mcp</code> server, external MCP clients (<code>stdio</code>/<code>http</code>), and native C-ABI tool plugins (<code>.dll</code>/<code>.so</code>).
+      </p>
+    </section>
+
+    <section class="section-card" id="probing">
+      <h2>6. Behavioral Probing &amp; Circuit Lab (Ultimate)</h2>
+      <p>
+        Run 6 built-in probe suites (<code>code</code>, <code>math</code>, <code>reasoning</code>, <code>syntax</code>, <code>tool_use</code>, <code>prose</code>) or custom prompts to automatically label functional layers and MoE experts into SQLite regions. Inspect dequantized weight histograms (L3), apply live MoE expert biases/masks, ablate or scale dense attention/FFN layers, and inject Contrastive Activation Addition (CAA) steering vectors without modifying model files on disk.
+      </p>
+    </section>
+
+    <section class="section-card" id="compaction">
+      <h2>7. Compaction Workbench &amp; Safetensors Import</h2>
+      <ul>
+        <li><strong>Pro:</strong> Calibrate importance matrices (<code>imatrix</code>), compute Block-Influence (<code>BI</code>) pruning scores, run mixed-precision quantization (<code>IQ4_XS</code>, <code>IQ3_S</code>, target BPW/size, regex tensor overrides), benchmark perplexity, and convert single or sharded Hugging Face Safetensors directories straight to GGUF with zero Python.</li>
+        <li><strong>Ultimate:</strong> Stream-carve 64-expert MoEs down to smaller active counts in raw quantized bytes (<code>carve-moe</code>) and merge compatible GGUFs via <strong>SLERP</strong>, <strong>TIES</strong>, or <strong>DARE</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="training">
+      <h2>8. Local HNSW RAG, Native <code>ggml</code> LoRA &amp; Lineage</h2>
+      <p>
+        Ingest local <code>.md</code>, <code>.txt</code>, source code, <code>.jsonl</code>, <code>.html</code>, <code>.csv</code>, <code>.tsv</code>, <code>.docx</code>, and <code>.pdf</code> files into a thread-safe HNSW cosine index and toggle <strong>RAG ON</strong> in the bottom console (<strong>Pro</strong>). Under <strong>Ultimate</strong>, curate JSONL datasets, train true multi-layer transformer backprop LoRA or <strong>Healing LoRA</strong> adapters (with gradient accumulation, live SHM gradient norms, and atomic <code>.lora.gguf</code> saves), load C-ABI v1 trainer plugins, hot-swap adapters, and bake them into standalone child GGUFs visible in the <strong>L4 Model Lineage Tree</strong>.
+      </p>
+    </section>
+
+    <section class="section-card" id="licensing">
+      <h2>9. 6-Plan Licensing &amp; Feature Matrix</h2>
+      <p>
+        Click the <strong>Plan: ...</strong> badge in the top-right bar to view your entitlement, paste an <code>NST-...</code> key or encrypted offline lease token, manage seats, or upgrade.
+      </p>
+      <table class="meta-table">
+        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Commercial Rights &amp; Org Policy</th><th>Key Capabilities</th></tr></thead>
+        <tbody>
+          <tr><th>Basic</th><td>Free</td><td>Free</td><td>Personal only</td><td>Model Hub, single-model inference, KV Prefix Cache, CLI agent, 14 tools, read-only L1&ndash;L3, ACP bridge</td></tr>
+          <tr><th>Commercial Basic</th><td>$5.99 / seat</td><td>$59 / seat</td><td>Yes</td><td>All Basic capabilities + commercial rights &amp; transferable seats</td></tr>
+          <tr><th>Pro</th><td>$5.99</td><td>$59</td><td>Personal only</td><td>+ Cloud/CLI bridges, Hybrid Router, Parallel DAG, GPU+CPU, L0 drag/wire, Compression/Safetensors, HNSW RAG, HTTP/MCP/Plugins</td></tr>
+          <tr><th>Commercial Pro</th><td>$11.99 / seat</td><td>$119 / seat</td><td>Yes (Priority Support)</td><td>All Pro capabilities + commercial rights, Priority Support &amp; transferable seats</td></tr>
+          <tr><th>Ultimate</th><td>$12.99</td><td>$129</td><td>Personal only (Priority Support)</td><td>+ LoRA/Healing LoRA training &amp; baking, trainer plugins, Probing, Circuit Lab, MoE carving, Merging, L4 Lineage</td></tr>
+          <tr><th>Commercial Ultimate</th><td>$24.99 / seat</td><td>$249 / seat</td><td>Yes (Priority Support)</td><td>Complete Ultimate suite + commercial rights, Priority Support &amp; transferable seats</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Personal plans cover individuals and micro-indie builders with <strong>fewer than 5 employees/developers AND under $1M ARR</strong> (up to <strong>3 personal machines</strong> on paid personal plans). Commercial plans support <strong>1&ndash;200 seats</strong> with <strong>3 activations per seat</strong>. Licenses use a <strong>30-day encrypted offline lease with up to 30 days of offline grace</strong> before reverting safely to Basic. Paid subscriptions include a <strong>14-day refund window</strong> (<a href="https://www.honeadevwrx.com/refunds">honeadevwrx.com/refunds</a>).
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="cli.html">CLI Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

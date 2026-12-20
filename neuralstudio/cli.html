@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neural CLI Guide (neural / nstudio) — HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Category</div>
+              <a href="../products.html#business-apps"><strong>Business Applications</strong><span>LedgerStudio</span></a>
+              <a href="../products.html#dev-tools"><strong>Software Development Tools</strong><span>CMakeVis &middot; PkgMan &middot; PackWrx</span></a>
+              <a href="../products.html#agentic-ai"><strong>Agentic AI Tools</strong><span>VibeGalaxy &middot; Neural Studio</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="index.html">Neural Studio Guide</a>
+        <a class="active" href="cli.html">CLI Guide</a>
+        <a href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner split">
+      <div>
+        <span class="badge">Agentic AI Tools &bull; Neural CLI 2026.12.19-1</span>
+        <h1>Neural CLI Guide (<code>neural</code> / <code>nstudio</code>)</h1>
+        <p>
+          Scriptable subcommands and an interactive terminal TUI sharing the exact same pure C++20 <code>neural-engine</code>, local SQLite model hub, HNSW RAG index, and <strong>one shared encrypted offline license</strong> with Neural Studio Desktop.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#commands">Command Reference</a>
+          <a class="btn btn-outline" href="#tui">Interactive TUI</a>
+          <a class="btn btn-outline" href="#license-cli">License Commands</a>
+          <a class="btn btn-outline" href="index.html">Desktop Studio Guide</a>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="../assets/images/neuralstudio-icon.svg" alt="Neural Studio CLI Icon" />
+        <span class="hero-emblem-caption">neural / nstudio &bull; Win &amp; Linux</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-card" id="quick-start">
+      <h2>Quick Start</h2>
+      <p>When installed with the PackWrx <strong>Neural CLI Agent</strong> component, both <code>neural</code> and <code>nstudio</code> are added to your <code>PATH</code> (Windows) or symlinked into <code>/usr/local/bin</code> / <code>~/.local/bin</code> (Linux) and automatically locate <code>../engine/neural-engine</code>.</p>
+<pre><code>neural --capabilities
+neural license status
+neural catalog
+neural pull smollm2-360m-q8
+neural run smollm2-360m-q8 --prompt "Explain C++ RAII in two sentences."
+neural</code></pre>
+    </section>
+
+    <section class="section-card" id="license-cli">
+      <h2>License &amp; Plan Commands (Instant, No Engine Startup)</h2>
+      <table class="meta-table">
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>neural license status</code></td><td>Show active plan, status, seat count, machine hash, shared <code>license.json</code> path, and active org policy.</td></tr>
+          <tr><td><code>neural license tiers</code></td><td>Print all 6 Personal &amp; Commercial plans with monthly/annual pricing.</td></tr>
+          <tr><td><code>neural license features</code></td><td>Display all 14 capabilities tagged <code>UNLOCKED</code>, <code>PRO</code>, <code>ULTIMATE</code>, <code>COMM</code>, or <code>ORG LOCK</code>.</td></tr>
+          <tr><td><code>neural license activate &lt;key|token&gt;</code></td><td>Activate an <code>NST-...</code> key online or verify an encrypted offline lease token air-gapped.</td></tr>
+          <tr><td><code>neural license refresh</code></td><td>Refresh online lease (falls back gracefully to 30-day offline grace).</td></tr>
+          <tr><td><code>neural license deactivate</code></td><td>Remove local <code>license.json</code> and revert cleanly to Basic.</td></tr>
+          <tr><td><code>neural license checkout &lt;sku&gt; [--seats N]</code></td><td>Open Paddle checkout in browser and listen on loopback callback.</td></tr>
+        </tbody>
+      </table>
+      <p>Locked subcommands exit with code <code>4</code> and display upgrade guidance without deleting data or starting the engine.</p>
+    </section>
+
+    <section class="section-card" id="commands">
+      <h2>Complete Subcommand Reference</h2>
+      <table class="meta-table">
+        <thead><tr><th>Tier</th><th>Command</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Basic</td><td><code>capabilities</code>, <code>catalog</code>, <code>search &lt;q&gt;</code>, <code>pull &lt;id&gt;</code>, <code>models</code>, <code>inspect &lt;gguf&gt;</code></td><td>Hardware discovery and open-source GGUF model management.</td></tr>
+          <tr><td>Basic</td><td><code>run &lt;id&gt; --prompt "..." [--tokens N] [--preset ...]</code></td><td>Single-model inference with KV Prefix Cache and live sparkline.</td></tr>
+          <tr><td>Basic</td><td><code>agent --prompt "..." [--max-steps 4]</code>, <code>tools</code>, <code>demo</code></td><td>Autonomous GBNF tool-calling loop, 14 sandboxed tools, demo model.</td></tr>
+          <tr><td>Basic</td><td><code>acp</code></td><td>Start VibeGalaxy-compatible ACP v1 stdio bridge.</td></tr>
+          <tr><td>Pro</td><td><code>specialists</code>, <code>router-load &lt;id&gt;</code>, <code>dag --prompt "..."</code></td><td>Embedded semantic router &amp; parallel Task-DAG execution.</td></tr>
+          <tr><td>Pro</td><td><code>perf</code>, <code>perf-hetero</code>, <code>perf-stats</code>, <code>exec-config</code></td><td>Multi-stream batching &amp; GPU+CPU heterogeneous worker benchmarks.</td></tr>
+          <tr><td>Pro</td><td><code>compress</code>, <code>imatrix</code>, <code>bi</code>, <code>quantize</code>, <code>bench-ppl</code>, <code>import-safetensors</code></td><td>Mixed-precision compaction, pruning planner, PPL eval &amp; pure C++ Safetensors import.</td></tr>
+          <tr><td>Pro</td><td><code>ingest &lt;path...&gt;</code>, <code>rag &lt;q&gt;</code>, <code>run --rag</code></td><td>Local document ingestion &amp; HNSW semantic RAG augmentation.</td></tr>
+          <tr><td>Pro</td><td><code>serve [--port 11435] [--token s]</code>, <code>mcp</code>, <code>plugin</code></td><td>Loopback OpenAI + <code>/mcp</code> server, MCP client &amp; native C-ABI tool plugins.</td></tr>
+          <tr><td>Ultimate</td><td><code>probe</code>, <code>regions</code>, <code>weights</code></td><td>Behavioral probing, auto-labeled SQLite regions &amp; weight histograms.</td></tr>
+          <tr><td>Ultimate</td><td><code>circuit ablate|moe|steer</code></td><td>Live layer ablation, MoE expert bias/mask &amp; CAA steering vectors.</td></tr>
+          <tr><td>Ultimate</td><td><code>carve-moe</code>, <code>merge --method slerp|ties|dare</code>, <code>lineage</code></td><td>Physical MoE carving, model merging &amp; lineage tree view.</td></tr>
+          <tr><td>Ultimate</td><td><code>curate-dataset</code>, <code>train-lora</code>, <code>bake-lora</code>, <code>trainer-plugin</code></td><td>JSONL curation, multi-layer backprop / Healing LoRA, GGUF baking &amp; trainer plugins.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="tui">
+      <h2>Interactive TUI Slash Commands</h2>
+      <p>Launch <code>neural</code> with no arguments to enter the live TUI showing active model, <code>tok/s</code>, Air-Gap/RAG flags, active plan badge, and layer sparkline:</p>
+      <ul>
+        <li><strong>Always Free:</strong> <code>/help</code>, <code>/license</code>, <code>/catalog</code>, <code>/pull</code>, <code>/models</code>, <code>/use</code>, <code>/preset</code>, <code>/telemetry</code>, <code>/demo</code>, <code>/tools</code>, <code>/run-tool</code>, <code>/airgap</code>, <code>/audit</code>, <code>/status</code>, <code>/quit</code>.</li>
+        <li><strong>Pro:</strong> <code>/router</code>, <code>/dag</code>, <code>/compress</code>, <code>/rag</code>, <code>/ingest</code>, <code>/rag-search</code>, <code>/perf</code>, <code>/perf-stats</code>, <code>/serve</code>, <code>/plugin</code>, <code>/mcp</code>.</li>
+        <li><strong>Ultimate:</strong> <code>/probe</code>, <code>/weights</code>, <code>/ablate</code>, <code>/steer</code>, <code>/clear-circuit</code>, <code>/lora</code>, <code>/lineage</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="index.html">Neural Studio Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

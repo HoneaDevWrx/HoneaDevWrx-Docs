@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neural Studio Support &amp; Troubleshooting — HoneaDevWrx</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="../index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Category</div>
+              <a href="../products.html#business-apps"><strong>Business Applications</strong><span>LedgerStudio</span></a>
+              <a href="../products.html#dev-tools"><strong>Software Development Tools</strong><span>CMakeVis &middot; PkgMan &middot; PackWrx</span></a>
+              <a href="../products.html#agentic-ai"><strong>Agentic AI Tools</strong><span>VibeGalaxy &middot; Neural Studio</span></a>
+            </div>
+          </div>
+        </div>
+        <a href="index.html">Neural Studio Guide</a>
+        <a href="cli.html">CLI Guide</a>
+        <a class="active" href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-card">
+      <span class="badge">Agentic AI Tools &bull; Neural Studio Support</span>
+      <h1>Support, Diagnostics &amp; Troubleshooting</h1>
+      <div class="callout">
+        Need help with installation, GPU backends, or licensing? Email <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a> and include the output of <code>neural --capabilities</code> and <code>neural license status</code>.
+      </div>
+
+      <h2>Common Issues &amp; Fixes</h2>
+      <ul>
+        <li><strong>CUDA GPU not detected:</strong> Ensure the optional <strong>NVIDIA CUDA Backend (<code>cuda-backend</code>)</strong> component was selected during PackWrx install and current NVIDIA drivers (<code>nvidia-smi</code>) are installed. Verify via <code>neural --capabilities</code>.</li>
+        <li><strong>Out-of-VRAM on large models:</strong> Switch the load preset to <code>LowVram</code>, lower context size, enable <code>Q4_0</code> / <code>Q8_0</code> KV cache quantization, or compress the GGUF to <code>IQ4_XS</code> (Pro) or carve MoE experts (Ultimate).</li>
+        <li><strong>Cloud / Web tool blocked:</strong> <strong>Air-Gap Local-Only Lock</strong> is enabled by default. Toggle it off in the Studio header or via <code>/airgap off</code> in the CLI TUI (if allowed by <code>org-policy.json</code>).</li>
+        <li><strong>License not unlocking both GUI and CLI:</strong> Both frontends share one <code>license.json</code> (<code>%LOCALAPPDATA%\NeuralStudio\license.json</code> on Windows; <code>$XDG_DATA_HOME/NeuralStudio/license.json</code> on Linux). Run <code>neural license status</code> to verify path, device hash, and grace status.</li>
+        <li><strong>Offline / air-gapped activation:</strong> Paste your encrypted offline lease token into <strong>License &amp; Plan</strong> or run <code>neural license activate "&lt;offline-token&gt;"</code>. Zero network access is required.</li>
+        <li><strong>Linux / WSLg display issues:</strong> Ensure <code>libgtk-4-1</code> is installed and launch with <code>DISPLAY=:0</code> (<code>NeuralStudio.Linux</code> sets <code>GDK_BACKEND=x11</code> automatically inside WSL). If Mesa software rendering glitches, try <code>GSK_RENDERER=cairo</code>.</li>
+        <li><strong>Clean uninstall:</strong> Run <code>uninstall.exe</code> (Windows) or <code>uninstall</code> (Linux) inside your install folder (supports <code>--silent</code>). Your downloaded models in <code>models/</code> are preserved unless you remove them manually.</li>
+      </ul>
+
+      <h2>Support Coverage by Plan</h2>
+      <table class="meta-table">
+        <thead><tr><th>Plan</th><th>Support Channel</th></tr></thead>
+        <tbody>
+          <tr><th>Basic (Free)</th><td>Docs &amp; self-service troubleshooting guides</td></tr>
+          <tr><th>Commercial Basic &amp; Pro</th><td>Standard email support (+ commercial seat/billing coordination on Commercial Basic)</td></tr>
+          <tr><th>Ultimate, Commercial Pro &amp; Commercial Ultimate</th><td>Priority email support &amp; seat/billing coordination</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="index.html">Neural Studio Guide</a> &middot; <a href="cli.html">CLI Guide</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
