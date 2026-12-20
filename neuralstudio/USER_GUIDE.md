@@ -47,13 +47,14 @@ Unknown component IDs exit with code `2`.
 
 ---
 
-## 2. Downloading & Running Your First Model (Basic — Free)
+## 2. Downloading, Importing & Running Your First Model (Basic — Free)
 
 1. Open **Neural Studio** → click **Model Hub**.
-2. Browse the curated catalog (e.g., `SmolLM2-360M-Instruct-Q8_0`, `nomic-embed-text-v1.5`, `OLMoE-1B-7B`) or search Hugging Face for any GGUF repository.
-3. Check the **Hardware Fit Advisor** badge (`FullGpu`, `HybridGpuRam`, `CompressRecommended`, `CpuOnly`) and click **Download**. Downloads resume automatically and verify SHA-256 checksums.
-4. Click **Load** on any installed model (choose a preset: `AutoTune`, `MaxSpeed`, `LowVram`, or `Benchmark`).
-5. Return to **Graph Workbench**, type a prompt at the bottom console, and watch live activations stream at 60 FPS with KV Prefix Caching enabled.
+2. **Already use Ollama or LM Studio?** Click **`↻ Scan Ollama / LM Studio`** (or run `neural import-scan` / `/import-scan` / `/setup import`) to register existing GGUF files **zero-copy** without duplicating gigabytes on disk.
+3. Or browse the curated catalog (e.g., `SmolLM2-360M-Instruct-Q8_0`, `nomic-embed-text-v1.5`, `OLMoE-1B-7B`) or search Hugging Face for any GGUF repository.
+4. Check the **Hardware Fit Advisor** badge (`FullGpu`, `HybridGpuRam`, `CompressRecommended`, `CpuOnly`) and click **Download**. Downloads resume automatically and verify SHA-256 checksums. If a model is slightly too large for your GPU, Basic includes **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**.
+5. Click **Load** on any installed model (choose a preset: `AutoTune`, `MaxSpeed`, `LowVram`, or `Benchmark`).
+6. Return to **Graph Workbench**, type a prompt in the chat pane (attach up to **5 single-file docs** free in Basic), and watch live activations stream at 60 FPS with KV Prefix Caching enabled. Basic also includes a **single-model loopback OpenAI API** on `127.0.0.1:11435` (`/health`, `/v1/models`, `/v1/chat/completions`).
 
 From the CLI:
 ```bash
@@ -89,9 +90,9 @@ neural run smollm2-360m-q8 --prompt "Explain RAII in C++."
 
 - **Cloud & CLI Agent Bridges:** Connect optional BYOK keys (Gemini, OpenAI, Anthropic) stored in the OS vault or delegate to local CLIs (`agy`, `claude`, `codex`, `copilot`, `gemini`).
 - **Hybrid Router & Parallel DAG:** Load `nomic-embed-text-v1.5` as Stage-1 semantic router, switch bottom console mode to **Parallel DAG**, and dispatch multiple local/remote specialists simultaneously with contradiction checking and GPU+CPU heterogeneous workers.
-- **Compaction Workbench:** Calibrate `imatrix`, compute Block-Influence (`BI`) layer pruning candidates, run mixed-precision `IQ4_XS` / `IQ3_S` quantization with target BPW/size, benchmark perplexity (`bench-ppl`), and convert Hugging Face Safetensors directories directly to GGUF (`import-safetensors`) with zero Python.
-- **Local Document Ingestion & HNSW RAG:** Ingest `.md`, `.txt`, source code, `.jsonl`, `.html`, `.csv`, `.tsv`, `.docx`, and `.pdf` into the local HNSW cosine index, then toggle **RAG ON** in Studio or pass `--rag` to `neural run`.
-- **Local API Server, MCP & Tool Plugins:** Start a loopback `127.0.0.1:11435` OpenAI-compatible + `/mcp` HTTP server (optional Bearer token), connect external MCP servers (`stdio`/`http`), and load native C-ABI tool plugins (`.dll`/`.so`).
+- **Compaction Workbench:** Basic covers **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**; **Pro** unlocks **Advanced Compression** — hybrid CPU+GPU `imatrix` calibration (`NSIM v2` FP16), Block-Influence (`BI`) layer pruning candidates, **26 presets** including ultra-low-bit `IQ4_XS` / `IQ3_XS` / `IQ2_XXS` / `TQ*` / `IQ1_*` with mixed-precision overrides and target BPW/size, perplexity benchmarking (`bench-ppl`), and zero-Python Safetensors→GGUF conversion (`import-safetensors`).
+- **Unlimited Multi-Folder Ingestion & Persistent HNSW RAG:** Ingest full directories of `.md`, `.txt`, source code, `.jsonl`, `.html`, `.csv`, `.tsv`, `.docx`, and `.pdf` into the SQ8-compressed local HNSW cosine index, and run persistent `neural run --rag`. (Basic includes up to **5 single-file chat attachments**.)
+- **MCP Server, Parallel DAG Endpoint & Tool Plugins:** Extend the loopback `127.0.0.1:11435` server (single-model OpenAI API is free in Basic) with **`/mcp`**, the **`neural-dag-parallel`** virtual model, external MCP servers (`stdio`/`http`), and native C-ABI tool plugins (`.dll`/`.so`).
 
 ---
 
@@ -159,6 +160,14 @@ Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)*
   - Click **`Free Idle VRAM`** in Studio (or run `neural memory --evict`) to unload idle pooled specialists immediately.
   - Run `neural memory` to inspect active VRAM/RAM pool slots and hit rates.
   - Run `neural fit <model-id>` to inspect `HardwareFitAdvisor`'s recommended GPU layers, KV cache type, and MoE selective RAM offload (`exps=CPU`) plan before loading.
+- **Recommended Starter Setup (`✦ Starter Setup` / `neural setup`):** First-time launches automatically offer plain-English goals (**Fast Everyday Chat**, **Coding Helper**, **Best Quality for Your PC**, or **Dual-Model Team**) tailored to your detected GPU and RAM — no `Q4_K_M`/`GGUF` guesswork required. Re-open it anytime from **Model Hub → `✦ Starter Setup`**, `/setup`, or `neural setup`.
+- **Build & Test Validation Loops (`Build & Test` / `neural verify` / `/verify`):** Switch the chat mode button to **`Build & Test`** (or run `neural verify --prompt "..." --file app.py`) to wrap code generation in an automatic **write → run tests → diagnose → fix** loop (UTF-8 without BOM, line-numbered error context, stuck-echo protection).
+- **Oversized Model Compression Payoff (Measured, RTX 4070 Ti `12 GiB` VRAM):** Compressing an oversized `14.62 GiB` `Qwen2.5-Coder-14B-Q8_0` model inside Neural Studio dropped decode spillover from `4.2 tok/s` to:
+  - **`IQ4_XS` (`7.56 GiB`, `-48.3%`)**: **`42.6 tok/s` (`10.1×`)**, **`+0.003` held-out ΔPPL** (`3.601 → 3.604`).
+  - **`IQ3_XS` (`5.94 GiB`, `-59.3%`)**: **`48.2 tok/s` (`11.5×`)**, `+0.132` held-out ΔPPL (`3.733`), fits `8–10 GiB` GPUs.
+  - **`IQ2_XXS` (`4.02 GiB`, `-72.5%`)**: **`60.9 tok/s` (`14.5×`)**, `+0.923` held-out ΔPPL (`4.524`), fits `6–8 GiB` GPUs.
+- **Large 40B–80B Models on `12 GiB` VRAM + `64 GiB` RAM:** `Llama-3.3-Nemotron-Super-49B-IQ2_XXS` (`12.72 GiB`, `3.9 tok/s`, `6/6` PASS) and `Llama-3.3-70B-IQ2_XXS` (`17.79 GiB`, `2.7 tok/s`, `6/6` PASS) run cleanly in hybrid mode, while sparse MoE **`Qwen3-Next-80B-A3B-UD-IQ2_XXS`** (`24.41 GiB`, 512 experts / 10 active) hits **`10.4 tok/s` avg (`16.5 tok/s` peak, `5/6` PASS)** with GPU attention + CPU expert RAM offload.
+- **Laptop & Microsoft Surface Laptop Guidance:** Windows releases currently ship `win-x64` multi-ISA CPU (optional CUDA; no native `win-arm64` build yet). **`8 GiB` laptops:** `1B–3B` `Q4_K_M`. **`16 GiB` x64 / Intel Surface Laptop:** `3B–7B` `Q4_K_M` (stretch `14B` `IQ2_XXS`/`IQ3_XS`). **`32–64 GiB` x64 / Intel Surface Laptop:** `14B` `Q4_K_M`/`IQ4_XS` (and `80B-A3B` `IQ2_XXS` on `64 GiB`). **Snapdragon Surface Laptop 7 (ARM64 Copilot+ PC):** runs `win-x64` under Prism emulation (~2–3× slower, no Adreno GPU yet) — stick to `1B–3B` `Q4_K_M` until native `win-arm64` builds ship.
 
 ---
 
