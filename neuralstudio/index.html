@@ -110,6 +110,7 @@
           <tr><th>Core Engine (<code>core-engine</code>)</th><td>ON</td><td>Yes</td><td>Local inference engine with CPU acceleration and runtime schemas.</td></tr>
           <tr><th>Desktop Workbench (<code>studio-gui</code>)</th><td>ON</td><td>No</td><td>Neural Studio graphical workbench, Model Hub downloader, and 5-level live canvas.</td></tr>
           <tr><th>Neural CLI Agent (<code>cli-agent</code>)</th><td>ON</td><td>No</td><td>Interactive <code>neural</code> &amp; <code>nstudio</code> terminal TUI, subcommands, 14 sandboxed tools, and VibeGalaxy ACP bridge.</td></tr>
+          <tr><th>Neural Chat (<code>chat-gui</code>)</th><td>OFF</td><td>No</td><td>Standalone lightweight desktop chat client (<code>NeuralChat</code> / <code>neural-chat</code>) with model picker, <code>@file</code> mentions, MCP tools, and settings.</td></tr>
           <tr><th>NVIDIA CUDA Backend (<code>cuda-backend</code>)</th><td>ON</td><td>No</td><td>Hardware acceleration for NVIDIA GPUs. Uncheck for smaller CPU-only installations.</td></tr>
           <tr><th>Vulkan Backend (<code>vulkan-backend</code>)</th><td>OFF</td><td>No</td><td>Optional cross-vendor AMD/Intel/NVIDIA Vulkan GPU acceleration (when included in the build).</td></tr>
           <tr><th>Plugin SDK &amp; Samples (<code>native-sdk-samples</code>)</th><td>OFF</td><td>No</td><td>Plugin SDK headers and samples for custom tool and trainer plugins.</td></tr>
@@ -194,6 +195,9 @@
       <p>
         <strong>Basic</strong> includes the loopback <strong>single-model OpenAI-compatible API</strong> on <code>127.0.0.1:11435</code> (<code>/health</code>, <code>/v1/models</code>, <code>/v1/chat/completions</code>). <strong>Pro</strong> extends that local server with <strong><code>/mcp</code></strong>, the <strong><code>neural-dag-parallel</code></strong> virtual model endpoint, external MCP clients (<code>stdio</code> / <code>http</code>), and <strong>custom tool plugins</strong> (<code>.dll</code> / <code>.so</code>).
       </p>
+      <div class="callout">
+        <strong>Persistent MCP Servers, Vaulted Secrets &amp; Local Skills:</strong> On <strong>Pro+</strong> (Air-Gap OFF), save and auto-connect external MCP servers in shared <code>mcp.json</code> via Desktop (<strong>Tooling &rarr; Scan &amp; Import MCPs</strong>), <strong>Neural Chat</strong> (<strong>Settings</strong>), or CLI (<code>/mcp add</code>, <code>/mcp import-scan</code>). Secrets move automatically into your OS <code>SecretVault</code>, Windows <code>.cmd</code> shims run natively, and HTTP MCP supports custom headers, Streamable HTTP SSE, and <code>Mcp-Session-Id</code>. Local <code>SKILL.md</code> skills auto-discover offline across all plans. See <a href="cli.html#mcp">CLI Guide &rarr; MCP Servers &amp; Skills</a>.
+      </div>
     </section>
 
     <section class="section-card" id="probing">

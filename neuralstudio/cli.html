@@ -48,6 +48,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="#commands">Command Reference</a>
           <a class="btn btn-outline" href="#tui">Interactive TUI</a>
+          <a class="btn btn-outline" href="#mcp">MCP Servers</a>
           <a class="btn btn-outline" href="#license-cli">License Commands</a>
           <a class="btn btn-outline" href="index.html">Desktop Studio Guide</a>
         </div>
@@ -128,9 +129,46 @@ neural</code></pre>
       <ul>
         <li><strong>Basic (Always Free):</strong> <code>/model</code> (alias <code>/use</code>), <code>/models</code>, <code>/catalog</code>, <code>/search</code>, <code>/pull</code>, <code>/import</code>, <code>/import-scan</code>, <code>/label</code>, <code>/probe-label</code>, <code>/storage</code>, <code>/settings</code>, <code>/setup</code>, <code>/compact</code>, <code>/context</code>, <code>/mode</code>, <code>/agent</code>, <code>/verify</code>, <code>/tools</code>, <code>/audit</code>, <code>/preset</code>, <code>/airgap</code>, <code>/telemetry</code>, <code>/demo</code>, <code>/theme</code>, <code>/license</code>, <code>/status</code>, <code>/clear</code>, <code>/help</code>, <code>/quit</code> (aliases <code>/exit</code>, <code>/q</code>).</li>
         <li><strong>Basic (Single-File / Loopback) &amp; Pro (Full):</strong> <code>/ingest</code> (up to 5 individual files free; folders/&gt;5 docs on Pro), <code>/serve</code> (single-model OpenAI-compatible API free; <code>/mcp</code> &amp; <code>neural-dag-parallel</code> on Pro).</li>
-        <li><strong>Pro:</strong> <code>/team</code>, <code>/router</code>, <code>/dag</code>, <code>/rag</code>, <code>/rag-search</code>, <code>/mcp</code>.</li>
+        <li><strong>Pro:</strong> <code>/team</code>, <code>/router</code>, <code>/dag</code>, <code>/rag</code>, <code>/rag-search</code>, <code>/mcp</code>, <code>/skills</code> (local <code>SKILL.md</code> auto-discovery works across all plans, including offline/Air-Gap).</li>
       </ul>
       <p>For advanced compaction, probing, circuit manipulation, MoE carving, merging, and LoRA training workflows, use the corresponding <code>neural</code> shell subcommands above or the visual <strong>Neural Studio Desktop</strong> workbench.</p>
+    </section>
+
+    <section class="section-card" id="mcp">
+      <h2>Connecting External MCP Servers (Pro / Ultimate) &amp; Local Agent Skills</h2>
+      <p>Extend the <strong>Neural CLI</strong>, <strong>Neural Chat</strong>, and <strong>Neural Studio Desktop</strong> with external Model Context Protocol (MCP) tool servers over <code>stdio</code> or <code>http</code>, persisted in one shared <code>mcp.json</code> configuration file.</p>
+      <ul>
+        <li><strong>Prerequisites:</strong> External MCP connections require a <strong>Pro</strong> or <strong>Ultimate</strong> plan and <strong>Air-Gap OFF</strong> (run <code>/airgap off</code> in the TUI or toggle <strong>Air-Gap</strong> in Desktop/Chat). Commercial workstations governed by <code>org-policy.json</code> with <code>enforceAirgap: true</code> keep external MCP connections blocked.</li>
+        <li><strong>Zero-Plaintext Secrets:</strong> Saving a server automatically moves sensitive env vars, headers (such as <code>Authorization</code> or <code>X-API-Key</code>), and <code>--api-key=</code> / <code>--token=</code> arguments into your OS-protected <code>SecretVault</code> and writes <code>${vault:...}</code> placeholders to <code>mcp.json</code>. Empty env values and <code>${env:VAR}</code> placeholders automatically resolve from <code>SecretVault</code>, your process environment, or workspace <code>.env.local</code> / <code>.env</code> files.</li>
+      </ul>
+      <h3>Interactive TUI &amp; Shell Workflow</h3>
+<pre><code>neural
+/airgap off
+/mcp add sqlite sqlite-mcp-server ./workspace.db
+/mcp add remote-tools https://mcp.example.com/mcp --header "Authorization: Bearer YOUR_TOKEN"
+/mcp import-scan
+/mcp import ./path/to/mcp_config.json
+/mcp
+/skills
+/mode agent</code></pre>
+      <p>Shell equivalents: <code>neural mcp list</code>, <code>neural mcp add &lt;name&gt; &lt;cmd|url&gt; [args...] [--env K=V] [--header "K: V"]</code>, <code>neural mcp remove &lt;name&gt;</code>, <code>neural mcp import &lt;file&gt;</code>, <code>neural mcp import-scan --apply</code>, and <code>neural skills list</code>.</p>
+      <h3>How Tools Appear &amp; Sandbox Approvals</h3>
+      <p>Enabled servers in <code>mcp.json</code> auto-connect at startup (and immediately when Air-Gap is toggled OFF). Discovered MCP tools register as <code>mcp:&lt;server&gt;:&lt;tool&gt;</code> and are callable by the autonomous tool agent (<code>/mode agent</code> or <code>/agent</code>):</p>
+      <ul>
+        <li><strong><code>stdio</code> MCP tools</strong> run at <strong>Tier 2 (<code>WorkspaceMutating</code>)</strong>.</li>
+        <li><strong><code>http</code> MCP tools</strong> run at <strong>Tier 3 (<code>PrivilegedExternal</code>)</strong>.</li>
+      </ul>
+      <p>Both tiers require explicit user approval (<strong>Allow Once</strong>, <strong>Allow Session</strong>, or <strong>Deny</strong>) and record every decision in <code>/audit</code>.</p>
+      <div class="callout">
+        <strong>Windows Shims, Streamable HTTP &amp; Session Headers:</strong>
+        <ul>
+          <li>On Windows, <code>stdio</code> commands resolve <code>.exe</code>, <code>.cmd</code>, <code>.bat</code>, and <code>.com</code> natively on <code>PATH</code> (Node/npm shims like <code>npx</code> run directly via <code>System32\cmd.exe /d /s /c</code> inside a teardown Job Object).</li>
+          <li>HTTP MCP servers support custom request headers (e.g., <code>Authorization: Bearer ...</code>), <strong>Streamable HTTP SSE</strong> (<code>text/event-stream</code>), and <code>Mcp-Session-Id</code> session tracking. Remote endpoints must use <code>https://</code> and pass SSRF/DNS-rebinding validation; loopback <code>http://127.0.0.1</code> / <code>localhost</code> endpoints are permitted once Air-Gap is off.</li>
+        </ul>
+      </div>
+      <h3>Automatic Local Agent Skills (<code>SKILL.md</code>)</h3>
+      <p>Neural CLI, Neural Chat, and Neural Studio automatically discover local <code>SKILL.md</code> workflow files (works offline under Air-Gap across all plans) in <code>&lt;workspace&gt;/.neuralstudio/skills</code>, <code>&lt;workspace&gt;/.agents/skills</code>, <code>&lt;dataDir&gt;/skills</code>, <code>~/.agents/skills</code>, and <code>~/.gemini/config/skills</code>. Matching skills activate automatically based on your prompt, or use <code>@skill:&lt;name&gt;</code> / <code>/skills pin &lt;name&gt;</code> to force one.</p>
+      <p><strong>Hosting Neural Studio as an MCP Server:</strong> Run <code>neural serve --port 11435 --token &lt;secret&gt;</code> (Pro+) to expose Neural Studio itself at <code>http://127.0.0.1:11435/mcp</code> for external MCP clients.</p>
     </section>
   </main>
 

@@ -17,6 +17,7 @@ Download the Windows `.exe` or Linux `.run` installer from HoneaDevWrx:
 | **Core Engine (`core-engine`)** | ON | Yes | Local inference engine with CPU acceleration and runtime schemas. |
 | **Desktop Workbench (`studio-gui`)** | ON | No | Visual workbench, Model Hub downloader, and 5-level live canvas. |
 | **Neural CLI Agent (`cli-agent`)** | ON | No | Interactive terminal TUI (`neural` / `nstudio`), subcommands, 14 sandboxed tools, and VibeGalaxy ACP bridge. |
+| **Neural Chat (`chat-gui`)** | OFF | No | Standalone lightweight chat desktop app (`NeuralChat` / `neural-chat`) with model picker, `@file`/`@folder` mentions, MCP tools, and settings — no full workbench required. |
 | **NVIDIA CUDA Backend (`cuda-backend`)** | ON | No | Hardware acceleration for NVIDIA GPUs. Uncheck for smaller CPU-only installs. |
 | **Vulkan Backend (`vulkan-backend`)** | OFF | No | Optional cross-vendor AMD/Intel/NVIDIA Vulkan GPU acceleration when included in the release build. |
 | **Plugin SDK & Samples (`native-sdk-samples`)** | OFF | No | Plugin SDK headers and samples for custom tool and trainer plugins. |
@@ -110,6 +111,16 @@ neural run smollm2-360m-q8 --prompt "Explain RAII in C++."
 - **Compaction Workbench:** Basic covers **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**; **Pro** unlocks **Advanced Compression** — hybrid CPU+GPU `imatrix` calibration, Block-Influence (`BI`) layer pruning candidates, **26 presets** including ultra-low-bit `IQ4_XS` / `IQ3_XS` / `IQ2_XXS` / `TQ*` / `IQ1_*` with mixed-precision overrides and target BPW/size, perplexity benchmarking (`bench-ppl`), and `.safetensors`→`.gguf` conversion (`import-safetensors`) with no Python installation required.
 - **Unlimited Multi-Folder Ingestion & Persistent Local RAG:** Ingest full directories of `.md`, `.txt`, source code, `.jsonl`, `.html`, `.csv`, `.tsv`, `.docx`, and `.pdf` into persistent Knowledge Bases powered by a fast local vector search index (`.nshnsw`), and run `neural run --rag`. (Basic includes up to **5 single-file chat attachments**.)
 - **MCP Server, Parallel DAG Endpoint & Custom Tool Plugins:** Extend the loopback `127.0.0.1:11435` server (single-model OpenAI-compatible API is free in Basic) with **`/mcp`**, the **`neural-dag-parallel`** virtual model, external MCP servers (`stdio`/`http`), and **custom tool plugins** (`.dll`/`.so`).
+
+### Connecting External MCP Servers & Local Agent Skills
+
+- **Persistent `mcp.json` & Zero-Plaintext Secrets:** Saved MCP servers live in `mcp.json` inside your shared Neural Studio data directory and auto-connect at startup (and when Air-Gap is toggled OFF) on **Pro** or **Ultimate**. Sensitive env vars, HTTP headers (like `Authorization` or `X-API-Key`), and `--api-key=` / `--token=` flags are automatically stored in your OS-protected `SecretVault` and referenced via `${vault:...}`. Empty env values and `${env:VAR}` resolve automatically from `SecretVault`, process environment, or workspace `.env.local` / `.env` files.
+- **Scan & Import Existing MCP Configs:** Click **Scan & Import MCPs** in Desktop **Tooling** / **Neural Chat → Settings**, or run `neural mcp import-scan --apply` / `/mcp import-scan` (or `neural mcp import <file>`) to pull servers from existing local MCP client configs (`mcpServers` or VS Code `servers` format).
+- **CLI Commands:** `/mcp add <name> <cmd|url> [args...] [--env K=V] [--header "K: V"]`, `/mcp connect`, `/mcp disconnect <name>`, `/mcp remove <name>`, `/mcp import <file>`, `/mcp import-scan`, and `/skills` (shell equivalents via `neural mcp ...` and `neural skills ...`).
+- **Windows Shims & Streamable HTTP:** Windows resolves `.exe`, `.cmd`, `.bat`, and `.com` shims natively (e.g., `npx` runs directly inside a Job Object with clean teardown). HTTP MCP servers support custom headers, **Streamable HTTP SSE** (`text/event-stream`), and `Mcp-Session-Id` tracking. Remote endpoints require `https://` + SSRF validation; loopback `127.0.0.1` / `localhost` works once Air-Gap is off.
+- **Tool Naming & Approvals:** Tools register as `mcp:<server>:<tool>`. `stdio` tools run at **Tier 2 (`WorkspaceMutating`)** and `http` tools run at **Tier 3 (`PrivilegedExternal`)**, with explicit approval and `/audit` logging.
+- **Automatic Local Agent Skills (`SKILL.md`):** Works offline under Air-Gap across all plans. Local `SKILL.md` files under `<workspace>/.neuralstudio/skills`, `<workspace>/.agents/skills`, `<dataDir>/skills`, `~/.agents/skills`, and `~/.gemini/config/skills` are auto-discovered and injected when relevant (or via `@skill:<name>` / `/skills pin <name>`).
+- **Hosting Neural Studio as an MCP Server:** Run `neural serve --port 11435 --token <secret>` (Pro+) to expose `http://127.0.0.1:11435/mcp` to external MCP clients.
 
 ---
 
