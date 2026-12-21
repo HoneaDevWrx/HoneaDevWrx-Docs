@@ -14,7 +14,7 @@
 6. [Field Operations: Live Job Stopwatch, Expenses & Mileage](#6-field-operations-live-job-stopwatch-expenses--mileage)
 7. [Profit & Loss Reporting, Tax Reserve & Accountant CSV Pack](#7-profit--loss-reporting-tax-reserve--accountant-csv-pack)
 8. [Encrypted Vault Backups & Cross-Device Migration (`.lsvault`)](#8-encrypted-vault-backups--cross-device-migration-lsvault)
-9. [Edition Comparison: Starter vs. LedgerStudio Pro](#9-edition-comparison-starter-vs-ledgerstudio-pro)
+9. [Getting Started, Pricing & Licensing (Starter vs. Pro)](#9-getting-started-pricing--licensing-starter-vs-pro)
 
 ---
 
@@ -66,6 +66,7 @@ LedgerStudio adapts automatically to system Light and Dark appearance modes and 
 - **Quote-to-Invoice Conversion:** Converts an approved quote to `Accepted`, clones all line items, discounts, terms, and any captured signature onto a new Invoice, and consumes **zero additional Starter Edition slots**.
 - **Record Payment:** Log partial deposits or full payments (`Card`, `BankTransfer`, `Cash`, `Check`, `Other`) with an optional reference number. Paid and remaining balances recalculate automatically, partially paid invoices transition from `PARTIALLYPAID` to `OVERDUE` if the due date passes with an unpaid balance remaining, and up to the three most recent recorded payments print under `PAYMENT HISTORY` on exported Invoice PDFs.
 - **On-Device Digital Signatures (Pro Edition):** Capture client signatures directly via touch, stylus, or mouse, bind `Client Full Name`, and select **Save Signature to PDF** to embed vector strokes onto exported Letter-size PDFs (and automatically mark `Draft`/`Sent` quotes `Accepted`).
+- **PDF Footer Branding:** Starter Edition PDFs include a standard LedgerStudio footer; LedgerStudio Pro generates white-label PDFs displaying your configured `Business Name` and document number.
 
 | Status Condition | In-App Badge | Exported PDF Badge |
 | --- | --- | --- |
@@ -119,17 +120,27 @@ With **LedgerStudio Pro**, export a formatted **P&L Tax PDF** or four UTF-8 CSV 
 
 ---
 
-## 9. Edition Comparison: Starter vs. LedgerStudio Pro
+## 9. Getting Started, Pricing & Licensing (Starter vs. Pro)
 
-| Capability | Starter Edition (Free) | LedgerStudio Pro Edition (One-Time) |
+LedgerStudio Starter includes full operational tracking at zero cost. LedgerStudio is distributed and updated exclusively through official app storefronts — it is not offered as a direct download. Upgrading to **LedgerStudio Pro** is a single **$24.99 USD one-time** in-app purchase (no monthly or annual subscription), saved locally on your device so Pro features continue working offline.
+
+### Install, Upgrade & Restore Purchase
+
+- **Install on Windows 10/11:** Download LedgerStudio from the [Microsoft Store](https://apps.microsoft.com/detail/9N5J73G62VMV).
+- **Install on Android:** Search for **LedgerStudio** by HoneaDevWrx in **Google Play**.
+- **Upgrade to Pro ($24.99 USD One-Time):** Open **Vault & Tax -> Pro Studio** inside the app and complete the one-time storefront purchase. There are no recurring subscription charges.
+- **Restore Store Purchase on a New Device:** Sign in with the same Microsoft Store or Google Play account used for the original purchase, open LedgerStudio, and choose **Vault & Tax -> Pro Studio -> Restore Store Purchase**. Because storefront purchases are managed independently by each platform, Pro licenses restore within the originating storefront platform.
+
+| Capability | Starter Edition (Free) | LedgerStudio Pro ($24.99 USD One-Time) |
 | --- | --- | --- |
-| **Quotes & Invoices** | Up to 5 user-created documents (demo records & quote conversions excluded) | Unlimited quotations & invoices |
-| **PDF Generation** | Standard LedgerStudio Letter-size vector PDF | White-label branded vector PDF |
-| **Client Signatures** | Not included | On-device touch, stylus & pointer signature capture |
-| **Accounting & Tax Exports** | On-screen Profit & Loss summary | P&L Tax PDF & 4-file Accountant CSV pack |
-| **Encrypted Vault Backup** | Local device database storage | Encrypted `.lsvault` export & restore |
+| **Price & Billing** | **Free** | **$24.99 USD one-time** in-app purchase (no subscription) |
+| **Quotes & Invoices** | Up to 5 user-created documents (sample demo records & quote-to-invoice conversions excluded) | Unlimited quotations & invoices |
+| **PDF Generation** | Letter-size vector PDF with standard LedgerStudio footer | White-label branded vector PDF |
+| **Client Signatures** | Not included | On-device touch, stylus & pointer signature capture embedded in PDFs |
+| **Accounting & Tax Exports** | On-screen Profit & Loss summary | P&L Tax Reserve PDF & 4-file Accountant CSV pack |
+| **Encrypted Vault Backup** | Private on-device database storage | Encrypted `.lsvault` export & restore |
 | **CRM, Timer, Expenses & Mileage** | Included in full | Included in full |
 
-LedgerStudio is distributed and updated exclusively through **Microsoft Store** (Windows 10/11) and **Google Play** (Android) — it is not offered as a direct download. See [Business Applications](https://www.honeadevwrx.com/products/business) or [Business Pricing](https://www.honeadevwrx.com/pricing?category=business).
+See [Business Applications](https://www.honeadevwrx.com/products/business) or [Business Pricing](https://www.honeadevwrx.com/pricing?category=business).
 
 For technical assistance, contact `support@honeadevwrx.com`.

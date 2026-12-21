@@ -1,63 +1,80 @@
-# Neural Studio — End-User Guide (`2026.12.19-1`)
+# Neural Studio — End-User Guide
 
-Welcome to **Neural Studio** from **HoneaDevWrx** — your local-first AI model workbench and interactive CLI agent for Windows 10/11 and Linux. Run open-source GGUF models on your own GPU and CPU with zero telemetry, zero Python setup, and Air-Gap protection enabled by default.
+Welcome to **Neural Studio** from **HoneaDevWrx** — your local-first AI model workbench and interactive CLI agent for Windows 10/11 and Linux. Run open-source `.gguf` models on your own GPU and CPU with selectable **NVIDIA CUDA**, **Vulkan**, or **CPU** acceleration, zero telemetry, no Python installation required, and Air-Gap protection enabled by default.
 
 ---
 
-## 1. Installing Neural Studio (PackWrx Online & Offline Installers)
+## 1. Installing Neural Studio (Online & Offline Installers)
 
-Download the Windows `.exe` or Linux `.run` PackWrx installer from HoneaDevWrx (releases use CalVer `YYYY.MM.DD-build`):
-- **Offline Installer** (`NeuralStudio-Setup-2026.12.19-1-win-x64.exe`): Bundles all components locally for air-gapped or low-bandwidth workstations.
-- **Online Installer** (`NeuralStudio-Online-Setup-2026.12.19-1-win-x64.exe`): Smaller bootstrap installer that downloads only the components you select.
+Download the Windows `.exe` or Linux `.run` installer from HoneaDevWrx:
+- **Offline Installer:** Bundles all components locally for air-gapped or low-bandwidth workstations (`NeuralStudio-Setup-<version>-win-x64.exe` / `neuralstudio-installer-<version>-linux-x64.run`).
+- **Online Installer:** Smaller bootstrap installer that downloads only the components you select (`NeuralStudio-Online-Setup-<version>-win-x64.exe` / `neuralstudio-online-installer-<version>-linux-x64.run`).
 
 ### Selectable Components
 
 | Component | Default | Required | Description |
 | :--- | :---: | :---: | :--- |
-| **Core Engine (`neural-engine` + CPU SIMD)** | ON | Yes | Pure C++20 inference daemon with dynamic CPU backend and protocol schemas. |
-| **Model Management & Neural Studio Desktop** | ON | No | `.NET 10 MAUI` visual workbench, Model Hub downloader, and 5-level SkiaSharp canvas. |
-| **Neural CLI Agent (`neural` / `nstudio`)** | ON | No | Interactive terminal TUI, subcommands, 14 sandboxed tools, and VibeGalaxy ACP bridge. |
-| **NVIDIA CUDA GPU Backend (`ggml-cuda`)** | ON | No | Hardware acceleration for NVIDIA GPUs. Uncheck for smaller CPU-only installs. |
-| **Cross-Vendor Vulkan GPU Backend (`ggml-vulkan`)** | OFF | No | Optional Vulkan GPU acceleration when included in the release build. |
-| **Plugin SDK & Reference C-ABI Samples** | OFF | No | C headers and reference tool/trainer plugins for developers. |
+| **Core Engine (`core-engine`)** | ON | Yes | Local inference engine with CPU acceleration and runtime schemas. |
+| **Desktop Workbench (`studio-gui`)** | ON | No | Visual workbench, Model Hub downloader, and 5-level live canvas. |
+| **Neural CLI Agent (`cli-agent`)** | ON | No | Interactive terminal TUI (`neural` / `nstudio`), subcommands, 14 sandboxed tools, and VibeGalaxy ACP bridge. |
+| **NVIDIA CUDA Backend (`cuda-backend`)** | ON | No | Hardware acceleration for NVIDIA GPUs. Uncheck for smaller CPU-only installs. |
+| **Vulkan Backend (`vulkan-backend`)** | OFF | No | Optional cross-vendor AMD/Intel/NVIDIA Vulkan GPU acceleration when included in the release build. |
+| **Plugin SDK & Samples (`native-sdk-samples`)** | OFF | No | Plugin SDK headers and samples for custom tool and trainer plugins. |
 
 ### Shared Local Data Directory
 Model weights are **never** bundled in the installer so updates stay lightweight. Both Desktop and CLI share:
-- **Windows:** `%LOCALAPPDATA%\NeuralStudio` (`models\`, `neuralstudio.db`, `license.json`)
+- **Windows:** `%LOCALAPPDATA%\NeuralStudio` (`models\`, workspace database, `license.json`)
 - **Linux:** `$XDG_DATA_HOME/NeuralStudio` (default `~/.local/share/NeuralStudio`)
 
 ### Terminal Component Selection & Silent Install / Uninstall (Windows)
 ```powershell
 # Inspect all available components
-.\NeuralStudio-Setup-2026.12.19-1-win-x64.exe --list-components | Out-String
+.\NeuralStudio-Setup-<version>-win-x64.exe --list-components | Out-String
 
 # Interactive terminal component-selection menu (no GUI)
-.\NeuralStudio-Setup-2026.12.19-1-win-x64.exe --headless --no-launch
+.\NeuralStudio-Setup-<version>-win-x64.exe --headless --no-launch
 
 # Silent CLI + Core Engine only (tokens: all | default | minimal | none | id1,id2)
-.\NeuralStudio-Setup-2026.12.19-1-win-x64.exe --silent --components core-engine,cli-agent --no-launch --no-add-to-path --dir "C:\Apps\NeuralStudio"
+.\NeuralStudio-Setup-<version>-win-x64.exe --silent --components core-engine,cli-agent --no-launch --no-add-to-path --dir "C:\Apps\NeuralStudio"
 
 # Silent default install
-.\NeuralStudio-Setup-2026.12.19-1-win-x64.exe --silent --no-launch --no-add-to-path --dir "C:\Apps\NeuralStudio"
+.\NeuralStudio-Setup-<version>-win-x64.exe --silent --no-launch --no-add-to-path --dir "C:\Apps\NeuralStudio"
 
-# Silent uninstall
+# Silent uninstall (preserves downloaded models)
 "C:\Apps\NeuralStudio\uninstall.exe" --silent
 ```
-Unknown component IDs exit with code `2`.
+
+### Linux `.run` Install & Uninstall
+```bash
+chmod +x neuralstudio-installer-<version>-linux-x64.run
+
+# Launch interactive installer
+./neuralstudio-installer-<version>-linux-x64.run
+
+# Inspect components or install CLI + Core Engine silently
+./neuralstudio-installer-<version>-linux-x64.run --list-components
+./neuralstudio-installer-<version>-linux-x64.run --headless --no-launch
+./neuralstudio-installer-<version>-linux-x64.run --silent --components core-engine,cli-agent --no-launch
+
+# Silent uninstall (preserves downloaded models)
+./uninstall --silent
+```
+Unknown component IDs exit with code `2`. Under WSL2, keep models on native Linux storage (such as `~/models`) for best performance.
 
 ---
 
 ## 2. Downloading, Importing & Running Your First Model (Basic — Free)
 
-1. Open **Neural Studio** → click **Model Hub**.
-2. **Already use Ollama or LM Studio?** Click **`↻ Scan Ollama / LM Studio`** (or run `neural import-scan` / `/import-scan` / `/setup import`) to register existing GGUF files **zero-copy** without duplicating gigabytes on disk.
-3. Or browse the curated catalog (e.g., `SmolLM2-360M-Instruct-Q8_0`, `nomic-embed-text-v1.5`, `OLMoE-1B-7B`) or search Hugging Face for any GGUF repository.
-4. Check the **Hardware Fit Advisor** badge (`FullGpu`, `HybridGpuRam`, `CompressRecommended`, `CpuOnly`) and click **Download**. Downloads resume automatically and verify SHA-256 checksums. If a model is slightly too large for your GPU, Basic includes **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**.
+1. Open **Neural Studio** → click **Model Hub** (or use the guided **`✦ Starter Setup`** wizard / `neural setup`).
+2. **Already use Ollama or LM Studio?** Click **`↻ Scan Ollama / LM Studio`** (or run `neural import-scan --apply` / `/import-scan` / `neural setup --goal import --yes`) to register existing `.gguf` files **zero-copy** without duplicating gigabytes on disk.
+3. Or browse the curated catalog (e.g., `SmolLM2-360M-Instruct-Q8_0`, `nomic-embed-text-v1.5`, `OLMoE-1B-7B`) or search Hugging Face for any `.gguf` repository.
+4. Check the hardware fit badge (`FullGpu`, `HybridGpuRam`, `CompressRecommended`, `CpuOnly`) and click **Download** (resumable). If a model is slightly too large for your GPU, Basic includes **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**.
 5. Click **Load** on any installed model (choose a preset: `AutoTune`, `MaxSpeed`, `LowVram`, or `Benchmark`).
-6. Return to **Graph Workbench**, type a prompt in the chat pane (attach up to **5 single-file docs** free in Basic), and watch live activations stream at 60 FPS with KV Prefix Caching enabled. Basic also includes a **single-model loopback OpenAI API** on `127.0.0.1:11435` (`/health`, `/v1/models`, `/v1/chat/completions`).
+6. Return to **Graph Workbench**, type a prompt in the chat pane (attach up to **5 individual documents** free in Basic), and watch live activations stream at 60 FPS with KV Prefix Caching enabled. Basic also includes a **single-model loopback OpenAI-compatible API** on `127.0.0.1:11435` (`/health`, `/v1/models`, `/v1/chat/completions`) for VS Code, Cursor, Continue, or LangChain.
 
 From the CLI:
 ```bash
+neural setup
 neural catalog
 neural pull smollm2-360m-q8
 neural run smollm2-360m-q8 --prompt "Explain RAII in C++."
@@ -65,14 +82,14 @@ neural run smollm2-360m-q8 --prompt "Explain RAII in C++."
 
 ---
 
-## 3. Exploring the 5-Level Visual Graph Workbench
+## 3. Exploring the 5-Level Visual Graph Workbench (L0–L4)
 
-- **L0 Orchestration DAG:** Visual router, parallel specialist workers, tool slots, and Arbiter synthesis. Toggle **Wire DAG** *(Pro)* to tap-to-wire custom edges and drag nodes — layouts persist per model in SQLite.
+- **L0 Orchestration DAG:** Visual router, parallel specialist workers, tool slots, and Arbiter synthesis. Toggle **Wire DAG** *(Pro)* to tap-to-wire custom edges and drag nodes — layouts persist per model.
 - **L1 Macro Model:** Embedding bar, transformer blocks with VRAM/RAM tier tags, live energy bars, saved region overlays, and **Lasso** layer selection *(Ultimate)*.
 - **L2 Block Internals:** RMSNorm / Q / K / V / O attention energies plus Dense FFN or interactive **8-expert / 64-expert MoE routing grids**.
 - **L3 Tensor Heatmap:** Live Attention spectrogram, Imatrix Sensitivity heatmap *(Ultimate)*, and dequantized Weight Histograms *(Ultimate)*.
 - **L4 Model Lineage Tree:** Parent→child derivation tree showing quantized children, carved MoEs, baked models, and dashed violet LoRA adapter pills. Double-click a model to load or a LoRA pill to hot-swap *(Ultimate, demo preview available)*.
-- Toggle **FPS ON/OFF** to inspect real-time FPS, frame ms, Skia render ms, `SHM seq/s`, and KV Cache hit rate.
+- Toggle **FPS ON/OFF** to inspect real-time FPS, frame ms, render ms, telemetry rate, and KV Cache hit rate.
 
 ---
 
@@ -88,26 +105,36 @@ neural run smollm2-360m-q8 --prompt "Explain RAII in C++."
 
 ## 5. Pro Workflows
 
-- **Cloud & CLI Agent Bridges:** Connect optional BYOK keys (Gemini, OpenAI, Anthropic) stored in the OS vault or delegate to local CLIs (`agy`, `claude`, `codex`, `copilot`, `gemini`).
+- **Cloud & CLI Agent Bridges:** Connect optional BYOK keys (Gemini, OpenAI, Anthropic) stored in your OS credential vault or delegate to local CLIs (`agy`, `claude`, `codex`, `copilot`, `gemini`).
 - **Hybrid Router & Parallel DAG:** Load `nomic-embed-text-v1.5` as Stage-1 semantic router, switch bottom console mode to **Parallel DAG**, and dispatch multiple local/remote specialists simultaneously with contradiction checking and GPU+CPU heterogeneous workers.
-- **Compaction Workbench:** Basic covers **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**; **Pro** unlocks **Advanced Compression** — hybrid CPU+GPU `imatrix` calibration (`NSIM v2` FP16), Block-Influence (`BI`) layer pruning candidates, **26 presets** including ultra-low-bit `IQ4_XS` / `IQ3_XS` / `IQ2_XXS` / `TQ*` / `IQ1_*` with mixed-precision overrides and target BPW/size, perplexity benchmarking (`bench-ppl`), and zero-Python Safetensors→GGUF conversion (`import-safetensors`).
-- **Unlimited Multi-Folder Ingestion & Persistent HNSW RAG:** Ingest full directories of `.md`, `.txt`, source code, `.jsonl`, `.html`, `.csv`, `.tsv`, `.docx`, and `.pdf` into the SQ8-compressed local HNSW cosine index, and run persistent `neural run --rag`. (Basic includes up to **5 single-file chat attachments**.)
-- **MCP Server, Parallel DAG Endpoint & Tool Plugins:** Extend the loopback `127.0.0.1:11435` server (single-model OpenAI API is free in Basic) with **`/mcp`**, the **`neural-dag-parallel`** virtual model, external MCP servers (`stdio`/`http`), and native C-ABI tool plugins (`.dll`/`.so`).
+- **Compaction Workbench:** Basic covers **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**; **Pro** unlocks **Advanced Compression** — hybrid CPU+GPU `imatrix` calibration, Block-Influence (`BI`) layer pruning candidates, **26 presets** including ultra-low-bit `IQ4_XS` / `IQ3_XS` / `IQ2_XXS` / `TQ*` / `IQ1_*` with mixed-precision overrides and target BPW/size, perplexity benchmarking (`bench-ppl`), and `.safetensors`→`.gguf` conversion (`import-safetensors`) with no Python installation required.
+- **Unlimited Multi-Folder Ingestion & Persistent Local RAG:** Ingest full directories of `.md`, `.txt`, source code, `.jsonl`, `.html`, `.csv`, `.tsv`, `.docx`, and `.pdf` into persistent Knowledge Bases powered by a fast local vector search index (`.nshnsw`), and run `neural run --rag`. (Basic includes up to **5 single-file chat attachments**.)
+- **MCP Server, Parallel DAG Endpoint & Custom Tool Plugins:** Extend the loopback `127.0.0.1:11435` server (single-model OpenAI-compatible API is free in Basic) with **`/mcp`**, the **`neural-dag-parallel`** virtual model, external MCP servers (`stdio`/`http`), and **custom tool plugins** (`.dll`/`.so`).
 
 ---
 
 ## 6. Ultimate Workflows
 
-- **Behavioral Probing & Auto-Labeling:** Run 6 built-in probe suites (`code`, `math`, `reasoning`, `syntax`, `tool_use`, `prose`) or custom probes, auto-label functional regions into SQLite, and inspect dequantized layer weight histograms.
+- **Behavioral Probing & Auto-Labeling:** Run 6 built-in probe suites (`code`, `math`, `reasoning`, `syntax`, `tool_use`, `prose`) or custom probes, auto-label functional regions locally, and inspect dequantized layer weight histograms.
 - **Live Circuit Manipulation:** Boost or hard-mask MoE experts, scale or ablate dense attention/FFN layers, and compute/apply Contrastive Activation Addition (CAA) steering vectors in real time without modifying model files on disk.
-- **Physical MoE Expert Carving & Model Merging:** Stream-slice a 64-expert MoE down to 32 (or fewer) experts in raw quantized bytes (`carve-moe`) to cut VRAM nearly in half, or merge compatible GGUFs with **SLERP**, **TIES**, or **DARE**.
-- **Native `ggml` LoRA & Healing LoRA Fine-Tuning:** Curate JSONL datasets from ingested docs/chat history, train multi-layer backprop LoRA adapters (including Healing LoRA for carved MoEs with frozen residual injection), load external C-ABI trainer plugins, hot-swap `.lora.gguf` adapters, and bake them into standalone child GGUFs (`bake-lora`).
+- **Physical MoE Expert Carving & Model Merging:** Stream-slice a 64-expert MoE down to 32 (or fewer) experts (`carve-moe`) to cut VRAM nearly in half, or merge compatible `.gguf` models with **SLERP**, **TIES**, or **DARE**.
+- **LoRA & Healing LoRA Fine-Tuning:** Curate JSONL datasets from ingested docs/chat history, train multi-layer LoRA adapters (including Healing LoRA for carved MoEs), load **custom trainer plugins**, hot-swap `.lora.gguf` adapters, and bake them into standalone child `.gguf` models (`bake-lora`).
 
 ---
 
-## 7. Plans, Licensing & Offline Activation
+## 7. Commercial Organization Governance (`org-policy.json`)
 
-One **HoneaDevWrx encrypted offline** license unlocks **both** Neural Studio Desktop and Neural CLI:
+IT administrators on **Commercial Basic**, **Commercial Pro**, or **Commercial Ultimate** plans can deploy a machine-wide `org-policy.json` file to enforce workstation policy across both Neural Studio Desktop and Neural CLI:
+
+- **Windows:** `%ProgramData%\NeuralStudio\org-policy.json`
+- **Linux:** `/etc/neuralstudio/org-policy.json`
+- **Supported Controls:** Force Air-Gap local-only mode (`enforceAirgap`), disable BYOK cloud API connections (`disableCloudApis`), disable telemetry sampling (`disableTelemetry`), and restrict tool access to approved directories (`allowedWorkspaceRoots`).
+
+---
+
+## 8. Plans, Licensing & Offline Activation
+
+One **HoneaDevWrx** license unlocks **both** Neural Studio Desktop and Neural CLI:
 
 | Plan | Monthly | Annual (~2 mo free) | Scope |
 | :--- | :--- | :--- | :--- |
@@ -123,15 +150,15 @@ Activate inside **Plan: ... → License & Plan** in Studio, or run:
 neural license status
 neural license tiers
 neural license features
-neural license activate <key-or-offline-token>
+neural license activate <license-key-or-file>
 ```
 Personal plans cover individuals and micro-indie builders with **fewer than 5 employees/developers AND under \$1M ARR** (up to **3 personal machines** on paid personal plans). Commercial plans support **1–200 seats** with **3 activations per seat**. **Priority Support** is included on **Commercial Pro**, **Ultimate**, and **Commercial Ultimate** (`Commercial Basic` and `Pro` receive standard support).
 
-Licenses use a **30-day encrypted offline lease with up to 30 days of offline grace** before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid plans carry a **14-day refund window** ([honeadevwrx.com/refunds](https://www.honeadevwrx.com/refunds)).
+Licenses include a **30-day offline grace window** before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid plans carry a **14-day refund window** ([honeadevwrx.com/refunds](https://www.honeadevwrx.com/refunds)).
 
 ---
 
-## 8. Which Model Should I Pick? (Measured Cheat Sheet)
+## 9. Which Model Should I Pick? (Measured Cheat Sheet)
 
 Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)**:
 
@@ -140,16 +167,16 @@ Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)*
 | Write code, SQL, strict JSON, or technical docs | **`Qwen2.5-Coder-7B-Q4_K_M`** | `60–80 tok/s` · `4.36 GiB` | Best all-around coding daily driver; `75%` KV cache reuse on multi-turn edits. |
 | Chat, write emails/summaries, or run on 4–8 GiB GPUs | **`Llama-3.2-3B-Q4_K_M`** | `110–182 tok/s` · `1.88 GiB` | Fastest quality general/writing specialist; co-resides in VRAM alongside Qwen 7B. |
 | Explore MoE routing, carving, or RAM offload | **`OLMoE-1B-7B-Q4_K_M`** | `180–210 tok/s` · `3.92 GiB` | Blazing fast 64-expert MoE; weaker on strict arithmetic/JSON. |
-| Smoke-test IPC or tiny hardware | **`SmolLM2-360M-Q4_K_M`** | `120–169 tok/s` · `258 MiB` | Test/edge model only; not recommended for real coding or analysis. |
+| Smoke-test setup or tiny hardware | **`SmolLM2-360M-Q4_K_M`** | `120–169 tok/s` · `258 MiB` | Test/edge model only; not recommended for real coding or analysis. |
 
-> **Tip for Complex Programs:** Single-shot generation on 3B–7B models runs cleanly without repetition loops, but complex multi-function scripts can still contain subtle logic bugs. Use **iterative multi-turn chat** or `neural agent` so tests run and verify the code, pair a **Coder → Reviewer** team, or step up to `qwen25-14b-q4` (`8.37 GiB`).
+> **Tip for Complex Programs:** Single-shot generation on 3B–7B models runs cleanly without repetition loops, but complex multi-function scripts can still contain subtle logic bugs. Use **iterative multi-turn chat**, `neural agent`, or **Build & Test** (`neural verify`) so tests run and verify the code, pair a **Coder → Reviewer** team, or step up to `qwen25-14b-q4` (`8.37 GiB`).
 
 ---
 
-## 9. Simple vs. Advanced Mode, Specialty Tagging & Model Teams
+## 10. Simple vs. Advanced Mode, Specialty Tagging & Model Teams
 
-- **Simple / Advanced Mode Toggle:** Use **`✦ Simple` / `⚙ Advanced`** in the top bar to switch between guided, mid-level-friendly workflows (default) and low-level engine knobs in **Compaction**, **Subdivision**, and **Training**.
-- **Specialty Tagging & `⚡ Probe`:** In **Model Hub**, each model card displays specialty pills (e.g., `Coding`, `General`, `Writing`, `Fast`, `MoE`). Click **`🏷 Tags`** to assign labels manually or **`⚡ Probe`** to measure real domain scores and `tok/s` automatically (`neural probe-label <id>`).
+- **Simple / Advanced Mode Toggle:** Use **`✦ Simple` / `⚙ Advanced`** in the top bar to switch between guided, streamlined workflows (default) and low-level engine knobs in **Compaction**, **Subdivision**, and **Training**.
+- **Specialty Tagging & `⚡ Probe`:** In **Model Hub**, each model card displays specialty pills (e.g., `Coding`, `General`, `Writing`, `Fast`, `MoE`). Click **`🏷 Tags`** to assign labels manually (`neural label <id>`) or **`⚡ Probe`** to measure real domain scores and `tok/s` automatically (`neural probe-label <id>`).
 - **Stitching General + Coding Models Behind the Router *(Pro / Ultimate)*:**
   1. Download `qwen25-coder-7b-q4`, `llama32-3b-q4`, and `nomic-embed-v15-q8`.
   2. Tag `Qwen2.5-Coder-7B` as `Coding,ToolUse,Reasoning` and `Llama-3.2-3B` as `General,Writing,Chat`, then click **`→ Router`** on both.
@@ -157,17 +184,17 @@ Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)*
   4. In **Auto** mode, coding prompts route to Qwen (`~78 tok/s`), writing/explanation prompts route to Llama-3.2-3B (`~182 tok/s`), and mixed prompts split into 2 optimally paired parallel branches combined by the Arbiter (`100%` single-domain routing accuracy at `~10 ms` plan latency in our tests).
 - **Visual Model Teams *(Pro / Ultimate)*:** Drag model cards and wire edges right on the **Graph Workbench** canvas to build repeatable 2-wave teams (e.g., `Qwen Coder → Llama Reviewer`, completed in `4.05 s` with automatic upstream context forwarding) and run them from the GUI or `neural dag --team <team-id>`.
 - **Low-VRAM Controls (`Free Idle VRAM`, `neural memory`, `neural fit`):**
-  - Click **`Free Idle VRAM`** in Studio (or run `neural memory --evict`) to unload idle pooled specialists immediately.
+  - Click **`Free Idle VRAM`** in Studio (or run `neural memory evict`) to unload idle pooled specialists immediately.
   - Run `neural memory` to inspect active VRAM/RAM pool slots and hit rates.
-  - Run `neural fit <model-id>` to inspect `HardwareFitAdvisor`'s recommended GPU layers, KV cache type, and MoE selective RAM offload (`exps=CPU`) plan before loading.
-- **Recommended Starter Setup (`✦ Starter Setup` / `neural setup`):** First-time launches automatically offer plain-English goals (**Fast Everyday Chat**, **Coding Helper**, **Best Quality for Your PC**, or **Dual-Model Team**) tailored to your detected GPU and RAM — no `Q4_K_M`/`GGUF` guesswork required. Re-open it anytime from **Model Hub → `✦ Starter Setup`**, `/setup`, or `neural setup`.
+  - Run `neural fit <model-id> [--apply]` to inspect recommended GPU layers, KV cache type, and MoE selective RAM offload before loading.
+- **Recommended Starter Setup (`✦ Starter Setup` / `neural setup`):** First-time launches automatically offer plain-English goals (**Fast Everyday Chat**, **Coding Helper**, **Best Quality for Your PC**, or **Dual-Model Team**) tailored to your detected GPU and RAM — no `.gguf` quantization guesswork required. Re-open it anytime from **Model Hub → `✦ Starter Setup`**, `/setup`, or `neural setup`.
 - **Build & Test Validation Loops (`Build & Test` / `neural verify` / `/verify`):** Switch the chat mode button to **`Build & Test`** (or run `neural verify --prompt "..." --file app.py`) to wrap code generation in an automatic **write → run tests → diagnose → fix** loop (UTF-8 without BOM, line-numbered error context, stuck-echo protection).
 - **Oversized Model Compression Payoff (Measured, RTX 4070 Ti `12 GiB` VRAM):** Compressing an oversized `14.62 GiB` `Qwen2.5-Coder-14B-Q8_0` model inside Neural Studio dropped decode spillover from `4.2 tok/s` to:
   - **`IQ4_XS` (`7.56 GiB`, `-48.3%`)**: **`42.6 tok/s` (`10.1×`)**, **`+0.003` held-out ΔPPL** (`3.601 → 3.604`).
   - **`IQ3_XS` (`5.94 GiB`, `-59.3%`)**: **`48.2 tok/s` (`11.5×`)**, `+0.132` held-out ΔPPL (`3.733`), fits `8–10 GiB` GPUs.
   - **`IQ2_XXS` (`4.02 GiB`, `-72.5%`)**: **`60.9 tok/s` (`14.5×`)**, `+0.923` held-out ΔPPL (`4.524`), fits `6–8 GiB` GPUs.
 - **Large 40B–80B Models on `12 GiB` VRAM + `64 GiB` RAM:** `Llama-3.3-Nemotron-Super-49B-IQ2_XXS` (`12.72 GiB`, `3.9 tok/s`, `6/6` PASS) and `Llama-3.3-70B-IQ2_XXS` (`17.79 GiB`, `2.7 tok/s`, `6/6` PASS) run cleanly in hybrid mode, while sparse MoE **`Qwen3-Next-80B-A3B-UD-IQ2_XXS`** (`24.41 GiB`, 512 experts / 10 active) hits **`10.4 tok/s` avg (`16.5 tok/s` peak, `5/6` PASS)** with GPU attention + CPU expert RAM offload.
-- **Laptop & Microsoft Surface Laptop Guidance:** Windows releases currently ship `win-x64` multi-ISA CPU (optional CUDA; no native `win-arm64` build yet). **`8 GiB` laptops:** `1B–3B` `Q4_K_M`. **`16 GiB` x64 / Intel Surface Laptop:** `3B–7B` `Q4_K_M` (stretch `14B` `IQ2_XXS`/`IQ3_XS`). **`32–64 GiB` x64 / Intel Surface Laptop:** `14B` `Q4_K_M`/`IQ4_XS` (and `80B-A3B` `IQ2_XXS` on `64 GiB`). **Snapdragon Surface Laptop 7 (ARM64 Copilot+ PC):** runs `win-x64` under Prism emulation (~2–3× slower, no Adreno GPU yet) — stick to `1B–3B` `Q4_K_M` until native `win-arm64` builds ship.
+- **Laptop & Microsoft Surface Laptop Guidance:** Windows releases currently ship `win-x64` (optional CUDA; no native `win-arm64` build yet). **`8 GiB` laptops:** `1B–3B` `Q4_K_M`. **`16 GiB` x64 / Intel Surface Laptop:** `3B–7B` `Q4_K_M` (stretch `14B` `IQ2_XXS`/`IQ3_XS`). **`32–64 GiB` x64 / Intel Surface Laptop:** `14B` `Q4_K_M`/`IQ4_XS` (and `80B-A3B` `IQ2_XXS` on `64 GiB`). **Snapdragon Surface Laptop 7 (ARM64 Copilot+ PC):** runs `win-x64` under Prism emulation (~2–3× slower, no Adreno GPU yet) — stick to `1B–3B` `Q4_K_M` until native `win-arm64` builds ship.
 
 ---
 

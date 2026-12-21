@@ -7,10 +7,10 @@
 
 LedgerStudio ("the Application") is developed by **HoneaDevWrx** as an on-device business management and financial recordkeeping application for Android and Windows 10/11, enabling small businesses to manage client and financial records without cloud subscription services.
 
-## 1. Zero Data Collection & Local SQLite Storage
+## 1. Zero Data Collection & Private On-Device Database
 
 LedgerStudio **does not collect, transmit, rent, or sell personal, commercial, financial, or usage data**.
-- Business profiles, client contact records, quotations, invoices, payment logs, client digital signatures, billable time entries, deductible expenses, and mileage records reside exclusively within an application-private local SQLite database on the user's device.
+- Business profiles, client contact records, quotations, invoices, payment logs, client digital signatures, billable time entries, deductible expenses, and mileage records reside exclusively within a private on-device database on the user's device.
 - LedgerStudio incorporates **no backend cloud servers**, **no third-party analytics SDKs**, **no crash telemetry**, and **no advertising trackers**.
 
 ## 2. Encrypted Vault Backups (`.lsvault`)
@@ -20,7 +20,7 @@ When exporting an `.lsvault` archive, the Application encrypts the local ledger 
 ## 3. Permissions & Storefront Licensing
 
 - **Local File Access & Share Sheet:** Accessed exclusively when the user initiates PDF export, CSV export, or `.lsvault` backup and restore operations.
-- **Storefront Upgrades:** Optional Pro Edition licensing is processed directly by the respective platform storefront provider (Google LLC or Microsoft Corporation) without external HoneaDevWrx servers, and cached locally via an integrity-verified entitlement marker for offline operation.
+- **Storefront Upgrades:** Optional Pro Edition licensing ($24.99 USD one-time) is processed directly by the respective platform storefront provider (Google LLC or Microsoft Corporation) without external HoneaDevWrx servers, and LedgerStudio saves your Pro purchase status locally on your device for offline operation.
 
 ## 4. Data Erasure
 

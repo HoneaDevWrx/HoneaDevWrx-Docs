@@ -87,21 +87,21 @@
         <a href="#install-source">8. Install Preview &amp; CMake Source</a>
         <a href="#build-diagnostics">9. Build Pipeline &amp; Diagnostics</a>
         <a href="#vscode-integration">10. VS Code &amp; CLI Reference</a>
-        <a href="#licensing-updates">11. Licensing &amp; Automatic Updates</a>
+        <a href="#licensing-updates">11. Pricing, Editions &amp; License Activation</a>
       </div>
     </section>
 
     <section class="section-card" id="getting-started">
       <h2>1. Projects, Subprojects &amp; Baseline Snapshots</h2>
       <p>
-        Download the latest Windows Online or Offline Installer (PackWrx <code>.exe</code>, hosted latest-only on Azure Blob Storage with <code>SHA256SUMS.txt</code>) or Linux GTK4 PackWrx Online or Offline Installer (<code>.run</code>) directly from <a href="https://www.honeadevwrx.com/downloads#cmakevis">www.honeadevwrx.com/downloads</a>. Installers support Per-User or Global (UAC / <code>pkexec</code>) installation, detect and replace existing installs cleanly, and schedule PackWrx-managed periodic SHA-256 updates, while Microsoft Store MSIX installations remain Store-managed.
+        Download the latest Windows Online or Offline Installer (<code>.exe</code>) or Linux Online or Offline Installer (<code>.run</code>) directly from <a href="https://www.honeadevwrx.com/downloads#cmakevis">www.honeadevwrx.com/downloads</a>. Installers support Per-User or Global (UAC / <code>pkexec</code>) installation, detect and replace existing installs cleanly, and schedule automatic integrity-verified updates, while Microsoft Store package installations remain Store-managed.
       </p>
       <ul>
         <li><strong>Clean Startup Canvas:</strong> CMakeVis launches to a clean blank workspace (<code>UntitledProject</code>, CMake 3.24, C++20 default) with in-memory system default presets, allowing immediate greenfield authoring or opening an existing repository without pre-populated template artifacts.</li>
         <li><strong>New Project:</strong> Select <strong>Project &rarr; New Project</strong> and choose a root directory; CMakeVis binds the workspace root without writing unsolicited starter files until you scaffold or export.</li>
         <li><strong>Open Folder:</strong> Select <strong>Project &rarr; Open Folder</strong> (or pass <code>--open &lt;path&gt;</code>) to asynchronously parse root and nested <code>add_subdirectory(...)</code> <code>CMakeLists.txt</code> files, <code>.cmake</code> modules, <code>CMakePresets.json</code> / <code>CMakeUserPresets.json</code> (including <code>&quot;include&quot;</code> chains), <code>vcpkg.json</code> / <code>vcpkg-configuration.json</code> + local port overlays, <code>conanfile.txt</code> / <code>conanfile.py</code>, and any existing <code>CMakeCache.txt</code> or CMake File-API reply.</li>
         <li><strong>Subprojects &amp; Path Localization:</strong> Click <strong>+ Subproject</strong> in the <strong>Project</strong> ribbon or under <strong>Explorer</strong> to register a relative subdirectory (such as <code>libs/core_math</code> or <code>apps/studio_gui</code>). File pickers and unassigned local source scanners automatically filter and display paths relative to that subproject while rebasing paths accurately during export.</li>
-        <li><strong>Baseline Snapshots:</strong> When loading an existing repository from disk, CMakeVis records a per-target baseline snapshot (<code>CaptureBaseline</code>) so you can later inspect diffs or revert individual targets cleanly.</li>
+        <li><strong>Baseline Snapshots:</strong> When loading an existing repository from disk, CMakeVis records a per-target baseline snapshot so you can later inspect diffs or revert individual targets cleanly.</li>
         <li><strong>Local Workstation Preferences:</strong> Recent workspace history and custom executable overrides (<code>cmake</code>, <code>ninja</code>, <code>vcpkg</code>, and VS Code CLI paths) persist locally in <code>%LocalAppData%\CMakeVis\settings.json</code> on Windows and <code>~/.local/share/CMakeVis/settings.json</code> on Linux.</li>
       </ul>
     </section>
@@ -150,7 +150,7 @@
         <li><strong>Hand Pan &amp; Always-On Gestures:</strong> Switch to <strong>Hand Pan</strong> for left-drag panning, or stay in <strong>Pointer</strong> mode and use <strong>middle-mouse drag</strong> anywhere, <strong>mouse wheel zoom</strong> (0.08&times;&ndash;3.0&times; centered on cursor), two-finger pinch/pan, or the floating bottom-right navigation HUD (<code>-</code>, zoom %, <code>+</code>, <code>Fit</code>, center-selected).</li>
         <li><strong>Connect Targets &amp; Cycle Validation:</strong> Dragging between targets previews a green valid wire or a red invalid wire with an inline message whenever a link would create a self-reference, link from an imported target, link to an executable, duplicate an existing edge, or introduce a circular dependency (verified via breadth-first reachability).</li>
         <li><strong><code>+ Package / Ext</code> Modal:</strong> Clicking <strong>+ Package / Ext</strong> on the graph toolbar opens the four-tab <strong>Add Package / External Library</strong> modal (<code>vcpkg</code>, <code>Conan</code>, <code>ExternalProject</code>, <code>FetchContent</code>) featuring <code>Quick Pick Popular Package...</code> catalog auto-fill for package names, <code>find_package</code> / Conan references, and imported <code>::</code> targets.</li>
-        <li><strong>Subgraph Filtering &amp; Layouts:</strong> Use <code>Search / dim...</code> to highlight matching names, pick a subproject filter, choose a preset view filter (<code>All Nodes</code>, <code>Selected + Direct</code>, <code>Selected + Tree</code>, <code>Exes + Connected</code>, <code>Project Only</code>), or open <strong>Filter Targets...</strong> (<code>GraphFilterModal</code>) to isolate seed targets with transitive, upstream, and imported traversal toggles. Enable <strong>Tree Glow</strong> for directional highlighting without cross-highlighting unrelated consumers of shared leaf packages. Switch layouts between <strong>Layered Flow</strong> and <strong>Subproject Clusters</strong>.</li>
+        <li><strong>Subgraph Filtering &amp; Layouts:</strong> Use <code>Search / dim...</code> to highlight matching names, pick a subproject filter, choose a preset view filter (<code>All Nodes</code>, <code>Selected + Direct</code>, <code>Selected + Tree</code>, <code>Exes + Connected</code>, <code>Project Only</code>), or open <strong>Filter Targets...</strong> to isolate seed targets with transitive, upstream, and imported traversal toggles. Enable <strong>Tree Glow</strong> for directional highlighting without cross-highlighting unrelated consumers of shared leaf packages. Switch layouts between <strong>Layered Flow</strong> and <strong>Subproject Clusters</strong>.</li>
         <li><strong>Background <code>OBJECT</code> Libraries &amp; File-API Hygiene:</strong> <code>OBJECT</code> libraries stay off the main graph canvas in a dedicated background collection (<strong>Object Libs</strong> / <strong>Explorer &rarr; Object Libraries &rarr; Manage</strong>) to prevent edge clutter, while File-API enrichment automatically filters internal CMake/Qt targets such as <code>ZERO_CHECK</code>, <code>ALL_BUILD</code>, <code>*_autogen</code>, and <code>_deps/</code> artifacts.</li>
       </ul>
 
@@ -270,16 +270,50 @@
         CMakeVis discovers the local Visual Studio Code CLI (<code>code</code> / <code>code.cmd</code>) across five entry points: the top <strong>Project &rarr; Open in VS Code</strong> button, per-subproject <strong>VS Code</strong> buttons in Left Explorer, <strong>VS Code</strong> / <strong>Folder in Code</strong> / per-file <strong>Code</strong> buttons in Target Information, <strong>Open in VS Code</strong> in the CMake Source editor, and per-diagnostic <strong>VS Code</strong> actions in the Diagnostics drawer (jumping directly via <code>code -g &lt;file&gt;:&lt;line&gt;</code>).
       </p>
       <p>
-        CMakeVis also ships a companion Visual Studio Code extension and command-line flags (<code>--open &lt;path&gt;</code>, <code>--preset &lt;name&gt;</code>, <code>--self-test</code>, and <code>--self-test --screenshot &lt;png&gt;</code> for exporting a 1400&times;900 dependency graph snapshot). See the <a href="vscode-extension.html">CMakeVis Companion VS Code Extension Documentation &rarr;</a>
+        CMakeVis also ships a companion Visual Studio Code extension and command-line flags (<code>--open &lt;path&gt;</code> and <code>--preset &lt;name&gt;</code>) for launching directly into a repository and configure preset. See the <a href="vscode-extension.html">CMakeVis Companion VS Code Extension Documentation &rarr;</a>
       </p>
     </section>
 
     <section class="section-card" id="licensing-updates">
-      <h2>11. Licensing, Pro Management &amp; Automatic Updates</h2>
+      <h2>11. Pricing, Editions, License Activation &amp; Automatic Updates</h2>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Edition</th>
+            <th>Pricing</th>
+            <th>What&rsquo;s Included</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Basic</th>
+            <td><strong>Free forever</strong></td>
+            <td>Read-only visual inspection of dependency graphs, File-API replies, presets, flags, packages, and install layouts; PNG dependency graph export; free VS Code extension.</td>
+          </tr>
+          <tr>
+            <th>Pro</th>
+            <td><strong>$7.99/mo</strong> or <strong>$79/yr</strong></td>
+            <td>Full visual authoring, surgical/hierarchical export, Presets &amp; dual <code>vcpkg</code>/Conan studio, live configure/build/install pipeline, up to <strong>3 personal machines</strong> (Windows &amp; Linux), and <strong>30-day offline grace</strong>.</td>
+          </tr>
+          <tr>
+            <th>Commercial</th>
+            <td><strong>$12.99/seat/mo</strong> or <strong>$129/seat/yr</strong></td>
+            <td>Everything in Pro plus organizational rights, <strong>3 activations per seat</strong>, transferable company seats, B2B invoices, and <strong>Priority Support</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Activating Your License Key</h3>
+      <ol>
+        <li>Purchase a Pro or Commercial plan at <a href="https://www.honeadevwrx.com/pricing?category=dev-tools">www.honeadevwrx.com/pricing</a> to receive your <code>CMV-...</code> license key.</li>
+        <li>Inside CMakeVis, open <strong>Help &rarr; License &amp; Support...</strong> (you can also use <strong>Report Bug / Request Feature</strong> directly from this dialog).</li>
+        <li>Paste your <code>CMV-...</code> license key and click <strong>Activate</strong>. Once activated, CMakeVis displays your active edition status cleanly with a <strong>Switch / Replace License Key</strong> toggle for replacement keys.</li>
+      </ol>
+
       <ul>
-        <li><strong>Pro &amp; Commercial License Panel:</strong> Once <strong>CMakeVis Pro</strong> or <strong>CMakeVis Commercial</strong> is activated, the License modal shows your active tier status and offline renewal date cleanly without lower-tier upgrade prompts. Pro ($7.99/mo or $79/yr) covers up to 3 personal machines (Windows &amp; Linux) for personal, educational, open-source, or micro-indie (&lt; 5 developers and &lt; $1M ARR) use; Commercial ($12.99/seat/mo or $129/seat/yr) covers companies and organizations with transferable seats (3 activations per seat) and <strong>Priority Support</strong>. Key entry is collapsed neatly behind a <strong>Switch / Replace License Key</strong> toggle.</li>
-        <li><strong>Self-Service Billing, Devices &amp; Key Rotation:</strong> Manage payment methods, B2B VAT/Tax ID PDF invoices (Purchase Orders &amp; Net-terms via <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a>), activated machines, or email-verified license key rotation (with optional deactivate-all-machines) at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>. On Commercial accounts, shared <code>CMV-...</code> keys and encrypted offline desktop tokens are blocked from portal access &mdash; billing-owner 6-digit email verification is required, and reducing seat counts automatically trims the oldest-seen excess machine activations.</li>
-        <li><strong>Managed Periodic Updates (Windows &amp; Linux Direct Installs):</strong> PackWrx installer builds (Windows <code>.exe</code> and Linux <code>.run</code>) register a local PackWrx update scheduler (<code>uninstall.exe --check-updates</code> / <code>uninstall --check-updates</code>) that checks periodically for newer releases with SHA-256 verification, and <strong>Help &rarr; Check for Updates...</strong> (or the <strong>About</strong> modal) launches the PackWrx updater cleanly without interrupting active builds. Microsoft Store MSIX installs remain managed by the Microsoft Store.</li>
+        <li><strong>30-Day Offline Grace:</strong> Activated Pro and Commercial licenses work offline for up to <strong>30 days</strong> between automatic background refreshes while online.</li>
+        <li><strong>Self-Service Billing, Devices &amp; Key Management:</strong> Manage payment methods, B2B VAT/Tax ID PDF invoices (Purchase Orders &amp; Net-terms via <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a>), activated machines, and replacement keys (with optional deactivate-all-machines) at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>. On Commercial accounts, billing-owner email verification is required to access the portal (shared team keys and offline license files cannot sign into <code>/manage</code>), and reducing seat counts automatically trims the oldest-seen excess machine activations.</li>
+        <li><strong>Automatic Updates (Windows &amp; Linux Direct Installs):</strong> Direct installer builds (Windows <code>.exe</code> and Linux <code>.run</code>) check periodically for newer releases with automatic integrity-verified updates, and <strong>Help &rarr; Check for Updates...</strong> (or the <strong>About</strong> modal) launches the updater without interrupting active builds. Microsoft Store package installs remain managed by the Microsoft Store.</li>
       </ul>
 
       <div class="link-strip">

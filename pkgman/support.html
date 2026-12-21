@@ -87,9 +87,9 @@ cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=./vcpkg-toolchain.cmake
 cmake --list-presets
 cmake -S . --preset pkgman-vcpkg-default</code></pre>
 
-      <h2>Linux Runtime Dependencies &amp; Managed Updates</h2>
+      <h2>Linux Runtime Dependencies &amp; Automatic Updates</h2>
       <p>
-        Both the PackWrx Online and Offline <code>.run</code> Linux installers check for GTK 4 (<code>libgtk-4-1</code> on Debian/Ubuntu or <code>gtk4</code> on Fedora/RHEL) and Fontconfig during pre-flight. Direct Windows and Linux PackWrx installs register PackWrx-managed periodic SHA-256 update checks and can also open the PackWrx updater via the top-bar <strong>Check Updates</strong> button (Microsoft Store MSIX builds are updated automatically by Microsoft Store).
+        Both the Online and Offline <code>.run</code> Linux installers check for required Linux desktop libraries and font support during pre-flight. Direct Windows and Linux installs schedule automatic integrity-verified update checks and can also open the updater via the top-bar <strong>Check Updates</strong> button (Microsoft Store package builds are updated automatically by Microsoft Store).
       </p>
 
       <h2>CLI Reference &amp; Environment Overrides</h2>
@@ -106,12 +106,8 @@ cmake -S . --preset pkgman-vcpkg-default</code></pre>
             <td>Launches PkgMan in safe demo mode using an in-memory catalog and simulated command runner.</td>
           </tr>
           <tr>
-            <th><code>--smoke-test</code></th>
-            <td>Initializes the desktop shell for automated launch verification and exits with diagnostic log output.</td>
-          </tr>
-          <tr>
             <th><code>PKGMAN_APPDATA_DIR</code></th>
-            <td>Overrides the local SQLite database and diagnostic log directory (useful for isolated profiles).</td>
+            <td>Overrides the local database and diagnostic log directory (useful for isolated profiles).</td>
           </tr>
         </tbody>
       </table>

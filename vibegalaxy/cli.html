@@ -56,7 +56,8 @@
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">Download / Install CLI</a>
-          <a class="btn btn-outline" href="#install">PackWrx Installers &amp; Microsoft Store</a>
+          <a class="btn btn-outline" href="#install">Installers &amp; Microsoft Store</a>
+          <a class="btn btn-outline" href="#shortcuts">Keyboard Shortcuts</a>
           <a class="btn btn-outline" href="#commands">Slash &amp; CLI Commands</a>
           <a class="btn btn-outline" href="#licensing">Shared GUI + CLI Licensing</a>
           <a class="btn btn-outline" href="index.html">Studio GUI Guide</a>
@@ -73,27 +74,28 @@
     <section class="section-card" id="overview">
       <h2>Overview &amp; Feature Parity</h2>
       <p>
-        VibeGalaxy CLI ships in VibeGalaxy signature terminal colors, renders its stylized brand logo on launch, and maintains full orchestration parity with the VibeGalaxy desktop GUI (without 2D sprite graphics): isolated Git worktrees, ACP v2 &amp; v1 engines, authenticated local <code>VibeGalaxy.McpHost</code> stdio/named-pipe bus, speaker-tagged developer responses, policy blockers, OS alerts, Interactive Demo Mode (<code>--demo</code>), and runnable demo launching. One <code>VGX-...</code> license unlocks both Studio GUI and Interactive CLI.
+        VibeGalaxy CLI ships in VibeGalaxy signature terminal colors, renders its stylized brand logo on launch, and maintains full orchestration parity with the VibeGalaxy desktop GUI (without 2D sprite graphics): isolated Git worktrees, ACP v2 &amp; v1 engines, a private local team coordination bus, speaker-tagged developer responses, policy blockers, OS alerts, Interactive Demo Mode (<code>--demo</code>), and runnable demo launching. One <code>VGX-...</code> license unlocks both Studio GUI and Interactive CLI.
       </p>
 
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-cli-ceremony.png" alt="VibeGalaxy CLI ceremony studio showing ASCII logo, sprint status header, and slash command autocomplete" />
-        <figcaption>Ceremony Studio &amp; Slash Commands (<code>vibeglxy --demo</code>) — Interactive 24-bit ANSI terminal workspace with Scrum updates and live <code>/</code> command completion.</figcaption>
+        <figcaption>Ceremony Studio &amp; Slash Commands (<code>vibeglxy --demo</code>) &mdash; Interactive terminal workspace with Scrum updates and live <code>/</code> command completion.</figcaption>
       </figure>
       <div class="doc-toc">
         <a href="#install">1. Packaging &amp; Installation</a>
         <a href="#tui">2. Copilot-Style TUI Modes &amp; Tabs</a>
-        <a href="#commands">3. Slash &amp; Subcommands</a>
-        <a href="#demos">4. Runnable Demos &amp; Virtual PRs</a>
-        <a href="#notifications">5. OS Notifications &amp; Data Paths</a>
-        <a href="#licensing">6. One License Unlocks GUI &amp; CLI</a>
+        <a href="#shortcuts">3. Keyboard Shortcuts</a>
+        <a href="#commands">4. Slash &amp; Subcommands</a>
+        <a href="#demos">5. Runnable Demos &amp; Virtual PRs</a>
+        <a href="#notifications">6. OS Notifications &amp; Data Paths</a>
+        <a href="#licensing">7. One License Unlocks GUI &amp; CLI</a>
       </div>
     </section>
 
     <section class="section-card" id="install">
       <h2>1. Packaging &amp; Installation Channels</h2>
       <p>
-        VibeGalaxy CLI is packaged independently from the GUI application so you can install either app alone or run both side by side with zero binary conflicts.
+        VibeGalaxy CLI is packaged independently from the GUI application so you can install either app alone or run both side by side with zero conflicts.
       </p>
       <table class="meta-table">
         <thead>
@@ -106,18 +108,18 @@
         <tbody>
           <tr>
             <th>Windows &mdash; Microsoft Store</th>
-            <td><strong>VibeGalaxy CLI</strong> (<code>MSIX</code>)</td>
-            <td>Registers console AppExecutionAliases (<code>vibeglxy.exe</code> and <code>vibegalaxy.exe</code>) in Windows Terminal / PowerShell / CMD. Updates remain Store-managed. Shares <code>%USERPROFILE%\.vibegalaxy</code> with GUI Store builds.</td>
+            <td><strong>VibeGalaxy CLI</strong> (Microsoft Store package)</td>
+            <td>Makes <code>vibeglxy</code> and <code>vibegalaxy</code> immediately available in Windows Terminal, PowerShell, and CMD. Updates remain Store-managed. Shares <code>%USERPROFILE%\.vibegalaxy</code> with GUI Store builds.</td>
           </tr>
           <tr>
             <th>Windows &mdash; Direct Online &amp; Offline Installers</th>
-            <td><code>VibeGalaxy-CLI-Online-Setup-&lt;ver&gt;-win-x64.exe</code><br /><code>VibeGalaxy-CLI-Setup-&lt;ver&gt;-win-x64.exe</code></td>
-            <td>Built with PackWrx (Per-User or Global UAC scope, existing-install replacement) and hosted latest-only with <code>SHA256SUMS.txt</code> at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">www.honeadevwrx.com/downloads</a>. PackWrx schedules periodic checks and <code>vibeglxy update</code> delegates cleanly to <code>packwrx-updater.exe</code>. Data defaults to <code>%LOCALAPPDATA%\VibeGalaxy</code>.</td>
+            <td><code>VibeGalaxy-CLI-Online-Setup-&lt;version&gt;-win-x64.exe</code><br /><code>VibeGalaxy-CLI-Setup-&lt;version&gt;-win-x64.exe</code></td>
+            <td>Per-User or All-Users installer with clean existing-install replacement, hosted at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy-cli">www.honeadevwrx.com/downloads</a>. Includes scheduled update checks and <code>vibeglxy update</code>. Data defaults to <code>%LOCALAPPDATA%\VibeGalaxy</code>.</td>
           </tr>
           <tr>
-            <th>Linux Standalone (PackWrx Online &amp; Offline <code>.run</code>)</th>
-            <td><code>chmod +x vibegalaxy-cli-online-installer-&lt;ver&gt;-linux-x64.run &amp;&amp; ./vibegalaxy-cli-online-installer-&lt;ver&gt;-linux-x64.run</code><br /><code>vibegalaxy-cli-installer-&lt;ver&gt;-linux-x64.run</code></td>
-            <td>Zero GTK4 dependencies (headless server friendly, Per-User or Global <code>/opt</code> + <code>pkexec</code>/<code>sudo</code>). PackWrx registers <code>vibeglxy</code> &amp; <code>vibegalaxy</code> commands cleanly alongside GUI <code>vibegalaxy-gui</code> and manages periodic SHA-256 updates via <code>packwrx-updater</code>. Data: <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>).</td>
+            <th>Linux Standalone (Online &amp; Offline <code>.run</code>)</th>
+            <td><code>chmod +x vibegalaxy-cli-online-installer-&lt;version&gt;-linux-x64.run &amp;&amp; ./vibegalaxy-cli-online-installer-&lt;version&gt;-linux-x64.run</code><br /><code>vibegalaxy-cli-installer-&lt;version&gt;-linux-x64.run</code></td>
+            <td><strong>No graphical desktop required &mdash; ideal for SSH and headless servers.</strong> Supports Per-User or Global <code>/opt</code> install, registers <code>vibeglxy</code> &amp; <code>vibegalaxy</code> commands cleanly alongside <code>vibegalaxy-gui</code>, and manages updates via <code>vibeglxy update</code>. Data: <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>).</td>
           </tr>
         </tbody>
       </table>
@@ -135,7 +137,7 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-cli-engines.png" alt="VibeGalaxy CLI AI Engines tab showing connected agents and model roster" />
-        <figcaption>AI CLI Engines &amp; Models Tab (<code>Alt+3</code>) — Inspect detected CLI providers, verify authentication status, probe quotas, and select active models.</figcaption>
+        <figcaption>AI CLI Engines &amp; Models Tab (<code>Alt+3</code> / <code>F3</code>) &mdash; Inspect detected CLI providers, verify authentication status, probe quotas, and select active models.</figcaption>
       </figure>
       <ul>
         <li><strong>Stylized Startup Branding:</strong> Prints the VibeGalaxy emblem and stylized header on startup (also available standalone via <code>vibeglxy logo</code> or <code>/logo</code>).</li>
@@ -145,8 +147,31 @@
       </ul>
     </section>
 
+    <section class="section-card" id="shortcuts">
+      <h2>3. Keyboard Shortcuts</h2>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>Shortcut</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Shift+Tab</code></td><td>Cycle ceremony modes (<strong>Planning</strong> &rarr; <strong>Standup</strong> &rarr; <strong>Review</strong> &rarr; <strong>Check-In</strong>)</td></tr>
+          <tr><td><code>Alt+1</code>&ndash;<code>Alt+6</code> or <code>F1</code>&ndash;<code>F6</code></td><td>Switch workspace tabs directly (<strong>Ceremony</strong>, <strong>Team</strong>, <strong>Engines</strong>, <strong>Epics</strong>, <strong>PRs &amp; Demos</strong>, <strong>Board</strong>)</td></tr>
+          <tr><td><code>Tab</code> (empty composer)</td><td>Cycle to the next workspace tab</td></tr>
+          <tr><td><code>/</code> (in composer)</td><td>Open floating slash-command autocomplete picker (<code>Up</code>/<code>Down</code>, <code>Tab</code> or <code>Enter</code>)</td></tr>
+          <tr><td><code>@</code> (in composer, Ceremony tab)</td><td>Open teammate mention autocomplete picker (<code>Tab</code> or <code>Enter</code> inserts handle)</td></tr>
+          <tr><td><code>b</code> (empty composer, blockers pending)</td><td>Open the Blocker Resolver modal from any tab</td></tr>
+          <tr><td><code>PageUp</code> / <code>PageDown</code></td><td>Scroll the ceremony transcript or active tab list</td></tr>
+          <tr><td><code>Ctrl+N</code> / <code>Ctrl+L</code></td><td>Mark notifications read / clear composer and reset scroll</td></tr>
+          <tr><td><code>Esc</code></td><td>Clear composer (press twice quickly to cancel an active turn)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section class="section-card" id="commands">
-      <h2>3. Interactive Slash Commands &amp; Subcommands</h2>
+      <h2>4. Interactive Slash Commands &amp; Subcommands</h2>
       <p>
         VibeGalaxy CLI supports both interactive slash commands (type <code>/</code> to filter live autocomplete) and direct scriptable subcommands from your shell:
       </p>
@@ -177,26 +202,26 @@
           <tr>
             <th>Epics, PRs &amp; Sprint</th>
             <td><code>/epics</code>, <code>/epic add|edit|assign|delete</code>, <code>/story edit</code>, <code>/prs</code>, <code>/pr diff|accept|remediate|demo|push</code>, <code>/sprint start|pause|end-early|cancel|next|status</code>, <code>/wakeup</code>, <code>/reassign</code></td>
-            <td><code>vibeglxy epics list</code><br /><code>vibeglxy epics add &lt;title&gt;</code><br /><code>vibeglxy prs list</code><br /><code>vibeglxy status</code> · <code>vibeglxy history</code></td>
+            <td><code>vibeglxy epics list</code><br /><code>vibeglxy epics add &lt;title&gt;</code><br /><code>vibeglxy prs list</code><br /><code>vibeglxy status</code> &middot; <code>vibeglxy history</code></td>
           </tr>
           <tr>
             <th>Blockers, Demos, Updates &amp; Licensing</th>
             <td><code>/blockers [approve-all]</code>, <code>/blocker approve|allow|deny</code>, <code>/unblock</code>, <code>/demo [list|run &lt;#&gt;]</code>, <code>/demo-mode &lt;on|off|reset&gt;</code>, <code>/settings</code>, <code>/update [check|install]</code>, <code>/license [activate|refresh|deactivate|upgrade|portal]</code></td>
-            <td><code>vibeglxy blockers list</code><br /><code>vibeglxy demos list</code> · <code>vibeglxy demo run &lt;#&gt;</code><br /><code>vibeglxy update [check|install]</code><br /><code>vibeglxy settings</code> · <code>vibeglxy license status|activate|refresh|deactivate</code></td>
+            <td><code>vibeglxy blockers list</code><br /><code>vibeglxy demos list</code> &middot; <code>vibeglxy demo run &lt;#&gt;</code><br /><code>vibeglxy update [check|install]</code><br /><code>vibeglxy settings</code> &middot; <code>vibeglxy license status|activate &lt;license-key-or-file&gt;|refresh|deactivate</code></td>
           </tr>
         </tbody>
       </table>
     </section>
 
     <section class="section-card" id="demos">
-      <h2>4. Direct Validation Demos &amp; Virtual PR Review</h2>
+      <h2>5. Direct Validation Demos &amp; Virtual PR Review</h2>
       <p>
         Rather than printing manual steps for you to look up yourself, VibeGalaxy CLI discovers and runs validation demos directly from your sprint staging or target checkout:
       </p>
 
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-cli-prs.png" alt="VibeGalaxy CLI Virtual PRs and Runnable Validation Demos tab" />
-        <figcaption>Virtual PR Diffs &amp; Runnable Validation Demos (<code>Alt+5</code> / <code>/prs</code>) — Inspect peer-approved Git worktree branches and run pre-merge demos with <code>[d]</code> or <code>/demo</code>.</figcaption>
+        <figcaption>Virtual PR Diffs &amp; Runnable Validation Demos (<code>Alt+5</code> / <code>F5</code> / <code>/prs</code>) &mdash; Inspect peer-approved Git worktree branches and run pre-merge demos with <code>[d]</code> or <code>/demo</code>.</figcaption>
       </figure>
       <ul>
         <li>Type <code>/demo</code> (or run <code>vibeglxy demos list</code>) to display available runnable validation demos detected for pending Virtual PRs or your repository layout.</li>
@@ -205,26 +230,26 @@
     </section>
 
     <section class="section-card" id="notifications">
-      <h2>5. OS Notifications &amp; Local Workspace Layout</h2>
+      <h2>6. OS Notifications &amp; Local Workspace Layout</h2>
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-cli-board.png" alt="VibeGalaxy CLI Sprint Board and System Notifications tab" />
-        <figcaption>Sprint Board, Worktrees &amp; System Notifications (<code>Alt+6</code> / <code>/board</code>) — Track sprint stories, blockers, and OS alerts while running alongside the desktop GUI.</figcaption>
+        <figcaption>Sprint Board, Worktrees &amp; System Notifications (<code>Alt+6</code> / <code>F6</code> / <code>/board</code>) &mdash; Track sprint stories, blockers, and OS alerts while running alongside the desktop GUI.</figcaption>
       </figure>
       <ul>
         <li><strong>Real System Notifications:</strong> Both VibeGalaxy Studio GUI and VibeGalaxy CLI dispatch native desktop notifications (Windows toast/balloon and Linux <code>notify-send</code> when available) when a policy blocker needs your decision, a sprint ends early, or sprint review is ready. Notifications also appear inside the in-TUI <strong>Board &amp; Notifications</strong> tab (<code>/board</code>).</li>
-        <li><strong>Shared Data Directory:</strong> MSIX Microsoft Store packages of both GUI and CLI use <code>%USERPROFILE%\.vibegalaxy</code>; direct Windows PackWrx installs use <code>%LOCALAPPDATA%\VibeGalaxy</code>; Linux builds use <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>). When GUI and CLI resolve the same data directory, they operate on the same <code>vibegalaxy.db</code> SQLite database and encrypted offline license file.</li>
+        <li><strong>Shared Data Directory:</strong> Microsoft Store packages of both GUI and CLI use <code>%USERPROFILE%\.vibegalaxy</code>; direct Windows installs use <code>%LOCALAPPDATA%\VibeGalaxy</code>; Linux builds use <code>$XDG_DATA_HOME/vibegalaxy</code> (mode <code>0700</code>). When GUI and CLI resolve the same data directory, they operate on the exact same workspace database and local license file.</li>
       </ul>
     </section>
 
     <section class="section-card" id="licensing">
-      <h2>6. One License Key Unlocks Both Studio GUI and CLI</h2>
+      <h2>7. One License Key Unlocks Both Studio GUI and CLI</h2>
       <p>
         VibeGalaxy licensing covers <strong>both applications together</strong> &mdash; there is no separate SKU or extra fee for VibeGalaxy CLI:
       </p>
       <ul>
-        <li><strong>Single Activation Across GUI + CLI:</strong> Activate your <code>VGX-...</code> key once in either the Studio GUI (<strong>Settings &rarr; License &amp; Plan</strong>) or the CLI (<code>vibeglxy license activate VGX-...</code> or <code>/license activate VGX-...</code>). Both apps share the same machine entitlement, tier limits (BASIC, PRO, Ultra, Commercial), and encrypted offline license (valid offline for up to <strong>30 days</strong>).</li>
+        <li><strong>Single Activation Across GUI + CLI:</strong> Activate your <code>VGX-...</code> key once in either the Studio GUI (<strong>Settings &rarr; License &amp; Plan</strong>) or the CLI (<code>vibeglxy license activate &lt;license-key-or-file&gt;</code> or <code>/license activate &lt;license-key-or-file&gt;</code>). Both apps share the same machine entitlement, tier limits (BASIC, PRO, Ultra, Commercial), and offline operation for up to <strong>30 days</strong>.</li>
         <li><strong>Same Feature &amp; Quota Governance:</strong> Your tier controls simultaneous active engines (1 active engine between sprints on BASIC; all connected engines on PRO+), team size clamping (4 active members including Scrum Master on BASIC), custom sprint cadences, manual model pins, and external integrations consistently across both interfaces.</li>
-        <li><strong>Zero Telemetry &amp; Local Privacy:</strong> Both GUI and CLI communicate only with user-configured third-party AI CLIs and <code>https://www.honeadevwrx.com/api</code> for optional subscription activation/lease refreshes.</li>
+        <li><strong>Zero Telemetry &amp; Local Privacy:</strong> Both GUI and CLI communicate only with user-configured third-party AI CLIs and <code>https://www.honeadevwrx.com/api</code> for optional subscription activation and license refreshes.</li>
       </ul>
 
       <div class="link-strip">

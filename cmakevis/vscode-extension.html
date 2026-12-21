@@ -55,7 +55,7 @@
           Launch CMake repositories and subprojects directly from the VS Code Explorer, Editor Title bars, or Status Bar with automatic <code>ms-vscode.cmake-tools</code> configure preset handoff and workspace change monitoring.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#install">Installation &amp; Packaging</a>
+          <a class="btn btn-primary" href="#install">Installation</a>
           <a class="btn btn-outline" href="#commands">Commands &amp; Settings</a>
         </div>
       </div>
@@ -70,7 +70,7 @@
       <h2>Contents</h2>
       <div class="doc-toc">
         <a href="#features">1. Extension Capabilities</a>
-        <a href="#install">2. Installation &amp; Packaging (.vsix)</a>
+        <a href="#install">2. Installation (.vsix)</a>
         <a href="#commands">3. Command Palette Reference</a>
         <a href="#settings">4. Configuration Settings</a>
         <a href="#bidirectional">5. Bi-Directional CMake Tools Sync</a>
@@ -90,24 +90,24 @@
     </section>
 
     <section class="section-card" id="install">
-      <h2>2. Installation, Packaging &amp; Executable Discovery</h2>
-      <h3>Option A: Package &amp; Install Locally (<code>.vsix</code>)</h3>
-      <p>From the <code>vscode-extension/</code> directory of the CMakeVis distribution:</p>
-      <pre><code>cd vscode-extension
-npx @vscode/vsce package
-code --install-extension cmakevis-vscode-0.1.0.vsix</code></pre>
-      <p>Alternatively, install through the Visual Studio Code interface: <strong>Extensions (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) &rarr; <code>...</code> &rarr; Install from VSIX...</strong></p>
-
-      <h3>Option B: Run in Extension Development Host (<kbd>F5</kbd>)</h3>
+      <h2>2. Installation &amp; Executable Discovery</h2>
       <p>
-        Open the CMakeVis workspace in Visual Studio Code, select <strong>CMakeVis VS Code Extension: Launch Extension Host</strong> in <strong>Run and Debug</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), and press <kbd>F5</kbd>.
+        The companion <code>cmakevis-vscode.vsix</code> extension is free and included with your CMakeVis installation folder, or available for download from <a href="https://www.honeadevwrx.com/downloads#cmakevis">www.honeadevwrx.com/downloads#cmakevis</a>.
       </p>
+      <h3>Option A: Install from the VS Code Interface</h3>
+      <ol>
+        <li>Open Visual Studio Code and open the <strong>Extensions</strong> panel (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>).</li>
+        <li>Click the <strong><code>...</code></strong> (Views and More Actions) menu and choose <strong>Install from VSIX...</strong>.</li>
+        <li>Select <code>cmakevis-vscode.vsix</code> from your CMakeVis installation directory or downloads folder.</li>
+      </ol>
+
+      <h3>Option B: Install via Command Line</h3>
+      <pre><code>code --install-extension cmakevis-vscode.vsix</code></pre>
 
       <h3>Executable Discovery Order</h3>
       <ol>
         <li>User setting <code>cmakevis.executablePath</code> (when non-empty and pointing to a valid executable on disk).</li>
-        <li>Workspace or sibling build output directories (<code>src/CMakeVis/bin/Release/.../CMakeVis.exe</code> on Windows, <code>src/CMakeVis.Linux/bin/.../CMakeVis.Linux</code> on Linux).</li>
-        <li>System <code>PATH</code> and standard installation directories (<code>%LocalAppData%\Programs\CMakeVis\CMakeVis.exe</code>, <code>%ProgramFiles%\CMakeVis\CMakeVis.exe</code>, <code>/usr/bin/cmakevis</code>).</li>
+        <li>System <code>PATH</code> and standard installation directories (<code>%LocalAppData%\Programs\CMakeVis\CMakeVis.exe</code>, <code>%ProgramFiles%\CMakeVis\CMakeVis.exe</code>, <code>/opt/cmakevis</code>, <code>/usr/bin/cmakevis</code>).</li>
       </ol>
       <p>
         If the CMakeVis binary cannot be resolved automatically on initial invocation, the extension prompts with a native file selector and persists the selected path to global <code>cmakevis.executablePath</code>.
@@ -212,14 +212,6 @@ code --install-extension cmakevis-vscode-0.1.0.vsix</code></pre>
           <tr>
             <td><code>--preset &lt;name&gt;</code></td>
             <td>Activates the designated configure preset immediately after loading the workspace.</td>
-          </tr>
-          <tr>
-            <td><code>--self-test</code></td>
-            <td>Executes an automated headless verification cycle across all six workspace tabs and exits.</td>
-          </tr>
-          <tr>
-            <td><code>--self-test --screenshot &lt;png&gt;</code></td>
-            <td>Pairs with <code>--self-test</code> to export a rendered 1400&times;900 PNG snapshot of the dependency graph canvas before exiting.</td>
           </tr>
         </tbody>
       </table>

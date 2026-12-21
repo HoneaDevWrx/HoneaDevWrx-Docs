@@ -51,7 +51,7 @@
       <span class="badge">Software Development Tools &bull; CMakeVis &bull; Effective December 16, 2026</span>
       <h1>Privacy Policy for CMakeVis &amp; VS Code Extension</h1>
       <p>
-        This Privacy Policy sets forth how <strong>HoneaDevWrx</strong> handles data within the <strong>CMakeVis</strong> desktop application (Windows and Linux), the companion <strong>CMakeVis Visual Studio Code Extension</strong>, and optional paid Pro licensing services.
+        This Privacy Policy sets forth how <strong>HoneaDevWrx</strong> handles data within the <strong>CMakeVis</strong> desktop application (Windows and Linux), the companion <strong>CMakeVis Visual Studio Code Extension</strong>, and optional paid Pro and Commercial licensing services.
       </p>
 
       <table class="meta-table">
@@ -72,7 +72,7 @@
       <h2>2. Local Workspaces &amp; Configuration Storage</h2>
       <ul>
         <li><strong>Project Manifests:</strong> CMakeVis reads and writes files strictly within the workspace directory selected by the user (such as <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, local port overlay manifests, and <code>conanfile.txt</code>).</li>
-        <li><strong>Local Preferences &amp; License Cache:</strong> Configured tool paths (CMake, Ninja, vcpkg, Conan), recent workspace histories (<code>settings.json</code>), and optional encrypted Pro license data are persisted locally under <code>%LocalAppData%\CMakeVis</code> on Windows or <code>~/.local/share/CMakeVis</code> (XDG data directory) on Linux.</li>
+        <li><strong>Local Preferences &amp; License Cache:</strong> Configured tool paths (CMake, Ninja, vcpkg, Conan), recent workspace histories (<code>settings.json</code>), and optional local Pro or Commercial license data are persisted locally under <code>%LocalAppData%\CMakeVis</code> on Windows or <code>~/.local/share/CMakeVis</code> (XDG data directory) on Linux.</li>
       </ul>
 
       <h2>3. Local Process Invocation</h2>
@@ -82,12 +82,12 @@
 
       <h2>4. Optional Paid Licensing: Paddle Billing &amp; HoneaDevWrx License API</h2>
       <p>
-        Using <strong>CMakeVis Basic (Free)</strong> requires no account and collects zero telemetry. Direct-download PackWrx installs (Windows <code>.exe</code> and Linux <code>.run</code>) use PackWrx's managed updater (periodic OS schedule and <strong>Help &rarr; Check for Updates...</strong>) to perform an anonymous, read-only check against <code>https://www.honeadevwrx.com/api/downloads?product=cmakevis</code> to detect newer releases and verify SHA-256 checksums; Microsoft Store MSIX installs remain Store-managed and make zero update requests to HoneaDevWrx. If you choose to purchase and activate <strong>CMakeVis Pro</strong> or <strong>CMakeVis Commercial</strong>:
+        Using <strong>CMakeVis Basic (Free)</strong> requires no account and collects zero telemetry. Direct-download installs (Windows <code>.exe</code> and Linux <code>.run</code>) check periodically (and via <strong>Help &rarr; Check for Updates...</strong>) using an anonymous, read-only request to <code>https://www.honeadevwrx.com/api/downloads?product=cmakevis</code> to detect newer releases with automatic integrity-verified updates; Microsoft Store package installs remain Store-managed and make zero update requests to HoneaDevWrx. If you choose to purchase and activate <strong>CMakeVis Pro</strong> or <strong>CMakeVis Commercial</strong>:
       </p>
       <ul>
         <li><strong>Paddle Billing (Merchant of Record):</strong> Checkout, payment processing, global VAT/GST/sales tax compliance, invoicing, and self-service billing management (<a href="https://www.honeadevwrx.com/manage">https://www.honeadevwrx.com/manage</a>) are processed by <strong>Paddle Billing</strong> as Merchant of Record under Paddle's privacy policy. HoneaDevWrx never receives or stores credit card numbers.</li>
-        <li><strong>HoneaDevWrx License API (<code>https://www.honeadevwrx.com/api</code>):</strong> Optional Pro or Commercial activation, periodic background renewal refresh (after 7 days when online), and machine deactivation contact the HoneaDevWrx License API solely to issue, refresh, or release an encrypted offline license (valid offline for up to 30 days). On Commercial accounts, billing portal access, seat transfers, and key rotation require billing-owner email verification (shared team license keys and encrypted offline desktop tokens are blocked from portal access).</li>
-        <li><strong>Minimal Licensing Payload Only:</strong> Requests to <code>https://www.honeadevwrx.com/api</code> transmit only the license key or current lease reference, an anonymized machine identifier (derived locally without raw hardware serials or MAC addresses), friendly machine name, OS platform identifier (e.g., <code>win-x64</code> / <code>linux-x64</code>), and CMakeVis application version. Zero source code, repository paths, or build outputs are ever sent.</li>
+        <li><strong>HoneaDevWrx License API (<code>https://www.honeadevwrx.com/api</code>):</strong> Optional Pro or Commercial activation, periodic background renewal refresh (after 7 days when online), and machine deactivation contact the HoneaDevWrx License API solely to enable, refresh, or release offline access (valid offline for up to 30 days). On Commercial accounts, billing portal access, seat transfers, and replacement key management require billing-owner email verification (shared team license keys and offline license files cannot be used to access the billing portal).</li>
+        <li><strong>Minimal Licensing Payload Only:</strong> Requests to <code>https://www.honeadevwrx.com/api</code> transmit only your license key, an anonymized machine identifier (derived locally without raw hardware serials or MAC addresses), friendly machine name, OS platform identifier (e.g., <code>win-x64</code> / <code>linux-x64</code>), and CMakeVis application version. Zero source code, repository paths, or build outputs are ever sent.</li>
       </ul>
 
       <h2>5. Policy Revisions &amp; Contact Information</h2>

@@ -58,7 +58,7 @@
         <tbody>
           <tr><th>Applications</th><td>VibeGalaxy Studio (GUI) &amp; VibeGalaxy CLI (<code>vibeglxy</code> / <code>vibegalaxy</code>)</td></tr>
           <tr><th>Publisher</th><td>HoneaDevWrx</td></tr>
-          <tr><th>Supported Platforms</th><td>Windows 10/11 (WinUI 3 / MSIX and PackWrx Online/Offline <code>.exe</code>) and Linux (GTK4 GUI &amp; headless CLI PackWrx Online/Offline <code>.run</code>)</td></tr>
+          <tr><th>Supported Platforms</th><td>Windows 10/11 (Microsoft Store &amp; Online/Offline <code>.exe</code>) and Linux (Desktop GUI &amp; headless CLI Online/Offline <code>.run</code>)</td></tr>
           <tr><th>Core Execution Model</th><td>On-Device Studio Execution &bull; Zero Telemetry</td></tr>
           <tr><th>Privacy Contact</th><td><a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></td></tr>
         </tbody>
@@ -66,7 +66,7 @@
 
       <h2>1. Zero-Telemetry Privacy Commitment</h2>
       <p>
-        HoneaDevWrx respects user privacy and does <strong>not</strong> collect, sell, or distribute user data. VibeGalaxy is a desktop application for Windows and Linux that does <strong>not</strong> collect telemetry, usage analytics, or advertising identifiers, and does <strong>not</strong> transmit your personal data, source code, prompts, Git repositories, or SQLite project databases to HoneaDevWrx.
+        HoneaDevWrx respects user privacy and does <strong>not</strong> collect, sell, or distribute user data. VibeGalaxy is a local-first application for Windows and Linux that does <strong>not</strong> collect telemetry, usage analytics, or advertising identifiers, and does <strong>not</strong> transmit your personal data, source code, prompts, Git repositories, or local project databases to HoneaDevWrx.
       </p>
 
       <h2>2. Data Stored Locally on Your Device</h2>
@@ -74,16 +74,16 @@
         VibeGalaxy stores application state locally inside your user profile:
       </p>
       <ul>
-        <li><strong>Windows (Microsoft Store MSIX — GUI &amp; CLI):</strong> <code>%USERPROFILE%\.vibegalaxy</code></li>
-        <li><strong>Windows (Direct PackWrx Installer):</strong> <code>%LOCALAPPDATA%\VibeGalaxy</code></li>
-        <li><strong>Linux (GUI &amp; Standalone CLI):</strong> <code>$XDG_DATA_HOME/vibegalaxy</code> (defaulting to <code>~/.local/share/vibegalaxy</code> with owner-only <code>0700</code> permissions)</li>
+        <li><strong>Windows (Microsoft Store package &mdash; GUI &amp; CLI):</strong> <code>%USERPROFILE%\.vibegalaxy</code></li>
+        <li><strong>Windows (Direct Installer):</strong> <code>%LOCALAPPDATA%\VibeGalaxy</code></li>
+        <li><strong>Linux (GUI &amp; Standalone CLI):</strong> <code>$XDG_DATA_HOME/vibegalaxy</code> (defaulting to <code>~/.local/share/vibegalaxy</code> with owner-only permissions)</li>
       </ul>
       <p>Local files stored in this directory include:</p>
       <ul>
-        <li><code>vibegalaxy.db</code> &mdash; local SQLite database containing studio projects, virtual team rosters, sprint histories, ceremony transcripts, access policies, and developer memory notes.</li>
+        <li>Your local workspace database containing studio projects, virtual team rosters, sprint histories, ceremony transcripts, access policies, and developer memory notes.</li>
         <li><code>workspaces/</code> &mdash; isolated Git worktrees created on your machine.</li>
         <li><code>logs/</code>, <code>exports/</code>, and <code>crash.log</code> &mdash; exported ceremony transcripts and rolling diagnostic logs.</li>
-        <li>Encrypted offline license data &mdash; stored locally only if you activate a paid subscription (owner-only <code>0600</code> permissions on Linux).</li>
+        <li>Your local license file &mdash; stored locally only if you activate a paid subscription.</li>
       </ul>
       <p>
         You can delete local application data at any time using <strong>Reset Studio</strong> inside VibeGalaxy or by removing the local data directory.
@@ -96,12 +96,12 @@
 
       <h2>4. Web-Commerce Addendum: Paddle Billing &amp; HoneaDevWrx License API</h2>
       <p>
-        Using VibeGalaxy on the free <strong>BASIC</strong> tier requires no account and collects zero telemetry. Direct-download PackWrx installs (Windows <code>.exe</code> and Linux <code>.run</code> for both GUI and CLI) use PackWrx's managed updater (periodic OS schedule and manual <strong>Check for Updates</strong> / <code>vibeglxy update</code>) to perform an anonymous, read-only check against <code>https://www.honeadevwrx.com/api/downloads?product=vibegalaxy</code> (or <code>?product=vibegalaxy-cli</code>) to detect newer releases and verify SHA-256 checksums; Microsoft Store MSIX installs remain Store-managed and make zero update requests to HoneaDevWrx. If you choose to purchase, activate, or manage an optional paid subscription (<strong>PRO</strong>, <strong>Ultra</strong>, or <strong>Commercial</strong>):
+        Using VibeGalaxy on the free <strong>BASIC</strong> tier requires no account and collects zero telemetry. Direct-download installs (Windows <code>.exe</code> and Linux <code>.run</code> for both GUI and CLI) perform anonymous, read-only update checks (periodic OS schedule and manual <strong>Check for Updates</strong> / <code>vibeglxy update</code>) against <code>https://www.honeadevwrx.com/api/downloads?product=vibegalaxy</code> (or <code>?product=vibegalaxy-cli</code>) to detect newer releases; Microsoft Store packages remain Store-managed and make zero update requests to HoneaDevWrx. If you choose to purchase, activate, or manage an optional paid subscription (<strong>PRO</strong>, <strong>Ultra</strong>, or <strong>Commercial</strong>):
       </p>
       <ul>
         <li><strong>Paddle Billing (Merchant of Record):</strong> Online checkout, payment processing, global VAT/GST/sales tax compliance, B2B invoicing, and self-service billing management (<a href="https://www.honeadevwrx.com/manage">https://www.honeadevwrx.com/manage</a>) are handled by <strong>Paddle Billing</strong> as Merchant of Record under Paddle's privacy policy. HoneaDevWrx does not receive or store credit card numbers.</li>
-        <li><strong>HoneaDevWrx License API (<code>https://www.honeadevwrx.com/api</code>):</strong> When you activate a <code>VGX-...</code> license key, refresh an active lease, deactivate a machine, or launch the billing portal, VibeGalaxy communicates solely with <code>https://www.honeadevwrx.com/api</code> to verify subscription entitlement and issue an encrypted offline license (valid offline for up to 30 days). On Commercial accounts, billing portal access, seat transfers, and key rotation require billing-owner email verification (shared team license keys and encrypted offline desktop tokens are blocked from portal access).</li>
-        <li><strong>Minimal Data Exchanged:</strong> License API requests send only your license key or lease identifier, an anonymized machine identifier (no raw hardware serial numbers or MAC addresses), friendly machine name, OS platform, and VibeGalaxy version. Zero source code, file paths, prompts, or project database contents are ever sent.</li>
+        <li><strong>HoneaDevWrx License API (<code>https://www.honeadevwrx.com/api</code>):</strong> When you activate a <code>VGX-...</code> license key, refresh an active license, deactivate a machine, or launch the billing portal, VibeGalaxy communicates solely with <code>https://www.honeadevwrx.com/api</code> to verify subscription entitlement and support offline usage for up to 30 days. On Commercial accounts, billing portal access, seat transfers, and replacement keys require billing-owner email verification.</li>
+        <li><strong>Minimal Data Exchanged:</strong> License API requests send only your license key, an anonymized machine identifier (no raw hardware serial numbers or MAC addresses), friendly machine name, OS platform, and VibeGalaxy version. Zero source code, file paths, prompts, or project database contents are ever sent.</li>
       </ul>
 
       <h2>5. Contact &amp; Privacy Inquiries</h2>

@@ -70,8 +70,12 @@
     <section class="section-card" id="overview">
       <h2>Documentation Overview &amp; Contents</h2>
       <p>
-        <strong>PkgMan</strong> is a free, local desktop application for <strong>Windows 10/11</strong> and <strong>Linux (GTK4)</strong> published by <strong>HoneaDevWrx</strong>. It unifies language, C/C++, and OS package management inside a single responsive workspace backed by local SQLite storage and direct execution of your native CLI toolchains&mdash;with zero telemetry and no accounts required.
+        <strong>PkgMan</strong> is a free, local desktop application for <strong>Windows 10/11</strong> and <strong>Linux</strong> published by <strong>HoneaDevWrx</strong>. It unifies language, C/C++, and OS package management inside a single responsive workspace backed by a local database and direct execution of your native CLI toolchains&mdash;with zero telemetry and no accounts required.
       </p>
+
+      <div class="callout">
+        <strong>Pricing &amp; Licensing &mdash; 100% Free:</strong> PkgMan is completely free for personal, educational, open-source, and commercial use with no accounts, subscriptions, or license keys required.
+      </div>
 
       <h3>Documentation Contents</h3>
       <div class="doc-toc">
@@ -85,17 +89,23 @@
     </section>
 
     <section class="section-card" id="installation">
-      <h2>1. Installation, Verification &amp; Local Storage</h2>
+      <h2>1. Installation, Quick Start &amp; Local Storage</h2>
       <p>
         Download the latest official release directly from <a href="https://www.honeadevwrx.com/downloads#pkgman">www.honeadevwrx.com/downloads#pkgman</a>:
       </p>
       <ul>
-        <li><strong>Windows 10/11 (x64):</strong> Install from <strong>Microsoft Store</strong> (signed <code>MSIX</code>) or run the modern <strong>PackWrx</strong> Online or Offline installer (<code>PkgMan-Online-Setup-&lt;version&gt;-win-x64.exe</code> / <code>PkgMan-Setup-&lt;version&gt;-win-x64.exe</code>, supporting Per-User or Global UAC scope and existing-install replacement).</li>
-        <li><strong>Linux (x64, GTK4):</strong> Run the <strong>PackWrx</strong> Linux Online or Offline installer (<code>chmod +x pkgman-*installer-&lt;version&gt;-linux-x64.run &amp;&amp; ./pkgman-*installer-&lt;version&gt;-linux-x64.run</code>) for Per-User or Global (<code>/opt/pkgman</code> + <code>pkexec</code>/<code>sudo</code>) installation, XDG menu integration, and CLI symlinks.</li>
-        <li><strong>Managed Periodic &amp; On-Demand Updates:</strong> Direct Windows (<code>.exe</code>) and Linux PackWrx (<code>.run</code>) installs schedule PackWrx-managed periodic update checks and support the top-bar <strong>Check Updates</strong> button, verifying SHA-256 checksums before replacing old packages cleanly. Microsoft Store MSIX installations defer automatically to Microsoft Store updates.</li>
-        <li><strong>SHA-256 Checksum Verification:</strong> Every release includes <code>SHA256SUMS.txt</code> so you can verify downloads locally with PowerShell <code>Get-FileHash</code> or <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>.</li>
-        <li><strong>Local Database &amp; Seamless Migration:</strong> PkgMan persists your registered manager instances, build logs, and theme preferences locally in <code>%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db</code> on Windows (and under <code>~/.local/share/HoneaDevWrx/PkgMan/pkgman.db</code> on Linux). Legacy <code>VPkg</code> (<code>vpkg.db</code>) and earlier <code>pkgman.db</code> directories are migrated non-destructively on first launch.</li>
+        <li><strong>Windows 10/11 (x64):</strong> Install the <strong>Microsoft Store package</strong> or run the Online or Offline installer (<code>PkgMan-Online-Setup-&lt;version&gt;-win-x64.exe</code> / <code>PkgMan-Setup-&lt;version&gt;-win-x64.exe</code>, supporting Per-User or Global UAC scope and existing-install replacement).</li>
+        <li><strong>Linux (x64):</strong> Run the Online or Offline installer (<code>chmod +x pkgman-*installer-&lt;version&gt;-linux-x64.run &amp;&amp; ./pkgman-*installer-&lt;version&gt;-linux-x64.run</code>) for Per-User or Global (<code>/opt/pkgman</code> + <code>pkexec</code>/<code>sudo</code>) installation, XDG menu integration, and CLI symlinks.</li>
+        <li><strong>Automatic Integrity-Verified Updates:</strong> Direct Windows (<code>.exe</code>) and Linux (<code>.run</code>) installs schedule automatic periodic update checks and support the top-bar <strong>Check Updates</strong> button, replacing old packages cleanly after verifying download integrity. Microsoft Store package installations defer automatically to Microsoft Store updates.</li>
+        <li><strong>Local Database:</strong> PkgMan persists your registered manager instances, build logs, and theme preferences locally in <code>%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db</code> on Windows (and under <code>~/.local/share/HoneaDevWrx/PkgMan/pkgman.db</code> on Linux).</li>
       </ul>
+
+      <h3>Quick Start: Install Your First Package</h3>
+      <ol>
+        <li><strong>Add a Package Manager:</strong> Click <strong>+ Add Package Manager</strong> and choose <strong>Existing Global</strong> to detect installed tools, <strong>Custom Path</strong> for a specific root, or <strong>App-Managed Dir</strong> to bootstrap an isolated toolchain automatically.</li>
+        <li><strong>Search &amp; Install:</strong> Select your manager in the sidebar, open <strong>Search &amp; Install</strong>, find a package (for example <code>fmt</code> in <code>vcpkg</code> or <code>requests</code> in <code>pip</code>), configure any optional features/variants, and click <strong>Install</strong>.</li>
+        <li><strong>Export for Your Project (Optional):</strong> Check installed packages (or click <strong>+ Export</strong> from search results) and generate ready-to-use manifests or a 4-file <strong>CMake Toolchain Bundle</strong> straight into your repository.</li>
+      </ol>
     </section>
 
     <section class="section-card" id="onboarding">
@@ -147,9 +157,9 @@
         <figcaption>Installed Package Inventory &amp; Update Scheduler &mdash; Filter installed packages per manager, track CLI readiness and update schedules in the sidebar, and switch between Obsidian Dark and Light modes.</figcaption>
       </figure>
       <ul>
-        <li><strong>vcpkg:</strong> Inspects classic and manifest-mode ports, supports port feature toggles (<code>PackageVariantKey</code>), custom triplets, git registry baseline detection, and directory scoping to folders containing <code>vcpkg.json</code>.</li>
+        <li><strong>vcpkg:</strong> Inspects classic and manifest-mode ports, supports port feature toggles and custom triplets, detects git registry baselines, and scopes to folders containing <code>vcpkg.json</code>.</li>
         <li><strong>Conan 2.x:</strong> Lists cached recipes and reads project requirements from both <code>conanfile.txt</code> and <code>conanfile.py</code>, lets you attach custom <code>-o key=value</code> recipe options and profiles, and supports isolated venv-backed Conan installs.</li>
-        <li><strong>pip (Python):</strong> Searches PyPI (cached metadata via <code>PyPiSearchClient</code>), manages packages in existing system/project interpreters or isolated app-managed virtualenvs, and supports <code>ProjectScopePath</code> targeting <code>.venv</code>/<code>venv</code>/<code>env</code>.</li>
+        <li><strong>pip (Python):</strong> Searches PyPI with cached metadata, manages packages in existing system/project interpreters or isolated app-managed virtualenvs, and supports project scoping targeting <code>.venv</code>/<code>venv</code>/<code>env</code>.</li>
         <li><strong>NuGet (.NET):</strong> Inspects package references across <code>.csproj</code>, <code>.sln</code>, and <code>.slnx</code> scopes or manages an isolated local package/tool environment without polluting global user caches.</li>
         <li><strong>winget (Windows) / apt &amp; yum/dnf (Linux):</strong> Search, install, upgrade, and remove native host applications and system libraries with status tracking inside the Environment Health Ring.</li>
       </ul>
@@ -163,7 +173,7 @@
       </figure>
       <ul>
         <li><strong>Variant Config Drawer &amp; Compiler Build Logs:</strong> C++ ports and recipes distinguish sibling variants by target triplet/profile, features, and Conan options (showing <code>Variant N of M</code> indicators). Open <strong>Configure Variant</strong> to switch triplets, append features or <code>shared=True</code> / <code>fPIC=True</code> options, preview the exact CLI invocation, and review expandable build output logs per package.</li>
-        <li><strong>Strict Elevation Guardrails:</strong> PkgMan <strong>never</strong> silently escalates privileges. When an operation on <code>winget</code>, <code>apt</code>, <code>yum</code>, or a system Python interpreter requires admin permissions, the provider returns <code>RequiresElevation</code> and prompts you in the UI banner before invoking OS authorization (Windows UAC <code>runas</code> or Linux <code>pkexec</code>/<code>sudo</code>).</li>
+        <li><strong>Strict Elevation Guardrails:</strong> PkgMan <strong>never</strong> silently escalates privileges. When an operation on <code>winget</code>, <code>apt</code>, <code>yum</code>, or a system Python interpreter requires admin permissions, PkgMan prompts you in the UI banner before invoking OS authorization (Windows UAC <code>runas</code> or Linux <code>pkexec</code>/<code>sudo</code>).</li>
         <li><strong>Periodic Update Checks:</strong> A background scheduler refreshes package update availability on configured intervals and summarizes actionable upgrades across all managers in the sidebar Health Ring.</li>
       </ul>
     </section>
@@ -215,11 +225,10 @@
     <section class="section-card" id="theming-cli">
       <h2>6. Obsidian Dark/Light Theme, Shortcuts &amp; CLI Flags</h2>
       <ul>
-        <li><strong>Modern Dark-First Theme:</strong> Launches in Obsidian Dark (with matching dark Windows title bar via WinUI <code>AppWindowTitleBar</code>) and supports one-click toggling to Daylight Light mode; all semantic palettes meet WCAG AA contrast targets.</li>
+        <li><strong>Modern Dark-First Theme:</strong> Launches in Obsidian Dark (with matching dark Windows title bar) and supports one-click toggling to Daylight Light mode; all semantic palettes meet WCAG AA contrast targets.</li>
         <li><strong>Command-Line Flags:</strong>
           <ul>
             <li><code>--use-fakes</code> &mdash; Opens PkgMan with deterministic demo/in-memory managers so you can explore CMake toolchain exports, Search, Variant Drawers, and 3-mode onboarding without altering host packages.</li>
-            <li><code>--smoke-test</code> &mdash; Automated window initialization self-check writing diagnostics to <code>logs/startup.log</code>.</li>
           </ul>
         </li>
       </ul>
@@ -232,26 +241,6 @@
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
         <a href="../index.html">Docs Hub</a>
-        <div class="nav-dropdown">
-          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
-          <div class="nav-dropdown-menu">
-            <div class="nav-dropdown-panel">
-              <div class="nav-dropdown-label">Browse by Category</div>
-              <a href="../products.html#business-apps">
-                <strong>Business Applications</strong>
-                <span>LedgerStudio</span>
-              </a>
-              <a href="../products.html#dev-tools">
-                <strong>Software Development Tools</strong>
-                <span>CMakeVis &middot; PkgMan &middot; PackWrx</span>
-              </a>
-              <a href="../products.html#agentic-ai">
-                <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy &middot; Neural Studio</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   </main>

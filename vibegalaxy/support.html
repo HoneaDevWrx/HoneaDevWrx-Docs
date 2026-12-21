@@ -56,7 +56,7 @@
 
       <h2>Support Tiers &amp; Response Targets</h2>
       <p>
-        Paid support queues are routed using the license tier and key identifier embedded in your exported diagnostics report. Response times are non-binding target windows (Monday&ndash;Friday, excluding holidays).
+        Paid support queues are routed using the license tier included in your exported diagnostics report. Response times are non-binding target windows (Monday&ndash;Friday, excluding holidays).
       </p>
       <table class="meta-table">
         <thead>
@@ -99,14 +99,14 @@
         <strong>Support Scope Boundaries:</strong> HoneaDevWrx support covers VibeGalaxy software bugs, Windows/Linux installation, ACP/MCP orchestration issues, and license activation. It does <strong>not</strong> cover third-party AI provider account outages, API/subscription billing, or quota limits imposed by Anthropic, OpenAI, GitHub, or Google.
       </div>
 
-      <h2>Exporting a Diagnostics Report (<code>ExportDiagnosticsReport</code>)</h2>
+      <h2>Exporting a Diagnostics Report</h2>
       <p>
-        Before opening a support ticket, run <strong>Export Diagnostics Report</strong> inside VibeGalaxy GUI (or inspect <code>vibeglxy status</code> / diagnostics logs for <a href="cli.html">VibeGalaxy CLI</a>). The generated report packages:
+        Before opening a support ticket, click <strong>Export Diagnostics Report</strong> inside VibeGalaxy GUI (or inspect <code>vibeglxy status</code> / diagnostic logs for <a href="cli.html">VibeGalaxy CLI</a>). The generated report packages:
       </p>
       <ul>
-        <li>Application version, interface (Studio GUI or Interactive CLI), distribution channel (Microsoft Store MSIX or PackWrx Windows <code>.exe</code> / Linux <code>.run</code>), and OS runtime details.</li>
+        <li>Application version, interface (Studio GUI or Interactive CLI), install channel (Microsoft Store package or Windows <code>.exe</code> / Linux <code>.run</code> installer), and OS details.</li>
         <li>Detected CLI engine statuses, ACP protocol version negotiated (v2 or v1), and recent rolling studio/crash logs (<code>logs/</code>, <code>crash.log</code>).</li>
-        <li>Your active <strong>License Tier</strong> and non-secret <strong><code>keyId</code></strong> so paid support entitlement is verified immediately without sharing private keys.</li>
+        <li>Your active <strong>License Tier</strong> and non-secret support reference so paid support entitlement can be verified without sharing private license keys.</li>
       </ul>
       <p>
         Diagnostics reports do <strong>not</strong> include your repository source code or third-party AI credentials. Review the exported text file before emailing it to <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a>.
@@ -114,21 +114,19 @@
 
       <h2>Troubleshooting ACP &amp; CLI Discovery</h2>
       <ul>
-        <li><strong>CLI Not Detected or Sign-In Prompted:</strong> Ensure the CLI binary is available in your user <code>PATH</code>. VibeGalaxy runs targeted status checks for <code>agy</code> and <code>copilot</code> so already-authenticated terminals are recognized accurately. Clicking <strong>Sign In</strong> opens the <strong>in-app graphical CLI sign-in modal</strong> (piping output/input in-app, auto-detecting verification URLs and device codes with one-click copy/open, and auto-rescanning when complete; an external terminal fallback is also available).</li>
+        <li><strong>CLI Not Detected or Sign-In Prompted:</strong> Ensure the CLI binary is available in your user <code>PATH</code>. VibeGalaxy runs targeted status checks for <code>agy</code> and <code>copilot</code> so already-authenticated terminals are recognized accurately. Clicking <strong>Sign In</strong> opens the <strong>in-app sign-in window</strong> displaying verification URLs and device codes with one-click copy/open and automatic rescan when complete (an external terminal fallback is also available).</li>
         <li><strong>Claude Code &amp; Codex ACP Adapters:</strong> Claude Code requires <code>claude-agent-acp</code> (<code>npm install -g @agentclientprotocol/claude-agent-acp</code>) and Codex requires <code>codex-acp</code> (<code>npm install -g @agentclientprotocol/codex-acp</code>). GitHub Copilot CLI uses its native <code>copilot --acp --stdio</code> server and requires no external adapter.</li>
-        <li><strong>&ldquo;ACP Ready&rdquo; vs. Paid Entitlement:</strong> A green ACP Ready status confirms the stdio handshake succeeded without spending tokens; it does not guarantee an active paid subscription with that upstream provider. If a turn fails with an authentication or quota error, verify your CLI directly in a terminal (for example, run <code>/usage</code> inside Claude Code).</li>
-        <li><strong>Long MCP Teammate Consultations Timing Out:</strong> VibeGalaxy's <code>VibeGalaxy.McpHost</code> emits <code>notifications/progress</code> every 10 seconds during long <code>ask_teammate</code> calls, but some upstream agents enforce fixed client-side MCP timeouts (for example, Codex defaults to ~60 seconds). Break large architectural questions into smaller focused prompts if an upstream CLI times out.</li>
-        <li><strong>Broken or Deprecated Models:</strong> If an upstream provider deprecates a model or a CLI is uninstalled, VibeGalaxy automatically triggers broken-model recovery (<code>needsHeal</code>) for auto-managed developers on all tiers. Manually pinned developers (Ultra/Commercial) show a non-destructive alert with one-click reassignment.</li>
+        <li><strong>&ldquo;ACP Ready&rdquo; vs. Paid Entitlement:</strong> A green ACP Ready status confirms the handshake succeeded without spending tokens; it does not guarantee an active paid subscription with that upstream provider. If a turn fails with an authentication or quota error, verify your CLI directly in a terminal (for example, run <code>/usage</code> inside Claude Code).</li>
+        <li><strong>Long Teammate Consultations Timing Out:</strong> VibeGalaxy sends periodic progress updates during long teammate consultations, but some upstream CLIs enforce fixed client-side timeouts (for example, Codex defaults to ~60 seconds). Break large architectural questions into smaller focused prompts if an upstream CLI times out.</li>
+        <li><strong>Broken or Deprecated Models:</strong> If an upstream provider deprecates a model or a CLI is uninstalled, VibeGalaxy automatically runs broken-model recovery for auto-managed developers on all tiers. Manually pinned developers (Ultra/Commercial) show a non-destructive alert with one-click reassignment.</li>
       </ul>
 
-      <h2>Linux GTK4 &amp; WSL2 / WSLg Tips</h2>
+      <h2>Linux &amp; WSL2 Display Tips</h2>
       <ul>
-        <li><strong>Run From Native Linux <code>ext4</code> in WSL2:</strong> Avoid placing Git repositories or VibeGalaxy workspaces on Windows mounts (<code>/mnt/c</code>, <code>/mnt/d</code>) when running the Linux build under WSL2; 9P filesystem overhead slows Git worktrees and file watchers dramatically.</li>
-        <li><strong>WSLg Graphics Flicker:</strong> If Mesa or Vulkan rendering flickers under WSLg, launch VibeGalaxy Studio with Cairo rendering:
-          <pre><code>GSK_RENDERER=cairo vibegalaxy-gui</code></pre>
-        </li>
-        <li><strong>GTK4 Runtime Dependency:</strong> Verify <code>libgtk-4-1</code> (Debian/Ubuntu) or <code>gtk4</code> (Fedora/RHEL) and <code>git</code> are installed on your system.</li>
-        <li><strong>Local Data Directory &amp; Permissions:</strong> Linux builds store state under <code>$XDG_DATA_HOME/vibegalaxy</code> (default <code>~/.local/share/vibegalaxy</code>) with owner-only <code>0700</code> permissions (and <code>0600</code> on local encrypted license data).</li>
+        <li><strong>Run From Native Linux Storage in WSL2:</strong> Avoid placing Git repositories or VibeGalaxy workspaces on Windows mounts (<code>/mnt/c</code>, <code>/mnt/d</code>) when running the Linux build under WSL2; native Linux folders such as <code>~/src</code> deliver significantly faster Git worktree operations.</li>
+        <li><strong>Desktop Display in WSL2:</strong> Ensure your WSL2 distribution has WSLg enabled (Windows 11 / updated WSL) and that <code>DISPLAY</code> is set when launching <code>vibegalaxy-gui</code>. If graphical rendering flickers inside a VM or WSL2 session, switch to software rendering in your desktop/display environment or use the standalone terminal CLI (<code>vibeglxy</code>) over SSH.</li>
+        <li><strong>Git Prerequisite:</strong> Confirm <code>git</code> is installed and available on your <code>PATH</code>.</li>
+        <li><strong>Local Data Directory &amp; Permissions:</strong> Linux builds store state under <code>$XDG_DATA_HOME/vibegalaxy</code> (default <code>~/.local/share/vibegalaxy</code>) with owner-only permissions.</li>
       </ul>
 
       <h2>Recovering a Stalled Sprint</h2>
@@ -138,23 +136,23 @@
       <ol>
         <li>Open <strong>Board</strong> and click <strong>Reassign</strong> on the unfinished task to move it to an available developer. Committed commits transfer on a new branch; uncommitted files stay in the previous developer's worktree unless committed first.</li>
         <li>Ensure any actively running task finishes or is paused prior to reassignment, and resolve any pending access blockers raised by the team.</li>
-        <li>Open <strong>Ceremonies &rarr; Desk Chat</strong> and click <strong>SM Check-In</strong> to audit the persisted board and dispatch eligible active-sprint tasks.</li>
+        <li>Open <strong>Ceremonies &rarr; Desk Chat</strong> and click <strong>SM Check-In</strong> to audit the board and dispatch eligible active-sprint tasks.</li>
       </ol>
 
       <h2>BASIC 4-Member Active Team Cap &amp; Bench Preservation</h2>
       <p>
-        On the free <strong>BASIC</strong> tier, VibeGalaxy enforces 1 team (<code>Core Team</code>) with up to <strong>4 active members (including the Scrum Master)</strong>. If you have 5 or more developer profiles in your local database (for example from an earlier build or after downgrading), none of your profiles are deleted &mdash; excess non-Scrum-Master developers are automatically unassigned from the active team/roster and remain safely on your studio bench.
+        On the free <strong>BASIC</strong> tier, VibeGalaxy enforces 1 team (<code>Core Team</code>) with up to <strong>4 active members (including the Scrum Master)</strong>. If you have 5 or more developer profiles in your local workspace (for example from an earlier build or after downgrading), none of your profiles are deleted &mdash; excess non-Scrum-Master developers are automatically unassigned from the active team/roster and remain safely on your studio bench.
       </p>
 
       <h2>Direct Downloads &amp; Managed Updates</h2>
       <p>
-        Official direct downloads for Windows (PackWrx Online &amp; Offline <code>.exe</code> installers) and Linux (PackWrx Online &amp; Offline <code>.run</code> installers) for both VibeGalaxy Studio and VibeGalaxy CLI are hosted latest-only at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a> with <code>SHA256SUMS.txt</code>. Installers support Per-User or Global (UAC / <code>pkexec</code>) scope, automatically detect and cleanly replace older versions, and register PackWrx-managed periodic SHA-256 update checks (also accessible via <strong>Check for Updates</strong> in GUI or <code>vibeglxy update</code> / <code>/update</code> in CLI) without interrupting active sprints. Microsoft Store MSIX installations remain Store-managed.
+        Official direct downloads for Windows (Online &amp; Offline <code>.exe</code> installers) and Linux (Online &amp; Offline <code>.run</code> installers) for both VibeGalaxy Studio and VibeGalaxy CLI are hosted at <a href="https://www.honeadevwrx.com/downloads#vibegalaxy">www.honeadevwrx.com/downloads</a>. Installers support Per-User or All-Users scope, cleanly replace older versions, and register automatic update checks (also accessible via <strong>Check for Updates</strong> in GUI or <code>vibeglxy update</code> / <code>/update</code> in CLI) without interrupting active sprints. Microsoft Store packages remain Store-managed.
       </p>
 
-      <h2>Licensing, Machine Transfers, Key Rotation &amp; Refunds</h2>
+      <h2>Licensing, Machine Transfers, Replacement Keys &amp; Refunds</h2>
       <ul>
-        <li><strong>Moving to a New Computer &amp; Replacing Keys:</strong> Use <strong>Settings &rarr; License &amp; Plan &rarr; Deactivate Machine</strong> to free a slot before activating your <code>VGX-...</code> key on a new workstation. Active PRO, Ultra, and Commercial accounts show their current tier cleanly without upgrade prompts for lower/current plans.</li>
-        <li><strong>Commercial Portal Security, Key Rotation &amp; Seat Reductions:</strong> On <strong>Commercial</strong> accounts, shared <code>VGX-...</code> keys and encrypted offline desktop tokens are blocked from <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a> and the billing portal &mdash; billing-owner 6-digit email verification is required. Billing owners can view seat counts, deactivate individual machines, or <strong>rotate the license key</strong> (with an optional deactivate-all-machines toggle). Reducing Commercial seat counts automatically trims the oldest-seen excess machine activations.</li>
+        <li><strong>Moving to a New Computer:</strong> Use <strong>Settings &rarr; License &amp; Plan &rarr; Deactivate Machine</strong> to free a slot before activating your <code>VGX-...</code> key on a new workstation. Active PRO, Ultra, and Commercial accounts show their current tier cleanly without upgrade prompts for lower or current plans.</li>
+        <li><strong>Commercial Portal Security, Replacement Keys &amp; Seat Reductions:</strong> On <strong>Commercial</strong> accounts, <strong>billing-owner email verification</strong> is required to access <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a> and the billing portal. Billing owners can view seat counts, deactivate individual machines, or issue <strong>replacement keys</strong> (with an optional deactivate-all-machines toggle). Reducing Commercial seat counts automatically trims the oldest-seen excess machine activations.</li>
         <li><strong>Billing Portal, VAT Invoices &amp; Purchase Orders:</strong> Paddle handles payment methods, seat count updates, VAT/Tax ID capture, and PDF invoices at <a href="https://www.honeadevwrx.com/manage">www.honeadevwrx.com/manage</a>; Purchase Orders &amp; Net-terms invoicing are arranged via <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a>.</li>
         <li><strong>14-Day Refund Policy:</strong> Eligible subscription purchases are covered by a 14-day refund window detailed at <a href="https://www.honeadevwrx.com/refunds">www.honeadevwrx.com/refunds</a>.</li>
       </ul>

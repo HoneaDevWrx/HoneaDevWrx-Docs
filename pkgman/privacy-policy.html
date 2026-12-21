@@ -56,7 +56,7 @@
       <table class="meta-table">
         <tbody>
           <tr><th>Application</th><td>PkgMan (Universal Package Manager)</td></tr>
-          <tr><th>Supported Platforms</th><td>Windows 10/11 (MSIX and PackWrx Online/Offline <code>.exe</code>) and Linux (GTK4 PackWrx Online/Offline <code>.run</code>)</td></tr>
+          <tr><th>Supported Platforms</th><td>Windows 10/11 (Microsoft Store package and Online/Offline <code>.exe</code>) and Linux (Online/Offline <code>.run</code>)</td></tr>
           <tr><th>Licensing Model</th><td>100% Freeware &bull; No Account Required</td></tr>
           <tr><th>Core Execution Model</th><td>100% Local Execution &bull; Zero Telemetry</td></tr>
           <tr><th>Privacy Inquiries</th><td><a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></td></tr>
@@ -68,16 +68,16 @@
         HoneaDevWrx respects user privacy and does <strong>not</strong> collect, inspect, sell, or distribute your package inventories, project paths, exported manifests, build logs, or usage analytics. PkgMan includes zero analytics SDKs, advertising identifiers, or behavioral tracking libraries, and requires no user account or sign-in.
       </p>
 
-      <h2>2. Local Data, Workspaces &amp; Migration Storage</h2>
+      <h2>2. Local Data &amp; Workspaces</h2>
       <ul>
-        <li><strong>Local SQLite &amp; Configuration State:</strong> Configured manager instances, build logs, theme settings, and local settings persist strictly on your workstation under <code>%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db</code> on Windows (or <code>~/.local/share/HoneaDevWrx/PkgMan/pkgman.db</code> on Linux). When upgrading from earlier local previews (<code>VibeGalaxy\PkgMan</code>, <code>VPkg</code>, or <code>PackageManager</code>), legacy files are copied non-destructively into the current directory.</li>
+        <li><strong>Local Database &amp; Configuration State:</strong> Configured manager instances, build logs, theme settings, and local settings persist strictly on your workstation under <code>%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db</code> on Windows (or <code>~/.local/share/HoneaDevWrx/PkgMan/pkgman.db</code> on Linux).</li>
         <li><strong>Isolated App-Managed Tool Roots:</strong> Optional App-Managed installs for <code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, and <code>NuGet</code> store packages and toolchains inside <code>%LOCALAPPDATA%\pkgman\</code> (Windows), <code>~/.pkgman/</code> (Linux), or a directory you explicitly choose.</li>
         <li><strong>Exported Project Files:</strong> Exported configurations (such as <code>vcpkg.json</code>, <code>vcpkg-configuration.json</code>, <code>CMakePresets.json</code>, <code>conanfile.txt</code>, <code>requirements.txt</code>, or <code>Directory.Packages.props</code>) are written strictly to the folder you select and never include UI preferences or machine identifiers.</li>
       </ul>
 
       <h2>3. Local CLI Invocation, Registries &amp; Auto-Update Checks</h2>
       <p>
-        When you search, install, bootstrap, or upgrade packages, PkgMan runs the local CLI tools configured on your machine (<code>pip</code>, <code>dotnet</code>/<code>nuget</code>, <code>winget</code>, <code>apt</code>, <code>yum</code>/<code>dnf</code>, <code>vcpkg</code>, <code>conan</code>, <code>git</code>) and queries package metadata directly from upstream registries (such as PyPI's public JSON API) as initiated by you. Any downloads fetched by those upstream package managers occur directly between your machine and those third-party registries under their respective privacy policies. Direct-download installs (Windows <code>.exe</code> and Linux <code>.run</code>) also use PackWrx's managed periodic updater (and manual <strong>Check Updates</strong> triggers) to perform anonymous read-only update checks against <code>https://www.honeadevwrx.com/api/downloads?product=pkgman</code> and verify SHA-256 digests before updating; Microsoft Store MSIX builds skip update API calls and defer to the Store.
+        When you search, install, bootstrap, or upgrade packages, PkgMan runs the local CLI tools configured on your machine (<code>pip</code>, <code>dotnet</code>/<code>nuget</code>, <code>winget</code>, <code>apt</code>, <code>yum</code>/<code>dnf</code>, <code>vcpkg</code>, <code>conan</code>, <code>git</code>) and queries package metadata directly from upstream registries (such as PyPI's public JSON API) as initiated by you. Any downloads fetched by those upstream package managers occur directly between your machine and those third-party registries under their respective privacy policies. Direct-download installs (Windows <code>.exe</code> and Linux <code>.run</code>) also check periodically (and via manual <strong>Check Updates</strong> triggers) using anonymous read-only requests against <code>https://www.honeadevwrx.com/api/downloads?product=pkgman</code> with automatic integrity-verified updates; Microsoft Store package builds skip update API calls and defer to the Store.
       </p>
 
       <h2>4. Support Communications</h2>

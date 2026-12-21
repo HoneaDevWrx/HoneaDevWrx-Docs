@@ -40,10 +40,10 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Agentic AI Tools &bull; Neural CLI 2026.12.19-1</span>
+        <span class="badge">Agentic AI Tools &bull; Neural CLI</span>
         <h1>Neural CLI Guide (<code>neural</code> / <code>nstudio</code>)</h1>
         <p>
-          Scriptable subcommands and an interactive terminal TUI sharing the exact same pure C++20 <code>neural-engine</code>, local SQLite model hub, HNSW RAG index, and <strong>one shared encrypted offline license</strong> with Neural Studio Desktop.
+          Scriptable subcommands and an interactive terminal TUI sharing the exact same local inference engine, Model Hub, local RAG document search index, and <strong>one shared license</strong> with Neural Studio Desktop &mdash; no Python installation required.
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#commands">Command Reference</a>
@@ -62,9 +62,11 @@
   <main class="container">
     <section class="section-card" id="quick-start">
       <h2>Quick Start</h2>
-      <p>When installed with the PackWrx <strong>Neural CLI Agent</strong> component, both <code>neural</code> and <code>nstudio</code> are added to your <code>PATH</code> (Windows) or symlinked into <code>/usr/local/bin</code> / <code>~/.local/bin</code> (Linux) and automatically locate <code>../engine/neural-engine</code>.</p>
+      <p>When installed with the <strong>Neural CLI Agent</strong> component, both <code>neural</code> and <code>nstudio</code> are added to your <code>PATH</code> (Windows) or symlinked into <code>/usr/local/bin</code> / <code>~/.local/bin</code> (Linux) and automatically locate the installed local inference engine.</p>
 <pre><code>neural --capabilities
 neural license status
+neural setup
+neural import-scan --apply
 neural catalog
 neural pull smollm2-360m-q8
 neural run smollm2-360m-q8 --prompt "Explain C++ RAII in two sentences."
@@ -76,13 +78,13 @@ neural</code></pre>
       <table class="meta-table">
         <thead><tr><th>Command</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>neural license status</code></td><td>Show active plan, status, seat count, machine hash, shared <code>license.json</code> path, and active org policy.</td></tr>
+          <tr><td><code>neural license status</code></td><td>Show active plan, status, seat count, local license file path, and active <code>org-policy.json</code> settings.</td></tr>
           <tr><td><code>neural license tiers</code></td><td>Print all 6 Personal &amp; Commercial plans with monthly/annual pricing.</td></tr>
-          <tr><td><code>neural license features</code></td><td>Display all 14 capabilities tagged <code>UNLOCKED</code>, <code>PRO</code>, <code>ULTIMATE</code>, <code>COMM</code>, or <code>ORG LOCK</code>.</td></tr>
-          <tr><td><code>neural license activate &lt;key|token&gt;</code></td><td>Activate an <code>NST-...</code> key online or verify an encrypted offline lease token air-gapped.</td></tr>
-          <tr><td><code>neural license refresh</code></td><td>Refresh online lease (falls back gracefully to 30-day offline grace).</td></tr>
-          <tr><td><code>neural license deactivate</code></td><td>Remove local <code>license.json</code> and revert cleanly to Basic.</td></tr>
-          <tr><td><code>neural license checkout &lt;sku&gt; [--seats N]</code></td><td>Open Paddle checkout in browser and listen on loopback callback.</td></tr>
+          <tr><td><code>neural license features</code></td><td>Display all <strong>17</strong> capabilities tagged <code>UNLOCKED</code>, <code>PRO</code>, <code>ULTIMATE</code>, <code>COMM</code>, or <code>ORG LOCK</code>.</td></tr>
+          <tr><td><code>neural license activate &lt;license-key-or-file&gt;</code></td><td>Activate an <code>NST-...</code> license key online or load an offline license file air-gapped.</td></tr>
+          <tr><td><code>neural license refresh</code></td><td>Refresh your active license online (falls back gracefully to the 30-day offline grace window).</td></tr>
+          <tr><td><code>neural license deactivate</code></td><td>Remove the local license file and revert cleanly to Basic.</td></tr>
+          <tr><td><code>neural license checkout &lt;sku&gt; [--seats N]</code></td><td>Open Paddle checkout in your browser and automatically activate after purchase.</td></tr>
         </tbody>
       </table>
       <p>Locked subcommands exit with code <code>4</code> and display upgrade guidance without deleting data or starting the engine.</p>
@@ -93,31 +95,42 @@ neural</code></pre>
       <table class="meta-table">
         <thead><tr><th>Tier</th><th>Command</th><th>Purpose</th></tr></thead>
         <tbody>
-          <tr><td>Basic</td><td><code>capabilities</code>, <code>catalog</code>, <code>search &lt;q&gt;</code>, <code>pull &lt;id&gt;</code>, <code>models</code>, <code>inspect &lt;gguf&gt;</code></td><td>Hardware discovery and open-source GGUF model management.</td></tr>
+          <tr><td>Basic</td><td><code>capabilities</code>, <code>catalog</code>, <code>search &lt;q&gt;</code>, <code>pull &lt;id&gt;</code>, <code>models</code>, <code>inspect &lt;gguf&gt;</code></td><td>Hardware discovery and open-source <code>.gguf</code> model management.</td></tr>
+          <tr><td>Basic</td><td><code>setup [--goal fast|coding|quality|team|import] [--yes]</code></td><td>Hardware-recommended Starter Setup wizard (<code>--goal team</code> requires Pro).</td></tr>
+          <tr><td>Basic</td><td><code>import-scan [--dir &lt;path&gt;] [--apply]</code></td><td>Zero-copy discovery and registration of existing Ollama, LM Studio, or local <code>.gguf</code> models.</td></tr>
+          <tr><td>Basic</td><td><code>storage [show|set &lt;path&gt;|reset]</code></td><td>View or change the folder where models are stored.</td></tr>
+          <tr><td>Basic</td><td><code>label &lt;model-id&gt; [tag1,tag2,...]</code>, <code>probe-label &lt;model-id&gt;</code></td><td>View/edit specialty tags or benchmark a model across Coding, Math, ToolUse, and Writing and auto-tag it.</td></tr>
+          <tr><td>Basic</td><td><code>memory [evict]</code>, <code>fit &lt;model-id|path&gt; [--apply]</code></td><td>Inspect VRAM/RAM pool residency, evict idle models, and analyze GPU-fit compression plans.</td></tr>
           <tr><td>Basic</td><td><code>run &lt;id&gt; --prompt "..." [--tokens N] [--preset ...]</code></td><td>Single-model inference with KV Prefix Cache and live sparkline.</td></tr>
-          <tr><td>Basic</td><td><code>agent --prompt "..." [--max-steps 4]</code>, <code>tools</code>, <code>demo</code></td><td>Autonomous GBNF tool-calling loop, 14 sandboxed tools, demo model.</td></tr>
+          <tr><td>Basic</td><td><code>verify --prompt "..." [--file &lt;path&gt;] [--cmd "..."] [--max-iters 4] [--model &lt;id&gt;] [--yes]</code></td><td>Build &amp; Test validation loop (write &rarr; run tests &rarr; diagnose &rarr; fix).</td></tr>
+          <tr><td>Basic</td><td><code>agent --prompt "..." [--max-steps 4]</code>, <code>tools</code>, <code>demo</code></td><td>Autonomous sandboxed tool-calling loop, 14 built-in tools, and built-in demo model.</td></tr>
+          <tr><td>Basic</td><td><code>compress &lt;id|path&gt; --quant Q4_K_M|Q3_K_M [--out &lt;path&gt;]</code></td><td>1-click standard GPU-fit compression (free for <code>Q4_K_M</code> &amp; <code>Q3_K_M</code>; other presets require Pro).</td></tr>
+          <tr><td>Basic</td><td><code>ingest &lt;file...&gt; [--clear]</code></td><td>Attach up to 5 individual documents for local chat grounding (folders or &gt;5 docs require Pro).</td></tr>
+          <tr><td>Basic</td><td><code>serve [--model &lt;id&gt;] [--port 11435] [--token &lt;secret&gt;]</code></td><td>Single-model loopback OpenAI-compatible API on <code>127.0.0.1:11435</code> (<code>/health</code>, <code>/v1/models</code>, <code>/v1/chat/completions</code>). Pro adds <code>/mcp</code> and <code>neural-dag-parallel</code>.</td></tr>
+          <tr><td>Basic</td><td><code>exec-config [--devices ...] [--split ...] [--max-seq N] [--workers N] [--kv-cache on|off]</code></td><td>View or update local execution configuration (<code>--hetero on</code> / <code>--secondary-model</code> require Pro).</td></tr>
           <tr><td>Basic</td><td><code>acp</code></td><td>Start VibeGalaxy-compatible ACP v1 stdio bridge.</td></tr>
-          <tr><td>Pro</td><td><code>specialists</code>, <code>router-load &lt;id&gt;</code>, <code>dag --prompt "..."</code></td><td>Embedded semantic router &amp; parallel Task-DAG execution.</td></tr>
-          <tr><td>Pro</td><td><code>perf</code>, <code>perf-hetero</code>, <code>perf-stats</code>, <code>exec-config</code></td><td>Multi-stream batching &amp; GPU+CPU heterogeneous worker benchmarks.</td></tr>
-          <tr><td>Pro</td><td><code>compress</code>, <code>imatrix</code>, <code>bi</code>, <code>quantize</code>, <code>bench-ppl</code>, <code>import-safetensors</code></td><td>Mixed-precision compaction, pruning planner, PPL eval &amp; pure C++ Safetensors import.</td></tr>
-          <tr><td>Pro</td><td><code>ingest &lt;path...&gt;</code>, <code>rag &lt;q&gt;</code>, <code>run --rag</code></td><td>Local document ingestion &amp; HNSW semantic RAG augmentation.</td></tr>
-          <tr><td>Pro</td><td><code>serve [--port 11435] [--token s]</code>, <code>mcp</code>, <code>plugin</code></td><td>Loopback OpenAI + <code>/mcp</code> server, MCP client &amp; native C-ABI tool plugins.</td></tr>
-          <tr><td>Ultimate</td><td><code>probe</code>, <code>regions</code>, <code>weights</code></td><td>Behavioral probing, auto-labeled SQLite regions &amp; weight histograms.</td></tr>
+          <tr><td>Pro</td><td><code>specialists</code>, <code>teams</code>, <code>router-load &lt;id&gt;</code>, <code>dag --prompt "..." [--team &lt;name|id&gt;]</code></td><td>Embedded semantic router, saved visual Model Teams (<code>teams</code> lists saved teams), and parallel Task-DAG execution.</td></tr>
+          <tr><td>Pro</td><td><code>perf</code>, <code>perf-hetero</code>, <code>perf-stats</code></td><td>Multi-stream batching &amp; GPU+CPU heterogeneous worker benchmarks.</td></tr>
+          <tr><td>Pro</td><td><code>imatrix</code>, <code>bi</code>, <code>quantize</code>, <code>bench-ppl</code>, <code>import-safetensors</code></td><td>Importance-matrix calibration, Block-Influence pruning, mixed-precision presets, perplexity evaluation, and Python-free <code>.safetensors</code>-to-<code>.gguf</code> import.</td></tr>
+          <tr><td>Pro</td><td><code>ingest &lt;folder...&gt;</code>, <code>rag &lt;q&gt;</code>, <code>run --rag</code></td><td>Unlimited multi-folder document ingestion &amp; persistent local vector RAG search (<code>.nshnsw</code>).</td></tr>
+          <tr><td>Pro</td><td><code>mcp</code>, <code>plugin</code></td><td>External MCP client (<code>stdio</code>/<code>http</code>) and custom tool plugins (<code>.dll</code>/<code>.so</code>).</td></tr>
+          <tr><td>Ultimate</td><td><code>probe</code>, <code>regions</code>, <code>weights</code></td><td>Behavioral probing, auto-labeled model regions &amp; layer weight histograms.</td></tr>
           <tr><td>Ultimate</td><td><code>circuit ablate|moe|steer</code></td><td>Live layer ablation, MoE expert bias/mask &amp; CAA steering vectors.</td></tr>
           <tr><td>Ultimate</td><td><code>carve-moe</code>, <code>merge --method slerp|ties|dare</code>, <code>lineage</code></td><td>Physical MoE carving, model merging &amp; lineage tree view.</td></tr>
-          <tr><td>Ultimate</td><td><code>curate-dataset</code>, <code>train-lora</code>, <code>bake-lora</code>, <code>trainer-plugin</code></td><td>JSONL curation, multi-layer backprop / Healing LoRA, GGUF baking &amp; trainer plugins.</td></tr>
+          <tr><td>Ultimate</td><td><code>curate-dataset</code>, <code>train-lora</code>, <code>bake-lora</code>, <code>trainer-plugin</code></td><td>JSONL curation, multi-layer LoRA / Healing LoRA training, <code>.gguf</code> baking &amp; custom trainer plugins.</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="section-card" id="tui">
       <h2>Interactive TUI Slash Commands</h2>
-      <p>Launch <code>neural</code> with no arguments to enter the live TUI showing active model, <code>tok/s</code>, Air-Gap/RAG flags, active plan badge, and layer sparkline:</p>
+      <p>Launch <code>neural</code> with no arguments to enter the live TUI with <code>/</code> command autocomplete, active model badge, <code>tok/s</code>, Air-Gap/RAG flags, active plan badge, and layer sparkline:</p>
       <ul>
-        <li><strong>Always Free:</strong> <code>/help</code>, <code>/license</code>, <code>/catalog</code>, <code>/pull</code>, <code>/models</code>, <code>/use</code>, <code>/preset</code>, <code>/telemetry</code>, <code>/demo</code>, <code>/tools</code>, <code>/run-tool</code>, <code>/airgap</code>, <code>/audit</code>, <code>/status</code>, <code>/quit</code>.</li>
-        <li><strong>Pro:</strong> <code>/router</code>, <code>/dag</code>, <code>/compress</code>, <code>/rag</code>, <code>/ingest</code>, <code>/rag-search</code>, <code>/perf</code>, <code>/perf-stats</code>, <code>/serve</code>, <code>/plugin</code>, <code>/mcp</code>.</li>
-        <li><strong>Ultimate:</strong> <code>/probe</code>, <code>/weights</code>, <code>/ablate</code>, <code>/steer</code>, <code>/clear-circuit</code>, <code>/lora</code>, <code>/lineage</code>.</li>
+        <li><strong>Basic (Always Free):</strong> <code>/model</code> (alias <code>/use</code>), <code>/models</code>, <code>/catalog</code>, <code>/search</code>, <code>/pull</code>, <code>/import</code>, <code>/import-scan</code>, <code>/label</code>, <code>/probe-label</code>, <code>/storage</code>, <code>/settings</code>, <code>/setup</code>, <code>/compact</code>, <code>/context</code>, <code>/mode</code>, <code>/agent</code>, <code>/verify</code>, <code>/tools</code>, <code>/audit</code>, <code>/preset</code>, <code>/airgap</code>, <code>/telemetry</code>, <code>/demo</code>, <code>/theme</code>, <code>/license</code>, <code>/status</code>, <code>/clear</code>, <code>/help</code>, <code>/quit</code> (aliases <code>/exit</code>, <code>/q</code>).</li>
+        <li><strong>Basic (Single-File / Loopback) &amp; Pro (Full):</strong> <code>/ingest</code> (up to 5 individual files free; folders/&gt;5 docs on Pro), <code>/serve</code> (single-model OpenAI-compatible API free; <code>/mcp</code> &amp; <code>neural-dag-parallel</code> on Pro).</li>
+        <li><strong>Pro:</strong> <code>/team</code>, <code>/router</code>, <code>/dag</code>, <code>/rag</code>, <code>/rag-search</code>, <code>/mcp</code>.</li>
       </ul>
+      <p>For advanced compaction, probing, circuit manipulation, MoE carving, merging, and LoRA training workflows, use the corresponding <code>neural</code> shell subcommands above or the visual <strong>Neural Studio Desktop</strong> workbench.</p>
     </section>
   </main>
 

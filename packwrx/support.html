@@ -55,11 +55,11 @@
 
       <h2>Toolchain Diagnostics (<code>packwrx doctor</code>)</h2>
       <p>
-        Before building installers locally or in CI, run <code>packwrx doctor</code> to verify runtime dependencies (<code>PySide6</code>, <code>py7zr</code>, <code>psutil</code>, <code>pydantic</code>, <code>PyInstaller</code>) and active install metadata.
+        Before building installers locally or in CI, run <code>packwrx doctor</code> to verify required packaging dependencies and active install metadata.
       </p>
       <ul>
-        <li><strong>Manifest Validation:</strong> Always run <code>packwrx validate &lt;manifest.packwrx.json&gt;</code> before <code>packwrx build</code> to catch missing SVG/ICO artwork, broken Python hook imports, or invalid theme keys early.</li>
-        <li><strong>Headless Linux / Container Builds:</strong> Set <code>QT_QPA_PLATFORM=offscreen</code> when testing Qt6 wizard instantiation on headless CI runners without an X11/Wayland display server.</li>
+        <li><strong>Manifest Validation &amp; Live Preview:</strong> Always run <code>packwrx validate &lt;manifest.packwrx.json&gt;</code> before <code>packwrx build</code> to catch missing SVG/ICO artwork, broken Python hook imports, or invalid theme keys early, and use <code>packwrx preview &lt;manifest.packwrx.json&gt;</code> to inspect the wizard without installing.</li>
+        <li><strong>Headless Linux / SSH Execution:</strong> Pass <code>--headless</code> or <code>--tui</code> on servers or CI environments without a desktop display server.</li>
         <li><strong>PATH Refresh After Self-Install:</strong> When installing PackWrx on Windows with PATH integration enabled, open a new PowerShell or terminal window so updated User <code>PATH</code> entries (<code>%LOCALAPPDATA%\Programs\PackWrx\bin</code>) take effect.</li>
       </ul>
 
@@ -89,8 +89,32 @@
             <td>Overrides the default destination directory during silent, updater, or interactive installer execution.</td>
           </tr>
           <tr>
+            <th><code>--list-components</code></th>
+            <td>Displays the installer's optional and required component catalog and exits.</td>
+          </tr>
+          <tr>
+            <th><code>--components &lt;ids&gt;</code></th>
+            <td>Selects components to install (<code>all</code>, <code>default</code>, <code>minimal</code>, <code>none</code>, or comma-separated IDs; repeatable).</td>
+          </tr>
+          <tr>
+            <th><code>--skip-components &lt;ids&gt;</code></th>
+            <td>Excludes specified optional components from installation (repeatable).</td>
+          </tr>
+          <tr>
+            <th><code>--headless</code> / <code>--tui</code></th>
+            <td>Runs an interactive terminal installer without requiring a graphical display (ideal for SSH sessions and servers).</td>
+          </tr>
+          <tr>
+            <th><code>--remote-user &lt;user&gt;</code></th>
+            <td>Username for authenticated online repository installs during unattended runs.</td>
+          </tr>
+          <tr>
+            <th><code>--remote-pass-env &lt;var&gt;</code></th>
+            <td>Environment variable holding the password for authenticated online repository installs.</td>
+          </tr>
+          <tr>
             <th><code>--check-updates</code> / <code>--apply-update</code></th>
-            <td>Invoked on installed <code>uninstall.exe</code> or <code>packwrx-updater</code> to check for or apply SHA-256 verified online updates (supports <code>--update-ui</code> and <code>--json</code>).</td>
+            <td>Invoked on installed <code>uninstall.exe</code> or <code>packwrx-updater</code> to check for or apply automatic integrity-verified online updates (supports <code>--update-ui</code> and <code>--json</code>).</td>
           </tr>
           <tr>
             <th><code>--no-add-to-path</code></th>
@@ -103,10 +127,6 @@
           <tr>
             <th><code>--no-launch</code></th>
             <td>Prevents launching the target application at the end of silent installation.</td>
-          </tr>
-          <tr>
-            <th><code>PACKWRX_PYTHON</code></th>
-            <td>Used by HoneaDevWrx build scripts (<code>publish-windows.ps1</code>, <code>publish-linux.sh</code>, etc.) to target a specific virtualenv Python interpreter containing PackWrx.</td>
           </tr>
         </tbody>
       </table>

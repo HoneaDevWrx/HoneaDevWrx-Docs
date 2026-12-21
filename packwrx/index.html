@@ -51,7 +51,7 @@
         <span class="badge">Software Development Tools &bull; PackWrx (MIT Open Source)</span>
         <h1>PackWrx User Guide &amp; Reference</h1>
         <p>
-          <strong>PackWrx</strong> is a modern Pure-Python &amp; PySide6 cross-platform Online &amp; Offline installer builder released under the permissive <strong>MIT License</strong>. Package payloads, SVG/ICO branding, custom JSON wizard pages, dependency probes, UAC/global scope configuration, remote repository transports (HTTPS, Azure Blob, AWS S3, FTP/FTPS, SFTP), managed periodic updates, and Python hooks into single-file Windows (<code>.exe</code>) and Linux (<code>.run</code>) installers &mdash; powering HoneaDevWrx desktop tools and your own software.
+          <strong>PackWrx</strong> is a modern cross-platform Online &amp; Offline installer builder released under the permissive <strong>MIT License</strong>. Package payloads, SVG/ICO branding, custom JSON wizard pages, multi-component selection, dependency probes, UAC/global scope configuration, remote repository transports (HTTPS, Azure Blob, AWS S3, FTP/FTPS, SFTP), automatic integrity-verified updates, and Python hooks into single-file Windows (<code>.exe</code>) and Linux (<code>.run</code>) installers &mdash; powering HoneaDevWrx desktop tools and your own software.
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#packwrx">Download PackWrx</a>
@@ -72,20 +72,20 @@
     <section class="section-card" id="overview">
       <h2>Overview &amp; MIT Open-Source Licensing</h2>
       <p>
-        Legacy Windows setup wizards look dated and force Windows-only DSL scripts, while Linux users are often left without unified graphical/SSH installers or managed update checks. <strong>PackWrx</strong> solves both with a declarative <code>*.packwrx.json</code> schema, Online &amp; Offline installation modes, Per-User or Global system scope (Windows UAC / Linux <code>pkexec</code> or <code>sudo</code>), existing-install replacement prompts, curated dark PySide6 wizard themes, headless ANSI fallback over SSH, silent automation flags, and Python lifecycle hooks &mdash; 100% free and MIT-licensed for everyone.
+        Legacy Windows setup wizards look dated and force Windows-only DSL scripts, while Linux users are often left without unified graphical/SSH installers or managed update checks. <strong>PackWrx</strong> solves both with a declarative <code>*.packwrx.json</code> schema, Online &amp; Offline installation modes, optional multi-component <code>packages</code> catalogs, Per-User or Global system scope (Windows UAC / Linux <code>pkexec</code> or <code>sudo</code>), existing-install replacement prompts, curated dark wizard themes, interactive terminal fallback (<code>--headless</code> / <code>--tui</code>) over SSH, silent automation flags, and Python lifecycle hooks &mdash; 100% free and MIT-licensed for everyone.
       </p>
 
       <figure class="screenshot-figure">
-        <img src="../assets/images/packwrx-welcome.png" alt="PackWrx self-installer welcome screen showing modern dark frameless Qt6 wizard" />
-        <figcaption>PackWrx Self-Installer Welcome — Dark frameless Qt6 setup wizard featuring curated brand accents, step navigation rail, and feature highlight cards.</figcaption>
+        <img src="../assets/images/packwrx-welcome.png" alt="PackWrx self-installer welcome screen showing modern dark frameless setup wizard" />
+        <figcaption>PackWrx Self-Installer Welcome — Dark frameless setup wizard featuring curated brand accents, step navigation rail, and feature highlight cards.</figcaption>
       </figure>
 
       <div class="doc-toc">
         <a href="#installation">1. Installing PackWrx</a>
-        <a href="#cli-workflow">2. CLI Commands &amp; Online Repos</a>
-        <a href="#themes-showcase">3. Themes, Custom Pages &amp; Hooks</a>
+        <a href="#cli-workflow">2. CLI Commands, Multi-Component &amp; Online Repos</a>
+        <a href="#themes-showcase">3. Themes, Manifest Example, Custom Pages &amp; Hooks</a>
         <a href="#install-receipts">4. Per-User / Global UAC Scope, Replacement &amp; Uninstall</a>
-        <a href="#self-update">5. Managed Periodic SHA-256 Updates</a>
+        <a href="#self-update">5. Automatic Integrity-Verified Updates</a>
       </div>
     </section>
 
@@ -112,7 +112,7 @@
           </tr>
           <tr>
             <th>Python Package (Source / CI)</th>
-            <td>Install directly into any Python 3.11+ virtualenv from the public MIT repository: <code>pip install git+https://github.com/HoneaDevWrx/PackWrx.git</code> (add <code>[sftp]</code> for SFTP Paramiko support).</td>
+            <td>Install directly into any Python 3.11+ virtualenv from the public MIT repository: <code>pip install git+https://github.com/HoneaDevWrx/PackWrx.git</code> (add <code>[sftp]</code> for optional SFTP support).</td>
             <td><code>packwrx</code> console entrypoint</td>
           </tr>
         </tbody>
@@ -136,7 +136,7 @@
         <tbody>
           <tr>
             <th><code>packwrx doctor</code></th>
-            <td>Prints PackWrx version, Python runtime path, and availability of <code>PySide6</code>, <code>py7zr</code>, <code>psutil</code>, <code>pydantic</code>, and <code>PyInstaller</code>.</td>
+            <td>Prints PackWrx version, Python runtime path, and checks required packaging dependencies and active install metadata.</td>
           </tr>
           <tr>
             <th><code>packwrx init ./my-app</code></th>
@@ -147,8 +147,12 @@
             <td>Validates the declarative JSON schema, artwork paths, theme overrides, and dependency probe definitions before packaging.</td>
           </tr>
           <tr>
+            <th><code>packwrx preview &lt;manifest.packwrx.json&gt;</code></th>
+            <td>Opens a live interactive preview of the installer wizard UI (theme, branding, custom pages, and component options) without installing any files.</td>
+          </tr>
+          <tr>
             <th><code>packwrx archive &lt;src&gt; &lt;out.7z&gt;</code></th>
-            <td>Packs a staged directory into an internal <code>.7z</code> or <code>.zip</code> payload archive and prints byte size and SHA-256 checksum.</td>
+            <td>Packs a staged directory into an internal <code>.7z</code> or <code>.zip</code> payload archive and prints byte size and integrity checksum.</td>
           </tr>
           <tr>
             <th><code>packwrx build manifest.packwrx.json [--archive a.7z | --online]</code></th>
@@ -156,27 +160,74 @@
           </tr>
           <tr>
             <th><code>packwrx repo-manifest &lt;assets_dir&gt; --version &lt;ver&gt;</code></th>
-            <td>Generates a SHA-256 verified <code>latest.json</code> repository manifest (<code>packwrx</code> or <code>hdw_downloads</code> format) for Online installers and periodic updaters.</td>
+            <td>Generates an integrity-verified <code>latest.json</code> repository manifest for Online installers and periodic updaters.</td>
           </tr>
           <tr>
             <th><code>packwrx update check</code> / <code>install</code></th>
-            <td>Queries the public HTTPS release feed, compares CalVer/SemVer tags, downloads the platform asset, verifies SHA-256 digests, and stages an in-place upgrade.</td>
+            <td>Queries the public HTTPS release feed, compares release version tags, downloads the platform asset, verifies integrity automatically, and stages an in-place upgrade.</td>
           </tr>
         </tbody>
       </table>
 
+      <h3>Multi-Component Installers &amp; Runtime Selection Flags</h3>
+      <p>
+        Add an optional <code>packages</code> array in your <code>*.packwrx.json</code> manifest to let users choose which components to install (for example, Desktop App, CLI tool, or optional extras) using <code>id</code>, <code>name</code>, <code>description</code>, <code>default_selected</code>, <code>required</code>, and <code>archive_path</code> / <code>remote_path</code> entries. At runtime, built installers expose:
+      </p>
+      <ul>
+        <li><code>--list-components</code> &mdash; Prints the product component catalog and exits.</li>
+        <li><code>--components &lt;ids&gt;</code> &mdash; Selects components (<code>all</code>, <code>default</code>, <code>minimal</code>, <code>none</code>, or comma-separated IDs; repeatable).</li>
+        <li><code>--skip-components &lt;ids&gt;</code> &mdash; Excludes specific optional components (repeatable).</li>
+        <li><code>--headless</code> / <code>--tui</code> &mdash; Runs an interactive terminal installer without a GUI (ideal for SSH and servers).</li>
+        <li><code>--remote-user &lt;user&gt;</code> &amp; <code>--remote-pass-env &lt;var&gt;</code> &mdash; Supplies username and password environment variable for authenticated online repositories during unattended runs.</li>
+      </ul>
+
       <h3>Online Installer Providers &amp; Credential Handling</h3>
       <ul>
-        <li><strong>Supported Transports:</strong> Configure <code>online.provider</code> as <code>https</code> / <code>http</code> / <code>url</code>, <code>azure_blob</code>, <code>aws_s3</code>, <code>ftp</code>, <code>ftps</code> (TLS &ge; 1.2 + <code>PROT P</code>), or <code>sftp</code> (<code>paramiko</code> with optional <code>host_key_sha256</code> pinning).</li>
-        <li><strong>Built-In Sealed Keys or User Prompt:</strong> Embed read-only keys at build time via <code>${ENV_VAR}</code> placeholders (sealed in <code>credentials.seal</code> and stripped from installed JSON; runtime secrets stored in Win32 DPAPI or owner-only POSIX AEAD keyfiles), or set <code>auth.require_user_prompt: true</code> to prompt for username/password with live <strong>Test Connection</strong> verification before installing.</li>
+        <li><strong>Supported Transports:</strong> Configure <code>online.provider</code> as <code>https</code> / <code>http</code> / <code>url</code>, <code>azure_blob</code>, <code>aws_s3</code>, <code>ftp</code>, <code>ftps</code> (TLS &ge; 1.2 + <code>PROT P</code>), or <code>sftp</code> (with optional <code>host_key_sha256</code> pinning).</li>
+        <li><strong>Built-In Protected Keys or User Prompt:</strong> Embed read-only keys at build time via <code>${ENV_VAR}</code> placeholders (sealed inside the bundle and stripped from installed JSON; runtime secrets are stored locally using your operating system's credential protection), or set <code>auth.require_user_prompt: true</code> to prompt for username/password with live <strong>Test Connection</strong> verification before installing.</li>
       </ul>
     </section>
 
     <section class="section-card" id="themes-showcase">
-      <h2>3. Curated Theme Presets, Custom Pages &amp; Python Hooks</h2>
+      <h2>3. Curated Theme Presets, Manifest Example, Custom Pages &amp; Python Hooks</h2>
       <p>
-        Set <code>"theme": { "preset": "..." }</code> in your <code>*.packwrx.json</code> manifest to adopt any curated theme preset (<code>honeadevwrx</code>, <code>vibegalaxy</code>, <code>vibegalaxy-cli</code>, <code>cmakevis</code>, <code>pkgman</code>, <code>obsidian-dark</code>, or <code>daylight-light</code>), or customize accent colors, surface tones, SVG/ICO icons, and custom wizard pages directly in JSON.
+        Set <code>"theme": { "preset": "..." }</code> in your <code>*.packwrx.json</code> manifest to adopt any curated theme preset (<code>honeadevwrx</code>, <code>vibegalaxy</code>, <code>vibegalaxy-cli</code>, <code>neuralstudio</code>, <code>cmakevis</code>, <code>pkgman</code>, <code>obsidian-dark</code>, or <code>daylight-light</code>), or customize accent colors, surface tones, SVG/ICO icons, and custom wizard pages directly in JSON.
       </p>
+
+      <h3>Minimal <code>*.packwrx.json</code> Example</h3>
+      <pre><code>{
+  "schema_version": 1,
+  "app": {
+    "id": "my-tool",
+    "name": "MyTool",
+    "version": "1.0.0",
+    "publisher": "Example Org"
+  },
+  "payload": {
+    "source_dir": "./dist",
+    "main_executable": "MyTool.exe",
+    "linux_executable": "mytool"
+  },
+  "packages": [
+    { "id": "app", "name": "Desktop App", "required": true, "default_selected": true },
+    { "id": "cli", "name": "CLI Tools", "default_selected": true }
+  ],
+  "theme": { "preset": "obsidian-dark" },
+  "hooks": { "script": "hooks/my_hooks.py" }
+}</code></pre>
+
+      <h3>Minimal Python Hook Snippet (<code>hooks/my_hooks.py</code>)</h3>
+      <pre><code>from packwrx.engine.hooks import InstallContext, PackWrxHooks
+
+class MyToolHooks(PackWrxHooks):
+    def before_install(self, ctx: InstallContext) -> None:
+        ctx.log("Preparing environment before extraction...")
+
+    def after_extract(self, ctx: InstallContext) -> None:
+        ctx.log(f"Extracted {len(ctx.installed_files)} files into {ctx.install_dir}")
+
+    def after_install(self, ctx: InstallContext) -> None:
+        ctx.log("Post-install configuration complete.")</code></pre>
 
       <figure class="screenshot-figure">
         <img src="../assets/images/packwrx-theme-vibegalaxy.png" alt="PackWrx VibeGalaxy theme preset installer wizard" />
@@ -211,9 +262,9 @@
     </section>
 
     <section class="section-card" id="self-update">
-      <h2>5. Managed Periodic SHA-256 Updates</h2>
+      <h2>5. Automatic Integrity-Verified Updates</h2>
       <p>
-        When built with <code>online.enabled</code> and <code>online.auto_update</code>, PackWrx installs a unified maintenance/updater runtime (<code>uninstall.exe</code> / <code>uninstall</code> when <code>uninstaller.mode = "gui"</code>, or headless <code>packwrx-updater</code> when <code>uninstaller.mode</code> is <code>"script"</code> or <code>"none"</code>) and registers a background check schedule (Windows Task Scheduler or Linux <code>systemd</code> user/system timers with cron fallback). Updates verify 64-character SHA-256 digests, honor running-process deferral, support Skip Version / Check-Only / Notify / Auto modes, and replace old packages in place cleanly. Standalone PackWrx installs also support <code>packwrx update check</code> and <code>packwrx update install</code>.
+        When built with <code>online.enabled</code> and <code>online.auto_update</code>, PackWrx installs a unified maintenance/updater runtime (<code>uninstall.exe</code> / <code>uninstall</code> when <code>uninstaller.mode = "gui"</code>, or headless <code>packwrx-updater</code> when <code>uninstaller.mode</code> is <code>"script"</code> or <code>"none"</code>) and registers a background check schedule (Windows Task Scheduler or Linux <code>systemd</code> user/system timers with cron fallback). Updates perform automatic integrity verification, honor running-process deferral, support Skip Version / Check-Only / Notify / Auto modes, and replace old packages in place cleanly. Standalone PackWrx installs also support <code>packwrx update check</code> and <code>packwrx update install</code>.
       </p>
     </section>
   </main>

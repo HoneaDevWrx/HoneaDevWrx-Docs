@@ -42,18 +42,18 @@
       <span class="badge">Agentic AI Tools &bull; Neural Studio Support</span>
       <h1>Support, Diagnostics &amp; Troubleshooting</h1>
       <div class="callout">
-        Need help with installation, GPU backends, or licensing? Email <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a> and include the output of <code>neural --capabilities</code> and <code>neural license status</code>.
+        Need help with installation, GPU acceleration, or licensing? Email <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a> and include the output of <code>neural --capabilities</code> and <code>neural license status</code>.
       </div>
 
       <h2>Common Issues &amp; Fixes</h2>
       <ul>
-        <li><strong>CUDA GPU not detected:</strong> Ensure the optional <strong>NVIDIA CUDA Backend (<code>cuda-backend</code>)</strong> component was selected during PackWrx install and current NVIDIA drivers (<code>nvidia-smi</code>) are installed. Verify via <code>neural --capabilities</code>.</li>
-        <li><strong>Out-of-VRAM on large models:</strong> Switch the load preset to <code>LowVram</code>, lower context size, enable <code>Q4_0</code> / <code>Q8_0</code> KV cache quantization, or compress the GGUF to <code>IQ4_XS</code> (Pro) or carve MoE experts (Ultimate).</li>
+        <li><strong>NVIDIA CUDA GPU not detected:</strong> Ensure the optional <strong>NVIDIA CUDA Backend (<code>cuda-backend</code>)</strong> component was selected during install and current NVIDIA drivers (<code>nvidia-smi</code>) are installed. Verify via <code>neural --capabilities</code>.</li>
+        <li><strong>Out-of-VRAM on large models:</strong> Switch the load preset to <code>LowVram</code>, lower context size, enable <code>Q4_0</code> / <code>Q8_0</code> KV cache quantization, click <strong>Free Idle VRAM</strong> (<code>neural memory evict</code>), shrink with free <strong>Basic 1-click GPU-fit compression (<code>Q4_K_M</code> / <code>Q3_K_M</code>)</strong>, use <code>IQ4_XS</code> (Pro), or carve MoE experts (Ultimate).</li>
         <li><strong>Cloud / Web tool blocked:</strong> <strong>Air-Gap Local-Only Lock</strong> is enabled by default. Toggle it off in the Studio header or via <code>/airgap off</code> in the CLI TUI (if allowed by <code>org-policy.json</code>).</li>
-        <li><strong>License not unlocking both GUI and CLI:</strong> Both frontends share one <code>license.json</code> (<code>%LOCALAPPDATA%\NeuralStudio\license.json</code> on Windows; <code>$XDG_DATA_HOME/NeuralStudio/license.json</code> on Linux). Run <code>neural license status</code> to verify path, device hash, and grace status.</li>
-        <li><strong>Offline / air-gapped activation:</strong> Paste your encrypted offline lease token into <strong>License &amp; Plan</strong> or run <code>neural license activate "&lt;offline-token&gt;"</code>. Zero network access is required.</li>
-        <li><strong>Linux / WSLg display issues:</strong> Ensure <code>libgtk-4-1</code> is installed and launch with <code>DISPLAY=:0</code> (<code>NeuralStudio.Linux</code> sets <code>GDK_BACKEND=x11</code> automatically inside WSL). If Mesa software rendering glitches, try <code>GSK_RENDERER=cairo</code>.</li>
-        <li><strong>Clean uninstall:</strong> Run <code>uninstall.exe</code> (Windows) or <code>uninstall</code> (Linux) inside your install folder (supports <code>--silent</code>). Your downloaded models in <code>models/</code> are preserved unless you remove them manually.</li>
+        <li><strong>License not unlocking both GUI and CLI:</strong> Both frontends share one <code>license.json</code> (<code>%LOCALAPPDATA%\NeuralStudio\license.json</code> on Windows; <code>$XDG_DATA_HOME/NeuralStudio/license.json</code> on Linux). Run <code>neural license status</code> to verify the path and grace status.</li>
+        <li><strong>Offline / air-gapped activation:</strong> Paste your offline license file into <strong>License &amp; Plan</strong> or run <code>neural license activate &lt;license-key-or-file&gt;</code>. Zero network access is required.</li>
+        <li><strong>Linux &amp; WSL2 display issues:</strong> Under WSL2, confirm WSLg is enabled (Windows 11 / updated WSL) and keep models on native Linux storage (such as <code>~/models</code>) rather than <code>/mnt/c</code> or <code>/mnt/d</code>. If graphical rendering flickers inside a VM or WSL2 session, switch to software rendering in your desktop environment or use the standalone <code>neural</code> CLI directly in your terminal.</li>
+        <li><strong>Clean uninstall:</strong> Run <code>uninstall.exe</code> (Windows) or <code>./uninstall</code> (Linux) inside your install folder (supports <code>--silent</code>). Your downloaded models in <code>models/</code> are preserved unless you remove them manually.</li>
       </ul>
 
       <h2>Support Coverage by Plan</h2>

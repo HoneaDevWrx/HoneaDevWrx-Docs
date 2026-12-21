@@ -16,19 +16,19 @@
 8. [Pre-Flight Install Preview & Dual-Mode CMake Source Editor](#8-pre-flight-install-preview--dual-mode-cmake-source-editor)
 9. [Build Execution Pipeline, Smart Auto-Scroll & Diagnostic Correlation](#9-build-execution-pipeline-smart-auto-scroll--diagnostic-correlation)
 10. [Visual Studio Code Integration & CLI Reference](#10-visual-studio-code-integration--cli-reference)
-11. [Downloads, Managed Periodic Updates & Licensing](#11-downloads-managed-periodic-updates--licensing)
+11. [Pricing, Editions, License Activation & Automatic Updates](#11-pricing-editions-license-activation--automatic-updates)
 
 ---
 
 ## 1. Projects, Subprojects & Baseline Snapshots
 
-Download the latest PackWrx Windows Online or Offline Installer (`CMakeVis-Online-Setup-*.exe` / `CMakeVis-Setup-*.exe`) or Linux GTK4 PackWrx Online or Offline Installer (`.run`) from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis) (latest-only release hosting with `SHA256SUMS.txt`). Installers support Per-User or Global (UAC / `pkexec`) scope, detect and cleanly replace older versions, and register **PackWrx** periodic SHA-256 update checks (also accessible via **Help -> Check for Updates...**); Microsoft Store MSIX installs remain Store-managed.
+Download the latest Windows Online or Offline Installer (`CMakeVis-Online-Setup-*.exe` / `CMakeVis-Setup-*.exe`) or Linux Online or Offline Installer (`.run`) from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis). Installers support Per-User or Global (UAC / `pkexec`) scope, detect and cleanly replace older versions, and schedule automatic integrity-verified updates (also accessible via **Help -> Check for Updates...**); Microsoft Store package installs remain Store-managed.
 
 - **Clean Startup Canvas:** Launching CMakeVis opens an empty workspace (`UntitledProject`, CMake `3.24`, `C++20`) with generated in-memory system default presets ready for greenfield authoring or opening an existing repository.
 - **New Project:** Select **Project -> New Project** and designate a root directory; CMakeVis initializes the workspace root without writing unsolicited files to disk.
 - **Open Folder:** Select **Project -> Open Folder** (or launch with `--open <path>`) to asynchronously parse root and nested `add_subdirectory(...)` `CMakeLists.txt` files, `.cmake` includes, `CMakePresets.json` / `CMakeUserPresets.json` (including `"include"` chains), `vcpkg.json` / `vcpkg-configuration.json` + local port overlays, `conanfile.txt` / `conanfile.py`, and existing `CMakeCache.txt` or CMake File-API replies.
 - **Subprojects & Path Localization:** Click **`+ Subproject`** in the **Project** ribbon or **Explorer** to register a relative subdirectory (for example `libs/core_math` or `apps/studio_gui`). File pickers and unassigned local source scanners automatically filter and display paths relative to that subproject.
-- **Baseline Snapshots:** Opening a repository captures a per-target baseline snapshot (`CaptureBaseline`) so individual targets can later be reverted to disk state.
+- **Baseline Snapshots:** Opening a repository captures a per-target baseline snapshot so individual targets can later be reverted to disk state.
 - **Local Workstation Preferences:** Recent workspace history and custom executable overrides (`cmake`, `ninja`, `vcpkg`, and VS Code CLI paths) persist locally in `%LocalAppData%\CMakeVis\settings.json` on Windows and `~/.local/share/CMakeVis/settings.json` on Linux.
 
 ---
@@ -57,7 +57,7 @@ Download the latest PackWrx Windows Online or Offline Installer (`CMakeVis-Onlin
   - `Hand Pan` & Always-On Gestures: Pan via `Hand Pan` or anytime in `Pointer` mode via middle-mouse drag, mouse wheel zoom (`0.08x–3.0x`), two-finger pinch/pan, or the floating bottom-right HUD.
   - `Connect Targets` & Cycle Detection: Live rubber-band wires preview green when valid or red when invalid (self-link, linking from imported target, linking an executable, duplicate edge, or circular dependency detected via breadth-first traversal).
   - `+ Package / Ext`: Opens the four-tab **Add Package / External Library** modal (`vcpkg`, `Conan`, `ExternalProject`, `FetchContent`) with `Quick Pick Popular Package...` catalog auto-fill for package names, `find_package`/Conan references, and imported `::` targets.
-- **Filtering & Layouts:** Filter by target name (`Search / dim...`), subproject, preset filter modes, or `Filter Targets...` (`GraphFilterModal`). Toggle `Tree Glow` for directional neighborhood highlighting, and switch between `Layered Flow` and `Subproject Clusters`.
+- **Filtering & Layouts:** Filter by target name (`Search / dim...`), subproject, preset filter modes, or `Filter Targets...`. Toggle `Tree Glow` for directional neighborhood highlighting, and switch between `Layered Flow` and `Subproject Clusters`.
 - **Background `OBJECT` Libraries:** `OBJECT` libraries live off-canvas under **Object Libs** / **Explorer -> Object Libraries -> Manage** (`$<TARGET_OBJECTS:...>`), while File-API enrichment filters internal `ZERO_CHECK`, `ALL_BUILD`, `*_autogen`, and `_deps/` clutter.
 
 | Graph Element | Visual Style & Semantics |
@@ -131,13 +131,25 @@ Use **Reset Properties to Defaults** to clear properties while retaining files/l
 
 CMakeVis locates `code` / `code.cmd` and provides direct launch buttons in the **Project** ribbon (`Open in VS Code`), **Left Explorer** subproject rows (`VS Code`), **Target Information** (`VS Code`, `Folder in Code`, and per-file `Code`), **CMake Source** (`Open in VS Code`), and **Diagnostics** (`code -g <file>:<line>`).
 
-For VS Code preset synchronization and CLI arguments (`--open`, `--preset`, `--self-test`, and `--self-test --screenshot`), see the [VS Code Companion Extension Guide](VSCODE_EXTENSION.md).
+For VS Code preset synchronization and CLI arguments (`--open` and `--preset`), see the [VS Code Companion Extension Guide](VSCODE_EXTENSION.md).
 
 ---
 
-## 11. Downloads, Managed Periodic Updates & Licensing
+## 11. Pricing, Editions, License Activation & Automatic Updates
 
-- **CMakeVis Basic (Free Forever)** provides full read-only inspection; **CMakeVis Pro** ($7.99/mo or $79/yr, personal/solo up to 3 Windows & Linux machines) and **CMakeVis Commercial** ($12.99/seat/mo or $129/seat/yr, transferable company seats with Priority Support) unlock visual authoring, surgical/combined export, preset editing, and live build execution with a 30-day encrypted offline license.
-- **Pro & Commercial License Panel:** Active Pro and Commercial users see their current tier status without lower-tier upgrade prompts, and a **Switch / Replace License Key** toggle for applying a replacement key.
-- **Self-Service Portal & Commercial Governance:** Manage subscriptions, B2B VAT/Tax ID PDF invoices, activated machines, and email-verified key rotation at [www.honeadevwrx.com/manage](https://www.honeadevwrx.com/manage). On Commercial accounts, shared `CMV-...` keys and encrypted offline desktop tokens are blocked from portal access (billing-owner email verification is required), and reducing seat counts automatically trims oldest-seen excess activations.
+| Edition | Pricing | What's Included |
+| --- | --- | --- |
+| **Basic** | **Free forever** | Read-only visual inspection of dependency graphs, File-API replies, presets, flags, packages, and install layouts; PNG dependency graph export; free VS Code extension. |
+| **Pro** | **$7.99/mo** or **$79/yr** | Full visual authoring, surgical/hierarchical export, Presets & dual `vcpkg`/Conan studio, live configure/build/install pipeline, up to **3 personal machines** (Windows & Linux), and **30-day offline grace**. |
+| **Commercial** | **$12.99/seat/mo** or **$129/seat/yr** | Everything in Pro plus organizational rights, **3 activations per seat**, transferable company seats, B2B invoices, and **Priority Support**. |
+
+### Activating Your License Key
+
+1. Purchase a Pro or Commercial plan at [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing?category=dev-tools) to receive your `CMV-...` license key.
+2. Inside CMakeVis, open **Help -> License & Support...** (you can also use **Report Bug / Request Feature** directly from this dialog).
+3. Paste your `CMV-...` license key and click **Activate**. Once activated, CMakeVis displays your active edition status cleanly with a **Switch / Replace License Key** toggle for replacement keys.
+
+- **30-Day Offline Grace:** Activated Pro and Commercial licenses work offline for up to **30 days** between automatic background refreshes while online.
+- **Self-Service Portal & Commercial Governance:** Manage subscriptions, B2B VAT/Tax ID PDF invoices, activated machines, and replacement keys at [www.honeadevwrx.com/manage](https://www.honeadevwrx.com/manage). On Commercial accounts, billing-owner email verification is required to access the portal (shared team keys and offline license files cannot sign into `/manage`), and reducing seat counts automatically trims oldest-seen excess activations.
+- **Automatic Updates (Windows & Linux Direct Installs):** Direct installer builds (Windows `.exe` and Linux `.run`) check periodically for newer releases with automatic integrity-verified updates, and **Help -> Check for Updates...** (or the **About** modal) launches the updater without interrupting active builds. Microsoft Store package installs remain managed by the Microsoft Store.
 - **Links:** [Software Development Tools](https://www.honeadevwrx.com/products/dev-tools) | [Downloads](https://www.honeadevwrx.com/downloads#cmakevis) | [Pricing](https://www.honeadevwrx.com/pricing?category=dev-tools)

@@ -22,25 +22,25 @@ Official product user guides, CLI and IDE integration references, troubleshootin
   - Support & CLI Reference: [`cmakevis/support.html`](cmakevis/support.html)
   - Privacy Policy: [`cmakevis/privacy-policy.html`](cmakevis/privacy-policy.html)
   - Terms of Use: [`cmakevis/terms.html`](cmakevis/terms.html)
-- **PkgMan** ([`pkgman/index.html`](pkgman/index.html)) — 100% Free Universal Package Manager for Windows 10/11 (MSIX, PackWrx Online/Offline `.exe`) and Linux (GTK4 PackWrx Online/Offline `.run`) (`vcpkg`, `Conan`, `pip`, `NuGet`, `winget`, `apt`, `yum`) ([Downloads](https://www.honeadevwrx.com/downloads#pkgman)):
+- **PkgMan** ([`pkgman/index.html`](pkgman/index.html)) — 100% Free Universal Package Manager for Windows 10/11 (Microsoft Store package, Online/Offline `.exe`) and Linux (Online/Offline `.run`) (`vcpkg`, `Conan`, `pip`, `NuGet`, `winget`, `apt`, `yum`) ([Downloads](https://www.honeadevwrx.com/downloads#pkgman)):
   - User Guide & Reference: [`pkgman/index.html`](pkgman/index.html) ([Markdown](pkgman/USER_GUIDE.md))
   - Support & CLI Reference: [`pkgman/support.html`](pkgman/support.html)
   - Privacy Policy: [`pkgman/privacy-policy.html`](pkgman/privacy-policy.html)
   - Terms of Use: [`pkgman/terms.html`](pkgman/terms.html)
-- **PackWrx** ([`packwrx/index.html`](packwrx/index.html)) — Free & Open Source (**MIT License**) Pure-Python & PySide6 cross-platform installer framework (`HoneaDevWrx/PackWrx`) building Online & Offline Windows (`.exe`) and Linux (`.run`) installers with UAC/global scope and managed periodic updates ([Downloads](https://www.honeadevwrx.com/downloads#packwrx)):
+- **PackWrx** ([`packwrx/index.html`](packwrx/index.html)) — Free & Open Source (**MIT License**) cross-platform installer framework (`HoneaDevWrx/PackWrx`) building Online & Offline Windows (`.exe`) and Linux (`.run`) installers with UAC/global scope and automatic integrity-verified updates ([Downloads](https://www.honeadevwrx.com/downloads#packwrx)):
   - User Guide & Reference: [`packwrx/index.html`](packwrx/index.html) ([Markdown](packwrx/USER_GUIDE.md))
   - Support & CLI Reference: [`packwrx/support.html`](packwrx/support.html)
   - Privacy Policy: [`packwrx/privacy-policy.html`](packwrx/privacy-policy.html)
   - MIT License & Terms: [`packwrx/terms.html`](packwrx/terms.html)
 
 ### Agentic AI Tools ([www.honeadevwrx.com/products/agentic-ai](https://www.honeadevwrx.com/products/agentic-ai))
-- **VibeGalaxy (GUI & CLI)** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Virtual AI software development studio for Windows 10/11 (WinUI 3 / MSIX / PackWrx Online & Offline `.exe`) and Linux (GTK4 PackWrx Online & Offline `.run`) plus standalone Interactive CLI (`vibeglxy` / `vibegalaxy`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
-  - Studio GUI User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html)
+- **VibeGalaxy (GUI & CLI)** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Virtual AI software development studio for Windows 10/11 (Microsoft Store package, Online & Offline `.exe`) and Linux (Online & Offline `.run`) plus standalone Interactive CLI (`vibeglxy` / `vibegalaxy`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
+  - Studio GUI User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html) ([Markdown](vibegalaxy/USER_GUIDE.md))
   - Interactive CLI Guide & Command Reference: [`vibegalaxy/cli.html`](vibegalaxy/cli.html)
   - Support & Troubleshooting: [`vibegalaxy/support.html`](vibegalaxy/support.html)
   - Privacy Policy: [`vibegalaxy/privacy-policy.html`](vibegalaxy/privacy-policy.html)
   - Terms of Use: [`vibegalaxy/terms.html`](vibegalaxy/terms.html)
-- **Neural Studio (GUI & CLI)** ([`neuralstudio/index.html`](neuralstudio/index.html)) — Local-first AI model engineering workbench built on a pure C++20 `neural-engine` (`llama.cpp` / `ggml`) with a 5-level SkiaSharp canvas and interactive `neural` / `nstudio` CLI agent (zero Python, zero telemetry, 1 license unlocks both GUI & CLI):
+- **Neural Studio (GUI & CLI)** ([`neuralstudio/index.html`](neuralstudio/index.html)) — Local-first AI model engineering workbench powered by a high-performance local multi-device AI engine with a 5-level interactive visual graph canvas and interactive `neural` / `nstudio` CLI agent (no Python required, zero telemetry, 1 license unlocks both GUI & CLI):
   - Studio User Guide & Reference: [`neuralstudio/index.html`](neuralstudio/index.html) ([Markdown](neuralstudio/USER_GUIDE.md))
   - Interactive CLI Guide & Command Reference: [`neuralstudio/cli.html`](neuralstudio/cli.html)
   - Support & Troubleshooting: [`neuralstudio/support.html`](neuralstudio/support.html)
@@ -73,11 +73,6 @@ Open `http://localhost:8080` in a browser to verify pages, CSS, and relative ass
 ### Exporting & Verifying Package for Publishing
 - GitHub Pages publishes directly from the repository root on pushes to `main` (preserving `.nojekyll` and `CNAME`).
 - Before committing, check that all referenced image files under `assets/images/` exist and relative links between product guides resolve cleanly.
-
-## Developer Reference (`DevDocs`)
-
-- [HoneaDevWrx/DevDocs — HoneaDevWrx-Docs](https://github.com/HoneaDevWrx/DevDocs/tree/main/HoneaDevWrx-Docs)
-- [HoneaDevWrx/DevDocs Repository](https://github.com/HoneaDevWrx/DevDocs)
 
 ## Contact
 
