@@ -4,6 +4,8 @@
 
 **PackWrx** is a modern cross-platform Online & Offline installer builder released under the permissive **MIT License** by **HoneaDevWrx** (`https://github.com/HoneaDevWrx/PackWrx`). Package payloads, SVG/ICO branding, custom JSON wizard pages, multi-component selection, dependency probes, UAC/global scope configuration, remote repository transports (HTTPS, Azure Blob, AWS S3, FTP/FTPS, SFTP), automatic integrity-verified updates, and Python hooks into single-file Windows (`.exe`) and Linux (`.run`) installers.
 
+> **5-Minute Quick Start:** `packwrx init ./my-app` → edit `packwrx.json` → `packwrx validate` → `packwrx preview` → `packwrx build`. See [Plain-Language Glossary](../glossary.html) and [changelog.html](changelog.html).
+
 ![PackWrx Self-Installer Welcome](../assets/images/packwrx-welcome.png)
 
 ---

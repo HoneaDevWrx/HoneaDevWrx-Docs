@@ -19,13 +19,15 @@ Welcome to **VibeGalaxy** from **HoneaDevWrx** — your virtual AI software deve
 
 ---
 
-## 2. Your First Sprint in 5 Minutes
+## 2. Your First Project Cycle in 5 Minutes
 
-1. **Create a Project:** Launch VibeGalaxy and add a local Git repository (or create a fresh starter repository). Your primary branch stays untouched while your virtual team works in isolated branches.
-2. **Connect an AI CLI Engine:** Open **AI Engines / Onboarding**, click **Rescan**, and sign in to at least one installed AI CLI (`claude`, `codex`, `copilot`, `gemini`, or `agy`). On **BASIC**, pick your active engine; on **PRO+**, multiple engines run side by side.
-3. **Add Epics:** Open **Epics** and describe what you want built — add a title, goal, and acceptance notes linked to your repository.
-4. **Run Sprint Planning:** Go to **Ceremonies → Sprint Planning**, pick a team (such as **Core Team** or a stack template like **C# / .NET** or **C++ Native**), discuss the plan with your Scrum Master and developers, and start the sprint.
-5. **Review Virtual PRs & Launch Live Demo:** As tasks finish, inspect side-by-side diffs under **Virtual PRs**, click **Launch Live Demo** during Sprint Review to preview peer-approved changes before merging, and accept the changes you want into your target branch.
+1. **Create a Project Folder (1 Click):** Open **Project Folders / Epics** and click **+ Create Project Folder** (or run `/epic create-folder` in CLI) to initialize a safe local folder with a starter `README.md` and initial checkpoint commit — or attach an existing folder. Your main files stay untouched while virtual assistants work in separate private workspaces.
+2. **Connect an AI Assistant:** Open **AI Assistants / Onboarding**, click **Rescan**, and sign in to at least one installed tool (`claude`, `codex`, `copilot`, `gemini`, `agy`, or local `neural`). External provider subscriptions are billed separately. On **BASIC**, pick your active assistant; on **PRO+**, multiple assistants work side by side.
+3. **Add a Goal (Epic):** Describe what you want built — add a title, goal, and acceptance notes linked to your project folder.
+4. **Hold Planning Meeting:** Go to **Team Meetings → Planning**, pick a team (such as **Core Team**), review the plan, and start work.
+5. **Compare Changes, Open Preview & Accept:** As tasks finish, open **Reviews & Previews** to inspect side-by-side diffs, click **Open Preview** to try peer-approved changes safely, and click **Accept** (or **Request Changes**).
+
+> **Need plain-language definitions?** See [glossary.html](../glossary.html). For recent updates, see [changelog.html](changelog.html).
 
 ---
 

@@ -38,9 +38,9 @@
           </div>
         </div>
         <a class="active" href="index.html">PackWrx Guide</a>
-        <a href="support.html">Support &amp; CLI</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">MIT License</a>
+        <a href="support.html">Support</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Glossary</a>
       </nav>
     </div>
   </header>
@@ -70,10 +70,15 @@
 
   <main class="container">
     <section class="section-card" id="overview">
-      <h2>Overview &amp; MIT Open-Source Licensing</h2>
+      <h2>Why PackWrx? &amp; 5-Minute Quick Start</h2>
       <p>
-        Legacy Windows setup wizards look dated and force Windows-only DSL scripts, while Linux users are often left without unified graphical/SSH installers or managed update checks. <strong>PackWrx</strong> solves both with a declarative <code>*.packwrx.json</code> schema, Online &amp; Offline installation modes, optional multi-component <code>packages</code> catalogs, Per-User or Global system scope (Windows UAC / Linux <code>pkexec</code> or <code>sudo</code>), existing-install replacement prompts, curated dark wizard themes, interactive terminal fallback (<code>--headless</code> / <code>--tui</code>) over SSH, silent automation flags, and Python lifecycle hooks &mdash; 100% free and MIT-licensed for everyone.
+        Shipping desktop software across Windows and Linux usually means maintaining two completely different installer stacks. <strong>PackWrx</strong> replaces that with one clean JSON file that builds modern Online &amp; Offline installers (<code>.exe</code> / <code>.run</code>) with SSH terminal support, component pickers, Python hooks, and integrity-verified updates &mdash; 100% free and MIT-licensed.
       </p>
+      <ul>
+        <li><strong>Prerequisites:</strong> Windows 10/11 (x64) or Linux (x64); Python 3.11+ only when building from source or CI.</li>
+        <li><strong>5-Minute Quick Start:</strong> Install PackWrx &rarr; run <code>packwrx init ./my-app</code> &rarr; edit <code>packwrx.json</code> &rarr; run <code>packwrx validate</code> &rarr; run <code>packwrx preview</code> to inspect the wizard &rarr; run <code>packwrx build</code>.</li>
+      </ul>
+      <p class="plain-tip"><strong>Online vs. Offline installer?</strong> See our <a href="../glossary.html#installer">Plain-Language Glossary</a> or <a href="changelog.html">Changelog</a>.</p>
 
       <figure class="screenshot-figure">
         <img src="../assets/images/packwrx-welcome.png" alt="PackWrx self-installer welcome screen showing modern dark frameless setup wizard" />
@@ -272,7 +277,7 @@ class MyToolHooks(PackWrxHooks):
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. PackWrx released under the MIT License.</span>
-      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">MIT License</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Docs Hub</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">MIT License</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

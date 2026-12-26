@@ -1,6 +1,8 @@
 # Neural Studio — End-User Guide
 
-Welcome to **Neural Studio** from **HoneaDevWrx** — your local-first AI model workbench and interactive CLI agent for Windows 10/11 and Linux. Run open-source `.gguf` models on your own GPU and CPU with selectable **NVIDIA CUDA**, **Vulkan**, or **CPU** acceleration, zero telemetry, no Python installation required, and Air-Gap protection enabled by default.
+Welcome to **Neural Studio** from **HoneaDevWrx** — your local-first AI workstation, lightweight **Neural Chat** client, and interactive CLI agent for Windows 10/11 and Linux. Start in plain-English **Standard Mode** (task-first model selection, 1-click helpers, offline chat, and task training with zero canvas overhead) or flip the **Advanced Lab** toggle (`--mode advanced`) inside the same process for the 5-level specialist workbench — no Python setup required, Air-Gap ON by default, and we never collect your code, prompts, or project files.
+
+> **New to local AI terms?** See [Plain-Language Glossary](../glossary.html). **What changed recently?** See [changelog.html](changelog.html). **Medical / policy presets** are strictly for private document review & drafting assistance — *not medical diagnosis or clinical advice*.
 
 ---
 
@@ -17,7 +19,7 @@ Download the Windows `.exe` or Linux `.run` installer from HoneaDevWrx:
 | **Core Engine (`core-engine`)** | ON | Yes | Local inference engine with CPU acceleration and runtime schemas. |
 | **Desktop Workbench (`studio-gui`)** | ON | No | Visual workbench, Model Hub downloader, and 5-level live canvas. |
 | **Neural CLI Agent (`cli-agent`)** | ON | No | Interactive terminal TUI (`neural` / `nstudio`), subcommands, 14 sandboxed tools, and VibeGalaxy ACP bridge. |
-| **Neural Chat (`chat-gui`)** | OFF | No | Standalone lightweight chat desktop app (`NeuralChat` / `neural-chat`) with model picker, `@file`/`@folder` mentions, MCP tools, and settings — no full workbench required. |
+| **Neural Chat (`chat-gui`)** | OFF | No | Standalone lightweight chat desktop app (`NeuralChat` / `neural-chat`) with model picker, saved Model Team selector, `@file`/`@folder` mentions, MCP tools, BYOK Vault, and CLI agent status — no full workbench required. |
 | **NVIDIA CUDA Backend (`cuda-backend`)** | ON | No | Hardware acceleration for NVIDIA GPUs. Uncheck for smaller CPU-only installs. |
 | **Vulkan Backend (`vulkan-backend`)** | OFF | No | Optional cross-vendor AMD/Intel/NVIDIA Vulkan GPU acceleration when included in the release build. |
 | **Plugin SDK & Samples (`native-sdk-samples`)** | OFF | No | Plugin SDK headers and samples for custom tool and trainer plugins. |
@@ -66,8 +68,10 @@ Unknown component IDs exit with code `2`. Under WSL2, keep models on native Linu
 
 ## 2. Downloading, Importing & Running Your First Model (Basic — Free)
 
-1. Open **Neural Studio** → click **Model Hub** (or use the guided **`✦ Starter Setup`** wizard / `neural setup`).
-2. **Already use Ollama or LM Studio?** Click **`↻ Scan Ollama / LM Studio`** (or run `neural import-scan --apply` / `/import-scan` / `neural setup --goal import --yes`) to register existing `.gguf` files **zero-copy** without duplicating gigabytes on disk.
+1. Open **Neural Studio** (opens in **Standard Mode** with **Air-Gap ON**) → click **Model Hub** (or use the guided **`✦ Starter Setup`** wizard / `neural setup`).
+2. Keep **✓ Fits My PC Only** enabled to see friendly GB sizes and disk-space tips — **already use Ollama or LM Studio?** Click **`↻ Scan Ollama / LM Studio`** (or run `neural import-scan --apply` / `/import-scan` / `neural setup --goal import --yes`) to register existing `.gguf` files **zero-copy**.
+3. Open **Orchestration → Quick-Add Helpers (1-Click)** to add starter helpers (smart router, `agy`, Coding Helper, Business Ops Helper, or Medical & Policy Document Review — *non-diagnostic document review only*).
+4. In chat, test offline with **Air-Gap ON**, cycle the **Permissions** pill, and try **`↶ Undo`** after any edit. Toggle **`⚗ Advanced Lab`** anytime to switch into the 5-level workbench without reloading your model.
 3. Or browse the curated catalog (e.g., `SmolLM2-360M-Instruct-Q8_0`, `nomic-embed-text-v1.5`, `OLMoE-1B-7B`) or search Hugging Face for any `.gguf` repository.
 4. Check the hardware fit badge (`FullGpu`, `HybridGpuRam`, `CompressRecommended`, `CpuOnly`) and click **Download** (resumable). If a model is slightly too large for your GPU, Basic includes **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**.
 5. Click **Load** on any installed model (choose a preset: `AutoTune`, `MaxSpeed`, `LowVram`, or `Benchmark`).
@@ -96,7 +100,7 @@ neural run smollm2-360m-q8 --prompt "Explain RAII in C++."
 
 ## 4. Safety, Air-Gap & Built-In Tools
 
-- **Air-Gap Local-Only Lock (ON by default):** Blocks all outbound HTTP requests, `web_fetch`/`web_search`, and BYOK cloud API specialists.
+- **Air-Gap Local-Only Lock (ON by default):** Blocks all outbound HTTP requests, `web_fetch`/`web_search`, HTTP MCP servers, external CLI agent bridges, and BYOK cloud API specialists.
 - **3-Tier Sandbox Policy:**
   - **Tier 1 (Auto):** Read-only workspace inspection (`fs_list`, `fs_read`, `code_search`, `git_status`, `git_diff`, `sys_info`, `clipboard_read`).
   - **Tier 2 (Approval):** Workspace and clipboard mutations (`fs_write`, `fs_patch`, `clipboard_write`).
@@ -106,8 +110,8 @@ neural run smollm2-360m-q8 --prompt "Explain RAII in C++."
 
 ## 5. Pro Workflows
 
-- **Cloud & CLI Agent Bridges:** Connect optional BYOK keys (Gemini, OpenAI, Anthropic) stored in your OS credential vault or delegate to local CLIs (`agy`, `claude`, `codex`, `copilot`, `gemini`).
-- **Hybrid Router & Parallel DAG:** Load `nomic-embed-text-v1.5` as Stage-1 semantic router, switch bottom console mode to **Parallel DAG**, and dispatch multiple local/remote specialists simultaneously with contradiction checking and GPU+CPU heterogeneous workers.
+- **Cloud & CLI Agent Bridges:** Connect optional BYOK keys (OpenAI, Gemini, Anthropic, or custom OpenAI-compatible endpoints) stored in your OS credential vault (**Studio → Orchestration**, **Neural Chat → Settings**, `/vault`, or `neural vault`), or delegate to local CLI agents (`agy`, `claude`, `codex`, `copilot`, `gemini` — Windows `.cmd`/`.bat` shims supported, full prompt piped via stdin). Requires **Pro / Ultimate** and **Air-Gap OFF**.
+- **Hybrid Router & Parallel DAG:** Load `nomic-embed-text-v1.5` as Stage-1 semantic router, switch console mode to **Parallel DAG** (or pick a saved Model Team in **Neural Studio**, **Neural Chat**, or `/team` in CLI), and dispatch local, GPU+CPU heterogeneous, BYOK cloud, and CLI agent specialists simultaneously with contradiction checking.
 - **Compaction Workbench:** Basic covers **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**; **Pro** unlocks **Advanced Compression** — hybrid CPU+GPU `imatrix` calibration, Block-Influence (`BI`) layer pruning candidates, **26 presets** including ultra-low-bit `IQ4_XS` / `IQ3_XS` / `IQ2_XXS` / `TQ*` / `IQ1_*` with mixed-precision overrides and target BPW/size, perplexity benchmarking (`bench-ppl`), and `.safetensors`→`.gguf` conversion (`import-safetensors`) with no Python installation required.
 - **Unlimited Multi-Folder Ingestion & Persistent Local RAG:** Ingest full directories of `.md`, `.txt`, source code, `.jsonl`, `.html`, `.csv`, `.tsv`, `.docx`, and `.pdf` into persistent Knowledge Bases powered by a fast local vector search index (`.nshnsw`), and run `neural run --rag`. (Basic includes up to **5 single-file chat attachments**.)
 - **MCP Server, Parallel DAG Endpoint & Custom Tool Plugins:** Extend the loopback `127.0.0.1:11435` server (single-model OpenAI-compatible API is free in Basic) with **`/mcp`**, the **`neural-dag-parallel`** virtual model, external MCP servers (`stdio`/`http`), and **custom tool plugins** (`.dll`/`.so`).
@@ -184,8 +188,14 @@ Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)*
 
 ---
 
-## 10. Simple vs. Advanced Mode, Specialty Tagging & Model Teams
+## 10. Plain Language, Agent Parity, Specialty Tagging & Model Teams
 
+- **Plain Language Default & "Use Advanced Language":** Every screen across **Neural Studio**, **Neural Chat**, and **Neural CLI** defaults to plain, friendly wording with contextual **`?`** help buttons (`neural explain` / `/explain`). Toggle **Use Advanced Language** (`Settings`, `/language advanced`, or `neural language advanced`) anytime to display technical ML terminology (`GGUF`, `VRAM`, `KV cache`, `LoRA`, `Imatrix`, `DAG`, `RAG`).
+- **Copilot & Antigravity Agent Parity:**
+  - **Project Custom Instructions (`/instructions` / `neural instructions`):** Offline auto-discovery of `~/.neuralstudio/instructions.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.neuralstudio/instructions.md`, and `.github/instructions/*.instructions.md` (`applyTo:` glob matching).
+  - **Turn-Based File Edit Undo (`/undo` / `/rewind` / Neural Chat `↶ Undo Edit`):** Automatically snapshots workspace files before approved AI writes/patches (up to 30 checkpoints per session) so you can revert edits without Git.
+  - **Tool Permission Presets (`/permissions balanced|auto-edit|strict` / `--approval-mode`):** Switch between `Balanced` (ask on edits and shell/web), `Auto-Edit` (auto-save workspace file edits while still asking for shell/web), and `Strict` (always ask per action).
+  - **Mentions, Web & Export:** Use `@git:diff`, `@git:staged`, `@git:log`, `@clipboard`, `@skill:<name>`, `/web <query>` & `/fetch <url>` (Tier-3 approval when Online), `/copy`, `/export [path.md]`, terminal bracketed paste, piped `stdin`, plus Neural Chat `/` command autocomplete, live session search, **↻ Regenerate**, and starter prompt chips.
 - **Simple / Advanced Mode Toggle:** Use **`✦ Simple` / `⚙ Advanced`** in the top bar to switch between guided, streamlined workflows (default) and low-level engine knobs in **Compaction**, **Subdivision**, and **Training**.
 - **Specialty Tagging & `⚡ Probe`:** In **Model Hub**, each model card displays specialty pills (e.g., `Coding`, `General`, `Writing`, `Fast`, `MoE`). Click **`🏷 Tags`** to assign labels manually (`neural label <id>`) or **`⚡ Probe`** to measure real domain scores and `tok/s` automatically (`neural probe-label <id>`).
 - **Stitching General + Coding Models Behind the Router *(Pro / Ultimate)*:**
@@ -193,7 +203,7 @@ Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)*
   2. Tag `Qwen2.5-Coder-7B` as `Coding,ToolUse,Reasoning` and `Llama-3.2-3B` as `General,Writing,Chat`, then click **`→ Router`** on both.
   3. Load `Qwen2.5-Coder-7B` as primary and `nomic-embed-text-v1.5.Q8_0` as the CPU semantic router (`0` GPU VRAM).
   4. In **Auto** mode, coding prompts route to Qwen (`~78 tok/s`), writing/explanation prompts route to Llama-3.2-3B (`~182 tok/s`), and mixed prompts split into 2 optimally paired parallel branches combined by the Arbiter (`100%` single-domain routing accuracy at `~10 ms` plan latency in our tests).
-- **Visual Model Teams *(Pro / Ultimate)*:** Drag model cards and wire edges right on the **Graph Workbench** canvas to build repeatable 2-wave teams (e.g., `Qwen Coder → Llama Reviewer`, completed in `4.05 s` with automatic upstream context forwarding) and run them from the GUI or `neural dag --team <team-id>`.
+- **Visual & Hybrid Model Teams *(Pro / Ultimate)*:** Drag model cards, add **`+ CLI Agent`** or **`+ Cloud`** nodes, and wire conditional edges right on the **Graph Workbench** canvas (use the node inspector to choose an installed CLI agent, cloud provider `openai`/`gemini`/`anthropic`/`custom`, model override, or endpoint URL). Save repeatable local or hybrid teams (e.g., `Qwen Coder → Antigravity CLI` or `Qwen Coder → Llama Reviewer`) and run them from **Studio**, the **Neural Chat** team dropdown, CLI (`/team <name>` with `/airgap off`), or `neural dag --team <team-id> --allow-cloud`. External CLI and BYOK cloud nodes remain blocked when Air-Gap is ON, on Basic plans, or when `org-policy.json` enforces Air-Gap / disables cloud APIs.
 - **Low-VRAM Controls (`Free Idle VRAM`, `neural memory`, `neural fit`):**
   - Click **`Free Idle VRAM`** in Studio (or run `neural memory evict`) to unload idle pooled specialists immediately.
   - Run `neural memory` to inspect active VRAM/RAM pool slots and hit rates.
@@ -206,6 +216,33 @@ Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)*
   - **`IQ2_XXS` (`4.02 GiB`, `-72.5%`)**: **`60.9 tok/s` (`14.5×`)**, `+0.923` held-out ΔPPL (`4.524`), fits `6–8 GiB` GPUs.
 - **Large 40B–80B Models on `12 GiB` VRAM + `64 GiB` RAM:** `Llama-3.3-Nemotron-Super-49B-IQ2_XXS` (`12.72 GiB`, `3.9 tok/s`, `6/6` PASS) and `Llama-3.3-70B-IQ2_XXS` (`17.79 GiB`, `2.7 tok/s`, `6/6` PASS) run cleanly in hybrid mode, while sparse MoE **`Qwen3-Next-80B-A3B-UD-IQ2_XXS`** (`24.41 GiB`, 512 experts / 10 active) hits **`10.4 tok/s` avg (`16.5 tok/s` peak, `5/6` PASS)** with GPU attention + CPU expert RAM offload.
 - **Laptop & Microsoft Surface Laptop Guidance:** Windows releases currently ship `win-x64` (optional CUDA; no native `win-arm64` build yet). **`8 GiB` laptops:** `1B–3B` `Q4_K_M`. **`16 GiB` x64 / Intel Surface Laptop:** `3B–7B` `Q4_K_M` (stretch `14B` `IQ2_XXS`/`IQ3_XS`). **`32–64 GiB` x64 / Intel Surface Laptop:** `14B` `Q4_K_M`/`IQ4_XS` (and `80B-A3B` `IQ2_XXS` on `64 GiB`). **Snapdragon Surface Laptop 7 (ARM64 Copilot+ PC):** runs `win-x64` under Prism emulation (~2–3× slower, no Adreno GPU yet) — stick to `1B–3B` `Q4_K_M` until native `win-arm64` builds ship.
+
+---
+
+## 11. Connecting & Using with VibeGalaxy
+
+Neural Studio integrates with **VibeGalaxy** in three complementary ways — local-first, with zero plaintext secrets:
+
+### A. ACP v2 / v1 Coding Agent (`neural acp --agent`) — Recommended
+Launch `neural acp --agent` (standalone ACP on **Basic**; VibeGalaxy Team MCP collaboration on **Pro+** with Air-Gap OFF) as a newline-delimited JSON-RPC 2.0 bridge over `stdin`/`stdout` (UTF-8 BOM tolerant; diagnostics stay strictly on `stderr`). Negotiates **ACP v2** by default with automatic **ACP v1** fallback per connection:
+
+- **Automatic Discovery:** VibeGalaxy automatically detects `neural` from `NEURAL_CLI_PATH`, `PATH`, or standard PackWrx install paths when you click **Rescan System**. No provider sign-in is required (`auth/status` returns `not_required`), and discovery previews installed chat models via read-only `session/options` without loading weights.
+- **Supported Methods:** `initialize`, `auth/status`, `session/options`, `session/new` (sets workspace `cwd` + `additionalDirectories` and connects `vibegalaxy_team` MCP on **Pro+** with Air-Gap OFF via `"defaultAirgap": false` in `install-profile.json`), `session/set_config_option` / `session/set_model`, `session/list`, `session/resume`, `session/close` (called cleanly by VibeGalaxy on session teardown), `session/delete`, `session/prompt` (supports `text`, `resource`, and `resource_link` blocks, project instructions, streaming `state_update` / `usage_update`, and real `oldText`/`newText` diff previews), and `session/cancel`.
+- **Local-Only Security Guarantee:** `session/prompt` always runs with `allowCloud: false` — it never decrypts or forwards `SecretVault` BYOK cloud keys over ACP.
+
+Quick smoke test (PowerShell / Bash):
+```powershell
+'{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":2}}' | neural acp --agent
+```
+
+### B. Loopback OpenAI-Compatible API & MCP Server (`neural serve`)
+Run `neural serve --port 11435 [--token <secret>]` to expose Neural Studio on `http://127.0.0.1:11435`:
+
+- **Basic (Free):** `GET /health`, `GET /v1/models`, and `POST /v1/chat/completions` for the active local model.
+- **Pro / Ultimate:** Adds the **`neural-dag-parallel`** virtual model (non-streaming only) and **`POST /mcp`** JSON-RPC 2.0 endpoint (external `/mcp` calls never inherit interactive session approvals).
+
+### C. Shared Local CLI Agents in Hybrid Model Teams *(Pro / Ultimate, Air-Gap OFF)*
+When VibeGalaxy and Neural Studio are installed on the same machine, both can use the same local CLI agents (`agy`, `claude`, `codex`, `copilot`, and `gemini`). Add CLI agent nodes alongside local `.gguf` models inside **Neural Studio → Graph Workbench**, save a hybrid Model Team, and invoke it from **Studio**, **Neural Chat**, or CLI (`/team <name>` or `neural dag --team <team-id> --allow-cloud`).
 
 ---
 

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plain-Language Glossary — HoneaDevWrx Documentation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/honeadevwrx-mark.svg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Logo" />
+        <span>HoneaDevWrx Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
+        <a href="index.html">Docs Hub</a>
+        <div class="nav-dropdown">
+          <a class="nav-dropdown-trigger" href="products.html">Solutions <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-label">Browse by Solution</div>
+              <a href="products.html#agentic-ai">
+                <strong>AI Development &amp; Private Local AI</strong>
+                <span>VibeGalaxy &middot; Neural Studio</span>
+              </a>
+              <a href="products.html#dev-tools">
+                <strong>Developer Tools</strong>
+                <span>CMakeVis &middot; PkgMan &middot; PackWrx</span>
+              </a>
+              <a href="products.html#business-apps">
+                <strong>Business Apps</strong>
+                <span>LedgerStudio</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a class="active" href="glossary.html">Glossary</a>
+        <a href="https://www.honeadevwrx.com/downloads">Downloads</a>
+        <a href="https://www.honeadevwrx.com/pricing">Pricing</a>
+        <a href="privacy-policy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner split">
+      <div>
+        <span class="badge">docs.honeadevwrx.com &bull; Plain-Language Guide</span>
+        <h1>Plain-Language Glossary</h1>
+        <p>
+          New to local AI, AI-assisted project work, or developer tools? Here are everyday definitions for the terms you might see across HoneaDevWrx apps and guides. You do not need to memorize any technical jargon to get started.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="index.html">Back to Docs Hub</a>
+          <a class="btn btn-outline" href="neuralstudio/index.html#first-success">Neural Studio First Success</a>
+          <a class="btn btn-outline" href="vibegalaxy/index.html#first-success">VibeGalaxy First Success</a>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="assets/images/honeadevwrx-mark.svg" alt="HoneaDevWrx Emblem" />
+        <span class="hero-emblem-caption">Simple Terms &bull; Clear Mental Models</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-card" id="ai-terms">
+      <h2>Local &amp; Assisted AI Terms</h2>
+      <dl class="glossary-list">
+        <div class="glossary-item" id="local-ai">
+          <dt>Local AI</dt>
+          <dd>An AI assistant that runs directly on your own computer instead of sending every message to someone else&rsquo;s cloud servers. Your files and drafts stay on your machine.</dd>
+        </div>
+        <div class="glossary-item" id="air-gap">
+          <dt>Air-Gap (Offline Mode)</dt>
+          <dd>A safety switch that blocks outbound internet requests from AI chats and tools. In Neural Studio, Air-Gap is ON by default so private documents stay strictly on your PC.</dd>
+        </div>
+        <div class="glossary-item" id="model-file">
+          <dt>Model File (GGUF)</dt>
+          <dd>A single downloadable file that contains a ready-to-run AI model, similar to installing a font or map pack. Neural Studio helps you pick ones that fit your hardware automatically.</dd>
+        </div>
+        <div class="glossary-item" id="vram">
+          <dt>Graphics Memory (VRAM)</dt>
+          <dd>Fast built-in memory on your graphics card (GPU). Models that fit inside graphics memory respond much faster; larger ones can spill into regular system memory (RAM) and run slower.</dd>
+        </div>
+        <div class="glossary-item" id="compression">
+          <dt>Compression (Quantization)</dt>
+          <dd>Shrinking a large model file so it fits in your computer&rsquo;s memory and runs faster, with a small trade-off in detail. Think of it like saving a high-res photo at a smaller file size.</dd>
+        </div>
+        <div class="glossary-item" id="lora">
+          <dt>Task Training (LoRA Adapter)</dt>
+          <dd>A small add-on file trained on your own examples (such as policy reviews or SOP formats) that nudges a general AI model toward a specific job without rewriting the whole base model.</dd>
+        </div>
+        <div class="glossary-item" id="rag">
+          <dt>Document Search (RAG)</dt>
+          <dd>Letting the AI look up relevant passages from folders of your own PDFs, notes, or documents before answering &mdash; so replies stay grounded in your actual files.</dd>
+        </div>
+        <div class="glossary-item" id="agent">
+          <dt>AI Assistant (Agent)</dt>
+          <dd>An AI that can take approved multi-step actions inside a project folder &mdash; such as reading files, drafting changes, or running a check &mdash; instead of only replying with plain text.</dd>
+        </div>
+        <div class="glossary-item" id="standard-vs-lab">
+          <dt>Standard Mode vs. Advanced Lab</dt>
+          <dd>In Neural Studio, <strong>Standard Mode</strong> (the default) focuses on picking models, chatting, and task training in plain English. <strong>Advanced Lab</strong> reveals specialist layer charts and tuning controls inside the same app without reloading your model.</dd>
+        </div>
+        <div class="glossary-item" id="byok">
+          <dt>Your Own AI Keys (BYOK)</dt>
+          <dd>&ldquo;Bring Your Own Key.&rdquo; An optional setting that lets you connect your own OpenAI, Anthropic, Google Gemini, or custom account directly. HoneaDevWrx adds zero markup; those providers bill you separately.</dd>
+        </div>
+        <div class="glossary-item" id="mcp">
+          <dt>Tool Connections (MCP)</dt>
+          <dd>A standard plug-in format (Model Context Protocol) that lets an AI assistant use approved external tools &mdash; like a database reader or local helper script &mdash; with clear permission prompts.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section-card" id="project-terms">
+      <h2>Project, Review &amp; Workspace Terms</h2>
+      <dl class="glossary-list">
+        <div class="glossary-item" id="project-folder">
+          <dt>Project Folder (Git Repository)</dt>
+          <dd>A regular folder on your computer that keeps a history of edits so changes can be compared, undone, or restored safely. VibeGalaxy can create one for you in one click.</dd>
+        </div>
+        <div class="glossary-item" id="private-workspace">
+          <dt>Private Workspace (Git Worktree)</dt>
+          <dd>A separate temporary copy of your project folder where each AI helper works safely without overwriting your main files until you review and approve the result.</dd>
+        </div>
+        <div class="glossary-item" id="diff">
+          <dt>Compare Changes (Diff)</dt>
+          <dd>A side-by-side view showing exactly which lines were added, removed, or rewritten before you accept anything into your main project.</dd>
+        </div>
+        <div class="glossary-item" id="accept">
+          <dt>Review &amp; Accept (Virtual PR / Merge)</dt>
+          <dd>In VibeGalaxy, finished work is submitted for review first. When it looks right (and after optional previewing), click <strong>Accept</strong> to bring it into your main project &mdash; or <strong>Request Changes</strong> to send feedback.</dd>
+        </div>
+        <div class="glossary-item" id="undo">
+          <dt>Undo Checkpoint</dt>
+          <dd>An automatic snapshot saved before an AI assistant edits a file. If you do not like an edit, click <strong>Undo</strong> (or type <code>/undo</code>) to put the file right back how it was.</dd>
+        </div>
+        <div class="glossary-item" id="offline-grace">
+          <dt>30-Day Offline Grace Window</dt>
+          <dd>After activating a paid license, the app keeps working without an internet connection for up to 30 days between quick automatic refreshes &mdash; and never deletes your work if you stay offline longer.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section-card" id="dev-terms">
+      <h2>Build &amp; Business App Terms</h2>
+      <dl class="glossary-list">
+        <div class="glossary-item" id="build-system">
+          <dt>Build Recipe (CMake / Presets)</dt>
+          <dd>Instructions that tell a computer how to turn source code into a finished app. CMakeVis shows those connections visually so you can read and edit them without memorizing script syntax.</dd>
+        </div>
+        <div class="glossary-item" id="package-manager">
+          <dt>Package Manager</dt>
+          <dd>A helper tool that downloads and updates reusable code libraries or apps (such as Python&rsquo;s <code>pip</code>, Windows <code>winget</code>, or C++&rsquo;s <code>vcpkg</code>). PkgMan puts them all in one window.</dd>
+        </div>
+        <div class="glossary-item" id="installer">
+          <dt>Online vs. Offline Installer</dt>
+          <dd>An <strong>Online</strong> installer is small and downloads only the parts you check during setup. An <strong>Offline</strong> installer bundles everything inside one file so you can copy it onto a computer with no internet access.</dd>
+        </div>
+        <div class="glossary-item" id="lsvault">
+          <dt>Encrypted Backup (<code>.lsvault</code>)</dt>
+          <dd>A single password-protected backup file created by LedgerStudio so you can safeguard your records or move them between Windows and Android without using a cloud account.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="index.html">Docs Hub</a> &middot; <a href="products.html">Solutions</a> &middot; <a href="glossary.html">Glossary</a> &middot; <a href="privacy-policy.html">Privacy</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

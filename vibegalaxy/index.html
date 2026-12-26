@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VibeGalaxy — User Guide &amp; Technical Documentation | HoneaDevWrx</title>
+  <title>VibeGalaxy — Plain-Language Guide &amp; Reference | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -40,8 +40,8 @@
         <a class="active" href="index.html">VibeGalaxy Guide</a>
         <a href="cli.html">CLI Guide</a>
         <a href="support.html">Support</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Glossary</a>
       </nav>
     </div>
   </header>
@@ -49,19 +49,19 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Agentic AI Tools &bull; VibeGalaxy</span>
-        <h1>VibeGalaxy User Guide &amp; Reference</h1>
+        <span class="badge">AI Development &bull; VibeGalaxy</span>
+        <h1>VibeGalaxy Guide &amp; Reference</h1>
         <p>
-          <strong>VibeGalaxy</strong> is available as both a desktop Studio GUI (Windows &amp; Linux) and a standalone interactive terminal CLI (<a href="cli.html"><code>vibeglxy</code> / <code>vibegalaxy</code></a> via Windows, Linux, and Microsoft Store packages). Act as the Stakeholder while role-based virtual developers collaborate in isolated Git worktrees using your locally installed CLI AI engines over <strong>ACP v2 &amp; v1</strong> and a local team coordination bus &mdash; unlocked by a single shared license.
+          Direct a team of virtual AI assistants inside safe, separate project folders &mdash; available as a desktop app (Windows &amp; Linux) and an interactive terminal companion (<a href="cli.html"><code>vibeglxy</code></a>). Create a project folder in one click, check results side by side, preview finished work, and click <strong>Accept</strong> only when it looks right.
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#vibegalaxy">Download Free BASIC</a>
-          <a class="btn btn-outline" href="cli.html">Interactive CLI Guide (vibeglxy)</a>
-          <a class="btn btn-outline" href="#first-sprint">First Sprint in 5 Min</a>
-          <a class="btn btn-outline" href="#installation">Installation</a>
-          <a class="btn btn-outline" href="#cli-engines">Connecting CLI Engines</a>
-          <a class="btn btn-outline" href="#licensing">Licensing &amp; Tiers</a>
-          <a class="btn btn-outline" href="support.html">Support &amp; Troubleshooting</a>
+          <a class="btn btn-outline" href="#why-vibegalaxy">Why VibeGalaxy?</a>
+          <a class="btn btn-outline" href="#first-success">First Success Guide</a>
+          <a class="btn btn-outline" href="#prerequisites">Prerequisites &amp; Costs</a>
+          <a class="btn btn-outline" href="cli.html">CLI Guide</a>
+          <a class="btn btn-outline" href="changelog.html">Changelog</a>
+          <a class="btn btn-outline" href="support.html">Support</a>
         </div>
       </div>
       <div class="hero-emblem-card">
@@ -72,33 +72,74 @@
   </section>
 
   <main class="container">
-    <section class="section-card" id="overview">
-      <h2>Overview &amp; Contents</h2>
+    <section class="section-card" id="why-vibegalaxy">
+      <h2>Why VibeGalaxy? (Plain-Language Overview)</h2>
       <p>
-        VibeGalaxy runs locally on your workstation with an interactive 2D virtual studio canvas and direct integration with AI coding CLIs you install and sign in to yourself (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>). Your code remains under your control; every change passes through isolated Git worktrees, peer-reviewed local Virtual PRs, and optional pre-merge Live Demo verification before merging into your target branch.
+        Working with one AI chat window often gets messy: edits happen directly in your main files, context gets lost, and you have to track every change yourself. VibeGalaxy turns that into a calm, organized workspace where <strong>you stay the decision-maker</strong>. Each assistant works in its own <strong>private workspace</strong> (a Git worktree copy), peers review finished work first, and you inspect <strong>Compare Changes</strong> and <strong>Open Preview</strong> before clicking <strong>Accept</strong>.
       </p>
 
       <div class="callout">
-        <strong>Two Interfaces, One Shared License (Studio GUI + Interactive CLI):</strong> VibeGalaxy includes both the desktop Studio GUI and the standalone interactive terminal CLI (<a href="cli.html"><code>vibeglxy</code> / <code>vibegalaxy</code></a>). Both share your local workspace database and Git worktrees, and <strong>one <code>VGX-...</code> license key (or Free BASIC tier) unlocks both GUI and CLI</strong>.
+        <strong>Two Interfaces, One License:</strong> VibeGalaxy includes both the visual Desktop Studio and the terminal CLI (<a href="cli.html"><code>vibeglxy</code></a>). Both share your local project history, and <strong>one <code>VGX-...</code> license key (or Free BASIC) unlocks both</strong>. We never collect your code, prompts, or project files.
+      </div>
+
+      <div class="video-slot">
+        <span class="video-slot-badge">90-Second Demo Walkthrough Slot</span>
+        <strong>See Your First Project Go from Idea &rarr; Review &rarr; Accept</strong>
+        <p>Short walkthrough video placeholder (no account required): creating a project folder in one click, planning a task, watching private workspace progress, checking Compare Changes, launching a live preview, and clicking Accept.</p>
+      </div>
+
+      <h3>3 Real Ways People Use VibeGalaxy</h3>
+      <div class="usecase-grid">
+        <div class="usecase-card">
+          <h4>1. Solo Builder Feature Sprint</h4>
+          <p>Turn a rough goal into planned tasks, let virtual assistants build each piece in parallel private workspaces, preview the working app, and click <strong>Accept</strong> for the parts you want.</p>
+        </div>
+        <div class="usecase-card">
+          <h4>2. Safe Upgrades &amp; Reviews</h4>
+          <p>Test bug fixes, documentation refreshes, or cleanup changes on an existing project folder without touching your main files until peer checks and your side-by-side review pass.</p>
+        </div>
+        <div class="usecase-card">
+          <h4>3. Small Team Prototyping</h4>
+          <p>Pair different AI assistants (including free local models from <a href="../neuralstudio/index.html">Neural Studio</a>) so builders draft and reviewers double-check before anything lands in your main folder.</p>
+        </div>
       </div>
 
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-studio.png" alt="VibeGalaxy 2D Virtual Office studio canvas showing virtual developers working at desks, conference room, and sprint status" />
-        <figcaption>VibeGalaxy Virtual Studio &mdash; Live 2D office canvas showing role-based virtual developers at desks, ceremony rooms, and active sprint progress.</figcaption>
+        <figcaption>VibeGalaxy Virtual Studio &mdash; See each virtual assistant at work, team meetings in progress, and your current Work Board status at a glance.</figcaption>
       </figure>
 
-      <h3>Documentation Contents</h3>
+      <h3>Guide Map (Start Simple, Go Deep Anytime)</h3>
       <div class="doc-toc">
-        <a href="#installation">1. Installation &amp; Requirements</a>
-        <a href="#first-sprint">2. Your First Sprint in 5 Minutes</a>
-        <a href="#demo-mode">3. Interactive Demo Mode</a>
-        <a href="#cli-engines">4. Connecting CLI Engines (ACP)</a>
-        <a href="#teams-builders">5. Team Catalog &amp; Developer Builder</a>
-        <a href="#ceremonies-cadence">6. Ceremonies, Cadence &amp; Sleep</a>
-        <a href="#worktrees-prs">7. Git Worktrees, Virtual PRs &amp; Live Demo</a>
-        <a href="#stalled-sprint">8. Stalled Sprint Recovery</a>
-        <a href="#licensing">9. Licensing &amp; Offline Access</a>
-        <a href="#tiers">10. 4-Tier Feature Reference</a>
+        <a href="#prerequisites">Prerequisites &amp; AI Costs</a>
+        <a href="#installation">1. Install &amp; Data Folders</a>
+        <a href="#first-sprint">2. 5-Minute Quick Start</a>
+        <a href="#first-success">First-Success Tutorial</a>
+        <a href="#expectations-limits">Expectations &amp; Limits</a>
+        <a href="#demo-mode">3. Built-In Demo Mode</a>
+        <a href="#cli-engines">4. Connecting AI Assistants (How It Works)</a>
+        <a href="#teams-builders">5. Teams &amp; Custom Assistants</a>
+        <a href="#ceremonies-cadence">6. Team Meetings &amp; Sleep Schedule</a>
+        <a href="#worktrees-prs">7. Private Workspaces, Reviews &amp; Previews</a>
+        <a href="#stalled-sprint">8. Recovering Stalled Work</a>
+        <a href="#licensing">9. Licensing &amp; Offline Grace</a>
+        <a href="#tiers">10. Feature Tiers &amp; FAQ</a>
+      </div>
+    </section>
+
+    <section class="section-card" id="prerequisites">
+      <h2>Prerequisites &amp; External AI Costs</h2>
+      <p>
+        Before starting a live project (you can try the built-in <strong>Demo Mode</strong> first with zero setup), make sure you have:
+      </p>
+      <ul>
+        <li><strong>Supported Computer:</strong> Windows 10/11 (x64) or Linux (x64). Native <code>git</code> must be installed and available in your system <code>PATH</code>.</li>
+        <li><strong>At Least One AI Assistant:</strong> VibeGalaxy connects to AI tools you already own and sign in to yourself (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, or <code>gemini</code>) &mdash; <strong>or</strong> connect local, offline models free through <a href="../neuralstudio/index.html">Neural Studio</a>.</li>
+        <li><strong>Separate Billing Disclosure:</strong> External AI subscriptions and API usage (Anthropic, OpenAI, GitHub, Google) are <strong>billed separately</strong> by those providers. HoneaDevWrx adds zero markup.</li>
+        <li><strong>Parallel Quota Notice:</strong> Running multiple virtual team members at once sends multiple prompts to your chosen provider, which uses your rate limits or token allowance faster than a single chat window. When a provider hits a limit, VibeGalaxy pauses that assistant in the <strong>Vacation Oasis</strong> until quota refills.</li>
+      </ul>
+      <div class="plain-tip">
+        <strong>Not a software developer?</strong> You can still click <strong>+ Create Project Folder</strong> and work with plain-language descriptions. For upcoming optional Office, Docs, and Operations workspace profiles, watch our <a href="changelog.html">Changelog</a>.
       </div>
     </section>
 
@@ -142,17 +183,44 @@
     </section>
 
     <section class="section-card" id="first-sprint">
-      <h2>2. Your First Sprint in 5 Minutes</h2>
+      <h2>2. 5-Minute Quick Start</h2>
       <p>
-        Ready to run your first real sprint after installing VibeGalaxy? Follow these five steps:
+        Ready to run your first real project cycle after installing VibeGalaxy? Follow these five steps:
       </p>
       <ol>
-        <li><strong>Create a Project:</strong> Launch VibeGalaxy and add a local Git repository (or create a fresh starter repository) as your project. Your primary branch stays untouched while your virtual team works in isolated branches.</li>
-        <li><strong>Connect an AI CLI Engine:</strong> Open <strong>AI Engines / Onboarding</strong>, click <strong>Rescan</strong>, and sign in to at least one installed AI CLI (<code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>, or <code>agy</code>). On <strong>BASIC</strong>, pick your active engine; on <strong>PRO+</strong>, multiple engines run side by side.</li>
-        <li><strong>Add Epics:</strong> Go to <strong>Epics</strong> and describe what you want built &mdash; add a title, goal, and acceptance notes linked to your repository.</li>
-        <li><strong>Run Sprint Planning:</strong> Open <strong>Ceremonies &rarr; Sprint Planning</strong>, pick a team (such as <strong>Core Team</strong> or a stack template like <strong>C# / .NET</strong> or <strong>C++ Native</strong>), discuss the plan with your Scrum Master and developers, and start the sprint.</li>
-        <li><strong>Review Virtual PRs &amp; Launch Live Demo:</strong> As tasks finish, inspect side-by-side diffs under <strong>Virtual PRs</strong>, click <strong>Launch Live Demo</strong> during Sprint Review to preview peer-approved changes before merging, and accept the changes you want into your target branch.</li>
+        <li><strong>Create a Project Folder (1 Click):</strong> Open <strong>Project Folders / Epics</strong> and click <strong>+ Create Project Folder</strong> (or run <code>/epic create-folder</code> in CLI) to initialize a fresh version-controlled folder automatically &mdash; or pick an existing folder. Your main copy stays protected while assistants work in separate private workspaces.</li>
+        <li><strong>Connect an AI Assistant:</strong> Open <strong>AI Assistants / Onboarding</strong>, click <strong>Rescan</strong>, and sign in to at least one installed tool (<code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>, <code>agy</code>, or local <code>neural</code>). On <strong>BASIC</strong>, pick one active assistant; on <strong>PRO+</strong>, multiple assistants can work together.</li>
+        <li><strong>Add a Goal (Epic):</strong> Describe what you want created &mdash; add a short title, clear goal, and notes on what &ldquo;done&rdquo; looks like, linked to your project folder.</li>
+        <li><strong>Hold a Quick Planning Meeting:</strong> Open <strong>Team Meetings &rarr; Planning</strong>, pick a team (such as <strong>Core Team</strong>), review the plan together, and start work.</li>
+        <li><strong>Compare Changes, Open Preview &amp; Accept:</strong> When tasks finish, open <strong>Reviews &amp; Previews</strong> to check <strong>Compare Changes</strong> side by side, click <strong>Open Preview</strong> to try the result before it touches your main folder, then click <strong>Accept</strong> (or <strong>Request Changes</strong>).</li>
       </ol>
+    </section>
+
+    <section class="section-card" id="first-success">
+      <h2>First-Success Tutorial (10 Minutes, Safe Starter Project)</h2>
+      <p>
+        Follow this exact checklist to confirm everything works end to end without risking any existing files:
+      </p>
+      <div class="checklist-box">
+        <h3>Your First Completed Review &amp; Accept</h3>
+        <ol>
+          <li>Launch VibeGalaxy and try <strong>Demo Mode</strong> first for 2 minutes if you want to explore risk-free before signing in to an AI assistant.</li>
+          <li>Exit Demo Mode, go to <strong>Epics</strong>, and click <strong>+ Create Project Folder</strong>. Name it <code>hello-notes</code>. VibeGalaxy initializes a safe folder with a starter <code>README.md</code> and first checkpoint commit automatically (if a folder already exists, it safely names the new one <code>hello-notes-2</code>).</li>
+          <li>Add one small Epic: <em>&ldquo;Add a clean checklist page listing 3 weekly errands.&rdquo;</em></li>
+          <li>Start Planning, pick <strong>Core Team</strong>, and confirm the task begins on your <strong>Work Board</strong>.</li>
+          <li>When finished, open <strong>Reviews &amp; Previews</strong>, click <strong>Compare Changes</strong> to inspect every modified line, optionally click <strong>Open Preview</strong>, and click <strong>Accept</strong>. Open the folder via the <strong>Open</strong> button to see your finished file on disk.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-card" id="expectations-limits">
+      <h2>Expectations, Limits &amp; Safety Guardrails</h2>
+      <ul>
+        <li><strong>What VibeGalaxy Does Well:</strong> Organizing multi-step work, keeping assistants separated in private workspaces, requiring peer review before your approval, and keeping every edit reversible through project history.</li>
+        <li><strong>Honest Limits:</strong> AI outputs still need human review before shipping or relying on them for critical work. VibeGalaxy cannot fix outages, timeouts, or rate limits from third-party AI providers. External GitHub account publishing is planned for a future update &mdash; today, project folders stay local on your PC unless you push them yourself.</li>
+        <li><strong>Safety Guarantees (Free on All Tiers):</strong> Private workspaces, blocking automatic remote pushes, read-only/approval permission checks, <strong>Workspace Recovery</strong> for interrupted work, OS auto-sleep protection while working, and broken-model recovery are never paywalled.</li>
+      </ul>
+      <p class="plain-tip"><strong>Need a quick reference for a word like &ldquo;worktree&rdquo; or &ldquo;diff&rdquo;?</strong> Check the <a href="../glossary.html">Plain-Language Glossary</a>.</p>
     </section>
 
     <section class="section-card" id="demo-mode">
@@ -408,19 +476,31 @@
       <div class="link-strip">
         <a class="primary-link" href="https://www.honeadevwrx.com/downloads#vibegalaxy">Download Free BASIC</a>
         <a class="primary-link" href="support.html">Support &amp; Troubleshooting</a>
-        <a href="https://www.honeadevwrx.com/products/agentic-ai">Agentic AI Tools</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Plain-Language Glossary</a>
+        <a href="https://www.honeadevwrx.com/products/vibegalaxy">Product Overview</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
         <a href="https://www.honeadevwrx.com/pricing?category=agentic-ai">View Pricing</a>
         <a href="../index.html">Docs Hub</a>
       </div>
     </section>
+
+    <section class="section-card" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>Do I need to pay twice for Desktop Studio and Terminal CLI?</strong> No &mdash; one <code>VGX-...</code> license key (or Free BASIC) unlocks both.</li>
+        <li><strong>Are AI provider subscriptions included?</strong> No. External AI accounts (Claude, Codex, Copilot, Gemini, Antigravity) are billed separately by their providers. You can also run free local models via <a href="../neuralstudio/index.html">Neural Studio</a>.</li>
+        <li><strong>Can VibeGalaxy automatically publish to GitHub yet?</strong> Not yet. Today, <strong>+ Create Project Folder</strong> initializes safe local folders on your computer; direct GitHub account publishing is planned for a future release.</li>
+        <li><strong>What happens if I cancel a paid plan?</strong> Nothing is deleted. Extra teams and custom profiles stay safely preserved on your bench, and paid features work through your 30-day offline grace window before returning cleanly to BASIC.</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Docs Hub</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

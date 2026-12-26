@@ -42,12 +42,12 @@
       <span class="badge">Agentic AI Tools &bull; Neural Studio &bull; Effective December 19, 2026</span>
       <h1>Privacy Policy for Neural Studio</h1>
       <p>
-        This Privacy Policy explains how <strong>HoneaDevWrx</strong> handles data in <strong>Neural Studio Desktop</strong> and <a href="cli.html"><strong>Neural CLI</strong></a> (<code>neural</code> / <code>nstudio</code>) for Windows and Linux.
+        This Privacy Policy explains how <strong>HoneaDevWrx</strong> handles data in <strong>Neural Studio Desktop</strong>, <strong>Neural Chat</strong>, and <a href="cli.html"><strong>Neural CLI</strong></a> (<code>neural</code> / <code>nstudio</code>) for Windows and Linux.
       </p>
 
       <table class="meta-table">
         <tbody>
-          <tr><th>Applications</th><td>Neural Studio Desktop &amp; Neural CLI (<code>neural</code> / <code>nstudio</code>)</td></tr>
+          <tr><th>Applications</th><td>Neural Studio Desktop, Neural Chat &amp; Neural CLI (<code>neural</code> / <code>nstudio</code>)</td></tr>
           <tr><th>Publisher</th><td>HoneaDevWrx</td></tr>
           <tr><th>Supported Platforms</th><td>Windows 10/11 (Online/Offline <code>.exe</code>) &amp; Linux (Desktop &amp; CLI Online/Offline <code>.run</code>)</td></tr>
           <tr><th>Core Execution Model</th><td>On-Device Local Engine &bull; Air-Gap ON by Default &bull; Zero Telemetry</td></tr>
@@ -65,7 +65,7 @@
         <li><strong>Windows:</strong> <code>%LOCALAPPDATA%\NeuralStudio</code> (and optional IT policy at <code>%ProgramData%\NeuralStudio\org-policy.json</code>)</li>
         <li><strong>Linux:</strong> <code>$XDG_DATA_HOME/NeuralStudio</code> (default <code>~/.local/share/NeuralStudio</code>, and optional IT policy at <code>/etc/neuralstudio/org-policy.json</code>)</li>
       </ul>
-      <p>Local files include <code>models/</code> (downloaded or imported <code>.gguf</code> files), your local workspace database (history, regions, DAG layouts, benchmarks, and metadata), optional local vector search indexes (<code>.nshnsw</code>), trained <code>.lora.gguf</code> adapters, and <code>license.json</code> (if you activate a paid plan). You may delete this directory at any time.</p>
+      <p>Local files include <code>models/</code> (downloaded or imported <code>.gguf</code> files), your local workspace database (chat sessions, regions, DAG layouts, benchmarks, and preferences such as Plain/Advanced language and tool permission mode), optional local vector search indexes (<code>.nshnsw</code>), trained <code>.lora.gguf</code> adapters, <code>datasets/reviewed.jsonl</code> (plaintext user-approved feedback examples), <code>edit_checkpoints/</code> (pre-edit file snapshots for <code>/undo</code> rollback), <code>skills/</code> (local <code>SKILL.md</code> playbooks), <code>mcp.json</code> (referencing encrypted OS <code>SecretVault</code> entries, never plaintext keys), optional user instructions (<code>~/.neuralstudio/instructions.md</code>), and <code>license.json</code> (if you activate a paid plan). You may delete this directory at any time.</p>
 
       <h2>3. Air-Gap Lock, Model Downloads &amp; Opt-In External Connections</h2>
       <ul>
@@ -84,7 +84,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="index.html">Neural Studio Guide</a> &middot; <a href="cli.html">CLI Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="index.html">Neural Studio Guide</a> &middot; <a href="cli.html">CLI Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

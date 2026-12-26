@@ -49,6 +49,7 @@
           <a class="btn btn-primary" href="#commands">Command Reference</a>
           <a class="btn btn-outline" href="#tui">Interactive TUI</a>
           <a class="btn btn-outline" href="#mcp">MCP Servers</a>
+          <a class="btn btn-outline" href="#vibegalaxy">VibeGalaxy (ACP)</a>
           <a class="btn btn-outline" href="#license-cli">License Commands</a>
           <a class="btn btn-outline" href="index.html">Desktop Studio Guide</a>
         </div>
@@ -102,15 +103,18 @@ neural</code></pre>
           <tr><td>Basic</td><td><code>storage [show|set &lt;path&gt;|reset]</code></td><td>View or change the folder where models are stored.</td></tr>
           <tr><td>Basic</td><td><code>label &lt;model-id&gt; [tag1,tag2,...]</code>, <code>probe-label &lt;model-id&gt;</code></td><td>View/edit specialty tags or benchmark a model across Coding, Math, ToolUse, and Writing and auto-tag it.</td></tr>
           <tr><td>Basic</td><td><code>memory [evict]</code>, <code>fit &lt;model-id|path&gt; [--apply]</code></td><td>Inspect VRAM/RAM pool residency, evict idle models, and analyze GPU-fit compression plans.</td></tr>
-          <tr><td>Basic</td><td><code>run &lt;id&gt; --prompt "..." [--tokens N] [--preset ...]</code></td><td>Single-model inference with KV Prefix Cache and live sparkline.</td></tr>
-          <tr><td>Basic</td><td><code>verify --prompt "..." [--file &lt;path&gt;] [--cmd "..."] [--max-iters 4] [--model &lt;id&gt;] [--yes]</code></td><td>Build &amp; Test validation loop (write &rarr; run tests &rarr; diagnose &rarr; fix).</td></tr>
-          <tr><td>Basic</td><td><code>agent --prompt "..." [--max-steps 4]</code>, <code>tools</code>, <code>demo</code></td><td>Autonomous sandboxed tool-calling loop, 14 built-in tools, and built-in demo model.</td></tr>
+          <tr><td>Basic</td><td><code>explain [topic]</code>, <code>language [plain|advanced]</code>, <code>instructions</code></td><td>Plain-language &ldquo;What&rsquo;s this?&rdquo; help, Plain/Advanced language toggle, and offline project instructions inspection (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>.github/copilot-instructions.md</code>).</td></tr>
+          <tr><td>Basic</td><td><code>run &lt;id&gt; --prompt "..." [--tokens N] [--preset ...]</code></td><td>Single-model inference with KV Prefix Cache, live sparkline, and piped <code>stdin</code> support.</td></tr>
+          <tr><td>Basic</td><td><code>verify --prompt "..." [--file &lt;path&gt;] [--cmd "..."] [--max-iters 4] [--model &lt;id&gt;] [--yes]</code></td><td>Build &amp; Test validation loop (write &rarr; run tests &rarr; diagnose &rarr; fix; auto-infers language from file extension).</td></tr>
+          <tr><td>Basic</td><td><code>agent --prompt "..." [--max-steps 4] [--online] [--approval-mode balanced|auto-edit|strict]</code>, <code>tools</code>, <code>demo</code></td><td>Autonomous sandboxed tool-calling loop with project instructions, 3-mode permission presets, 14 built-in tools, and built-in demo model.</td></tr>
           <tr><td>Basic</td><td><code>compress &lt;id|path&gt; --quant Q4_K_M|Q3_K_M [--out &lt;path&gt;]</code></td><td>1-click standard GPU-fit compression (free for <code>Q4_K_M</code> &amp; <code>Q3_K_M</code>; other presets require Pro).</td></tr>
           <tr><td>Basic</td><td><code>ingest &lt;file...&gt; [--clear]</code></td><td>Attach up to 5 individual documents for local chat grounding (folders or &gt;5 docs require Pro).</td></tr>
           <tr><td>Basic</td><td><code>serve [--model &lt;id&gt;] [--port 11435] [--token &lt;secret&gt;]</code></td><td>Single-model loopback OpenAI-compatible API on <code>127.0.0.1:11435</code> (<code>/health</code>, <code>/v1/models</code>, <code>/v1/chat/completions</code>). Pro adds <code>/mcp</code> and <code>neural-dag-parallel</code>.</td></tr>
           <tr><td>Basic</td><td><code>exec-config [--devices ...] [--split ...] [--max-seq N] [--workers N] [--kv-cache on|off]</code></td><td>View or update local execution configuration (<code>--hetero on</code> / <code>--secondary-model</code> require Pro).</td></tr>
-          <tr><td>Basic</td><td><code>acp</code></td><td>Start VibeGalaxy-compatible ACP v1 stdio bridge.</td></tr>
-          <tr><td>Pro</td><td><code>specialists</code>, <code>teams</code>, <code>router-load &lt;id&gt;</code>, <code>dag --prompt "..." [--team &lt;name|id&gt;]</code></td><td>Embedded semantic router, saved visual Model Teams (<code>teams</code> lists saved teams), and parallel Task-DAG execution.</td></tr>
+          <tr><td>Basic</td><td><code>acp [--agent]</code></td><td>Start VibeGalaxy-compatible dual-version ACP v2 / v1 stdio bridge (Team MCP requires Pro+ &amp; Air-Gap OFF).</td></tr>
+          <tr><td>Pro</td><td><code>offload &lt;target&gt; --prompt "..."</code></td><td>Delegate a hard task to an installed CLI agent (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>) or BYOK cloud API (<code>openai</code>, <code>anthropic</code>, <code>gemini</code>, <code>custom</code>) when Online.</td></tr>
+          <tr><td>Pro</td><td><code>router-load &lt;id&gt;</code>, <code>dag --prompt "..." [--team &lt;name|id&gt;] [--allow-cloud]</code> (read-only <code>specialists</code> &amp; <code>teams</code> also work on Basic)</td><td>Embedded semantic router, saved hybrid Model Teams (local + CLI agents + BYOK cloud; <code>--allow-cloud</code> unlocks external nodes with Air-Gap OFF), and parallel Task-DAG execution.</td></tr>
+          <tr><td>Pro</td><td><code>vault [list|set &lt;provider&gt; [key]|remove &lt;provider&gt;]</code></td><td>Manage encrypted BYOK cloud API keys (<code>openai</code>, <code>gemini</code>, <code>anthropic</code>, <code>custom</code>) without launching the engine; omit <code>[key]</code> on <code>set</code> for masked prompt/stdin input (never echoed in plaintext).</td></tr>
           <tr><td>Pro</td><td><code>perf</code>, <code>perf-hetero</code>, <code>perf-stats</code></td><td>Multi-stream batching &amp; GPU+CPU heterogeneous worker benchmarks.</td></tr>
           <tr><td>Pro</td><td><code>imatrix</code>, <code>bi</code>, <code>quantize</code>, <code>bench-ppl</code>, <code>import-safetensors</code></td><td>Importance-matrix calibration, Block-Influence pruning, mixed-precision presets, perplexity evaluation, and Python-free <code>.safetensors</code>-to-<code>.gguf</code> import.</td></tr>
           <tr><td>Pro</td><td><code>ingest &lt;folder...&gt;</code>, <code>rag &lt;q&gt;</code>, <code>run --rag</code></td><td>Unlimited multi-folder document ingestion &amp; persistent local vector RAG search (<code>.nshnsw</code>).</td></tr>
@@ -127,9 +131,10 @@ neural</code></pre>
       <h2>Interactive TUI Slash Commands</h2>
       <p>Launch <code>neural</code> with no arguments to enter the live TUI with <code>/</code> command autocomplete, active model badge, <code>tok/s</code>, Air-Gap/RAG flags, active plan badge, and layer sparkline:</p>
       <ul>
-        <li><strong>Basic (Always Free):</strong> <code>/model</code> (alias <code>/use</code>), <code>/models</code>, <code>/catalog</code>, <code>/search</code>, <code>/pull</code>, <code>/import</code>, <code>/import-scan</code>, <code>/label</code>, <code>/probe-label</code>, <code>/storage</code>, <code>/settings</code>, <code>/setup</code>, <code>/compact</code>, <code>/context</code>, <code>/mode</code>, <code>/agent</code>, <code>/verify</code>, <code>/tools</code>, <code>/audit</code>, <code>/preset</code>, <code>/airgap</code>, <code>/telemetry</code>, <code>/demo</code>, <code>/theme</code>, <code>/license</code>, <code>/status</code>, <code>/clear</code>, <code>/help</code>, <code>/quit</code> (aliases <code>/exit</code>, <code>/q</code>).</li>
+        <li><strong>Basic (Always Free):</strong> <code>/model</code> (alias <code>/use</code>), <code>/models</code>, <code>/catalog</code>, <code>/search</code>, <code>/pull</code>, <code>/import</code>, <code>/import-scan</code>, <code>/label</code>, <code>/probe-label</code>, <code>/recommend</code>, <code>/storage</code>, <code>/settings</code>, <code>/setup</code>, <code>/plan</code>, <code>/compact</code>, <code>/context</code>, <code>/mode</code>, <code>/agent</code>, <code>/verify</code>, <code>/tools</code>, <code>/audit</code>, <code>/preset</code>, <code>/airgap</code>, <code>/web &lt;query&gt;</code> &amp; <code>/fetch &lt;url&gt;</code> (Tier-3 approval when Online), <code>/instructions [show|on|off]</code>, <code>/undo [list|id]</code> (alias <code>/rewind</code>), <code>/permissions [balanced|auto-edit|strict]</code>, <code>/copy</code>, <code>/export [path.md]</code>, <code>/language [plain|advanced]</code>, <code>/explain [topic]</code>, <code>/skills</code> (offline <code>SKILL.md</code> auto-discovery &amp; CRUD), <code>/sessions</code>, <code>/resume</code>, <code>/telemetry</code>, <code>/demo</code>, <code>/theme</code>, <code>/license</code>, <code>/status</code>, <code>/clear</code>, <code>/help</code>, <code>/quit</code> (aliases <code>/exit</code>, <code>/q</code>). Supports <code>@file</code>, <code>@folder</code>, <code>@skill:&lt;name&gt;</code>, <code>@git:diff</code>, <code>@git:staged</code>, <code>@git:log</code>, <code>@clipboard</code>, terminal bracketed paste, and <code>Ctrl+L</code> redraw.</li>
         <li><strong>Basic (Single-File / Loopback) &amp; Pro (Full):</strong> <code>/ingest</code> (up to 5 individual files free; folders/&gt;5 docs on Pro), <code>/serve</code> (single-model OpenAI-compatible API free; <code>/mcp</code> &amp; <code>neural-dag-parallel</code> on Pro).</li>
-        <li><strong>Pro:</strong> <code>/team</code>, <code>/router</code>, <code>/dag</code>, <code>/rag</code>, <code>/rag-search</code>, <code>/mcp</code>, <code>/skills</code> (local <code>SKILL.md</code> auto-discovery works across all plans, including offline/Air-Gap).</li>
+        <li><strong>Pro:</strong> <code>/offload</code> (CLI/BYOK delegation), <code>/team</code> (saved local + CLI/BYOK hybrid Model Teams), <code>/router</code>, <code>/dag</code>, <code>/vault</code> (encrypted BYOK cloud keys), <code>/rag</code>, <code>/rag-search</code>, <code>/mcp</code>.</li>
+        <li><strong>Ultimate:</strong> <code>/feedback</code>, <code>/eval</code>, <code>/train lora</code> (quick LoRA training from curated feedback).</li>
       </ul>
       <p>For advanced compaction, probing, circuit manipulation, MoE carving, merging, and LoRA training workflows, use the corresponding <code>neural</code> shell subcommands above or the visual <strong>Neural Studio Desktop</strong> workbench.</p>
     </section>
@@ -170,12 +175,41 @@ neural</code></pre>
       <p>Neural CLI, Neural Chat, and Neural Studio automatically discover local <code>SKILL.md</code> workflow files (works offline under Air-Gap across all plans) in <code>&lt;workspace&gt;/.neuralstudio/skills</code>, <code>&lt;workspace&gt;/.agents/skills</code>, <code>&lt;dataDir&gt;/skills</code>, <code>~/.agents/skills</code>, and <code>~/.gemini/config/skills</code>. Matching skills activate automatically based on your prompt, or use <code>@skill:&lt;name&gt;</code> / <code>/skills pin &lt;name&gt;</code> to force one.</p>
       <p><strong>Hosting Neural Studio as an MCP Server:</strong> Run <code>neural serve --port 11435 --token &lt;secret&gt;</code> (Pro+) to expose Neural Studio itself at <code>http://127.0.0.1:11435/mcp</code> for external MCP clients.</p>
     </section>
+    <section class="section-card" id="vibegalaxy">
+      <h2>Connecting &amp; Using with VibeGalaxy (ACP v2 / v1 &amp; Local API)</h2>
+      <p>
+        Use <code>neural acp --agent</code> to plug local Neural Studio models directly into <a href="../vibegalaxy/index.html"><strong>VibeGalaxy</strong></a> via <code>VibeGalaxy.Acp.AcpStdioClient</code>. All JSON-RPC 2.0 traffic is newline-delimited on <code>stdin</code>/<code>stdout</code> (UTF-8 BOM tolerant; JSON-RPC <code>-32700</code> Parse Error on invalid JSON); diagnostics write strictly to <code>stderr</code>. Negotiates <strong>ACP v2</strong> by default with automatic <strong>ACP v1</strong> fallback per connection.
+      </p>
+      <div class="callout">
+        <strong>Automatic Discovery &amp; Team MCP:</strong> VibeGalaxy automatically detects <code>neural</code> from <code>NEURAL_CLI_PATH</code>, <code>PATH</code>, or standard PackWrx install paths when you click <strong>Rescan System</strong> &mdash; no provider sign-in required. Team collaboration in VibeGalaxy relies on Team MCP (<code>vibegalaxy_team</code>), which requires <strong>Neural Studio Pro+</strong> with Air-Gap OFF (set <code>"defaultAirgap": false</code> in Neural Studio&rsquo;s <code>install-profile.json</code> and restart the ACP process; organization policy takes precedence).
+      </div>
+      <h3>ACP v2 / v1 Methods &amp; Models</h3>
+      <table class="meta-table">
+        <thead><tr><th>Method</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td><code>initialize</code></td><td>Negotiates <code>protocolVersion: 2</code> (or <code>1</code> fallback), returns <code>info.name: "neural-cli"</code>, advertises <code>capabilities.session.{options,list,resume,close,delete,additionalDirectories,mcp}</code>, and reports plan/MCP status in <code>_meta.neuralstudio</code>.</td></tr>
+          <tr><td><code>auth/status</code> &amp; <code>session/options</code></td><td>Local-first: <code>auth/status</code> returns <code>not_required</code>; read-only <code>session/options</code> previews installed chat models without loading weights or writing to SQLite.</td></tr>
+          <tr><td><code>session/new</code>, <code>session/list</code>, <code>session/resume</code>, <code>session/close</code>, <code>session/delete</code></td><td>Sets the workspace <code>cwd</code> and <code>additionalDirectories</code> sandbox roots; on <strong>Pro+</strong> with Air-Gap OFF, connects passed <code>mcpServers</code> (such as <code>vibegalaxy_team</code>). Supports persisted session listing, v2 replay on resume, and graceful teardown via <code>session/close</code>.</td></tr>
+          <tr><td><code>session/set_config_option</code> / <code>session/set_model</code></td><td>Selects an installed <code>.gguf</code> model ID, <code>demo-moe</code>, or (on <strong>Pro+</strong>) <code>neural-dag-parallel</code> / <code>neural-team-&lt;id&gt;</code>.</td></tr>
+          <tr><td><code>session/prompt</code></td><td>Accepts <code>text</code>, <code>resource</code>, and <code>resource_link</code> blocks, injects discovered project instructions, returns immediate <code>{ messageId }</code> in v2, streams <code>state_update</code> / <code>agent_message_chunk</code> / <code>tool_call</code> / <code>usage_update</code> + <code>session/request_permission</code> with real <code>oldText</code>/<code>newText</code> diffs. Always runs <strong>local-only</strong> (<code>allowCloud: false</code>) &mdash; never decrypts or forwards <code>SecretVault</code> keys.</td></tr>
+          <tr><td><code>session/cancel</code></td><td>Cancels the active turn cleanly via <code>agent.cancel(runId)</code>, revoking any pending approval ticket synchronously.</td></tr>
+        </tbody>
+      </table>
+      <h3>Smoke Test</h3>
+<pre><code>'{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":2}}' | neural acp --agent</code></pre>
+      <p>Expected stdout contains <code>"protocolVersion":2</code>, <code>"close":{}</code>, and <code>"name":"neural-cli"</code> with exit code <code>0</code>.</p>
+      <h3>Alternative: Loopback HTTP API &amp; Shared Hybrid Teams</h3>
+      <ul>
+        <li><strong>Loopback Server:</strong> Run <code>neural serve --port 11435 [--token &lt;secret&gt;]</code> for <code>GET /health</code>, <code>GET /v1/models</code>, and <code>POST /v1/chat/completions</code> (free in Basic). On <strong>Pro+</strong>, this server also exposes <code>neural-dag-parallel</code> (non-streaming only) and <code>POST /mcp</code> (external calls never inherit interactive session approvals).</li>
+        <li><strong>Shared Local CLI Agents (Pro+, Air-Gap OFF):</strong> Include installed CLI agents (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>) in saved hybrid Model Teams alongside local <code>.gguf</code> models, and run them via <code>/team &lt;name&gt;</code> or <code>neural dag --team &lt;team-id&gt; --allow-cloud</code>.</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="index.html">Neural Studio Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="index.html">Neural Studio Guide</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

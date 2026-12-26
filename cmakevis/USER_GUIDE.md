@@ -2,6 +2,8 @@
 
 **CMakeVis** is developed by **HoneaDevWrx** for **Windows 10/11** and **Linux** to help C and C++ developers visually understand multi-directory build systems and configure targets, compiler flags, `CMakePresets.json` hierarchies, and package dependencies rapidly without hand-scripting boilerplate CMake code or troubleshooting toolchain nuances manually.
 
+> **5-Minute Quick Start:** Install CMakeVis → click **Project → Open Folder** → pick a folder with `CMakeLists.txt` → inspect links visually (free Basic) or double-click nodes to edit/build (Pro+). See [Plain-Language Glossary](../glossary.html) and [changelog.html](changelog.html).
+
 ---
 
 ## Contents

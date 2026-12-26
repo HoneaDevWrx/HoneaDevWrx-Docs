@@ -2,7 +2,9 @@
 
 **Software Development Tools • PkgMan • 100% Free**
 
-**PkgMan (Universal Package Manager)** is a free, local desktop application for **Windows 10/11** and **Linux** published by **HoneaDevWrx**. It unifies `vcpkg`, `Conan`, `pip`, `NuGet`, `winget`, `apt`, and `yum`/`dnf` inside one Obsidian dark-first workspace with isolated app-managed directories, CMake toolchain bundle exports, zero telemetry, and no accounts required.
+**PkgMan (Universal Package Manager)** is a free, local desktop application for **Windows 10/11** and **Linux** published by **HoneaDevWrx**. It unifies `vcpkg`, `Conan`, `pip`, `NuGet`, `winget`, `apt`, and `yum`/`dnf` inside one modern dark/light workspace with isolated app-managed directories, CMake toolchain bundle exports, zero telemetry, and no accounts required.
+
+> **Glossary & Changelog:** See [Plain-Language Glossary](../glossary.html) and [changelog.html](changelog.html).
 
 > **Pricing & Licensing — 100% Free:** PkgMan is completely free for personal, educational, open-source, and commercial use with no accounts, subscriptions, or license keys required.
 
@@ -15,7 +17,7 @@
 3. [Supported Package Managers & Project Scoping](#3-supported-package-managers--project-scoping)
 4. [Multi-Variant C++ Workflows & Explicit Elevation Consent](#4-multi-variant-c-workflows--explicit-elevation-consent)
 5. [Selective Dependency Exports & CMake Toolchain Bundles](#5-selective-dependency-exports--cmake-toolchain-bundles)
-6. [Obsidian Dark/Light Theme, Shortcuts & CLI Flags](#6-obsidian-darklight-theme-shortcuts--cli-flags)
+6. [Modern Dark/Light Theme, Shortcuts & CLI Flags](#6-modern-darklight-theme-shortcuts--cli-flags)
 
 ---
 

@@ -39,9 +39,9 @@
         </div>
         <a href="index.html">CMakeVis Guide</a>
         <a href="vscode-extension.html">VS Code Extension</a>
-        <a class="active" href="support.html">Support &amp; CLI</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a class="active" href="support.html">Support</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Glossary</a>
       </nav>
     </div>
   </header>
@@ -88,6 +88,17 @@
       <p>
         Support covers CMakeVis application bugs, parser/generator inaccuracies on valid CMake files, preset resolution issues, Windows/Linux packaging, and licensing. It does not cover debugging unrelated C/C++ compiler errors, authoring custom build systems from scratch, or fixing broken third-party <code>vcpkg</code>/Conan upstream ports. See the <a href="terms.html">CMakeVis Terms of Use</a> and <a href="https://www.honeadevwrx.com/refunds">14-day Refund Policy</a> for full details.
       </p>
+
+      <h2>Symptom-Based Troubleshooting</h2>
+      <table class="meta-table">
+        <thead><tr><th>Symptom</th><th>Quick Fix</th></tr></thead>
+        <tbody>
+          <tr><th>Compiler / MSVC not found on Windows</th><td>Select a preset in <strong>Build &amp; Toolchain</strong> or open <strong>Presets &amp; Inheritance</strong> &rarr; <strong>System Defaults</strong> so CMakeVis captures <code>vcvarsall.bat</code> automatically.</td></tr>
+          <tr><th>Conan + vcpkg conflicts</th><td>Select <strong>Both: vcpkg + Conan Chained</strong> in your preset so CMakeVis runs <code>conan install</code> first and chains the toolchain cleanly.</td></tr>
+          <tr><th>Graph looks cluttered with helper nodes</th><td>Check <strong>Explorer &rarr; Object Libraries &rarr; Manage</strong> &mdash; <code>OBJECT</code> libs and internal targets stay off-canvas by design.</td></tr>
+          <tr><th>VS Code cannot find CMakeVis</th><td>Browse to <code>CMakeVis.exe</code> / <code>CMakeVis.Linux</code> when prompted, or set <code>cmakevis.executablePath</code> in VS Code settings.</td></tr>
+        </tbody>
+      </table>
 
       <h2>Configuring MSVC and <code>clang-cl</code> Toolchains with CMake Presets</h2>
       <p>
@@ -146,7 +157,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">CMakeVis Guide</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Docs Hub</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="index.html">CMakeVis Guide</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

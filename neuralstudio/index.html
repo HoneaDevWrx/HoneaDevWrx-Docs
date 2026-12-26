@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Neural Studio — User Guide &amp; Reference | HoneaDevWrx</title>
+  <title>Neural Studio — Plain-Language Guide &amp; Reference | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
 </head>
@@ -31,8 +31,8 @@
         <a class="active" href="index.html">Neural Studio Guide</a>
         <a href="cli.html">CLI Guide</a>
         <a href="support.html">Support</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Glossary</a>
       </nav>
     </div>
   </header>
@@ -40,17 +40,18 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Agentic AI Tools &bull; Neural Studio</span>
-        <h1>Neural Studio User Guide &amp; Reference</h1>
+        <span class="badge">Private Local AI &bull; Neural Studio</span>
+        <h1>Neural Studio Guide &amp; Reference</h1>
         <p>
-          <strong>Neural Studio</strong> pairs a local multi-device AI inference engine with a 5-level visual graph workbench and the interactive <a href="cli.html"><strong>Neural CLI</strong></a> (<code>neural</code> / <code>nstudio</code>). Download, import, visualize, route, compress, probe, steer, carve, merge, and fine-tune local <code>.gguf</code> models with selectable <strong>NVIDIA CUDA</strong>, <strong>Vulkan</strong>, or <strong>CPU</strong> acceleration, no Python installation required, and zero telemetry.
+          Run private open-source AI models right on your own computer &mdash; no Python setup, Air-Gap offline safety ON by default, and we never collect your code, prompts, or project files. Start in calm, plain-English <strong>Standard Mode</strong> for everyday tasks, or flip the one-click <strong>Advanced Lab</strong> toggle inside the same app whenever you want specialist layer charts and tuning controls.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#installation">Install &amp; Components</a>
-          <a class="btn btn-outline" href="cli.html">Interactive CLI Guide</a>
-          <a class="btn btn-outline" href="#canvas">5-Level Graph Workbench</a>
-          <a class="btn btn-outline" href="#model-picker">Model Cheat Sheet</a>
-          <a class="btn btn-outline" href="#licensing">Licensing &amp; Plans</a>
+          <a class="btn btn-primary" href="#first-success">First Success Guide</a>
+          <a class="btn btn-outline" href="#why-neuralstudio">Why Neural Studio?</a>
+          <a class="btn btn-outline" href="#hardware-licenses">Hardware &amp; Licenses</a>
+          <a class="btn btn-outline" href="#airgap-usb">Offline USB Guide</a>
+          <a class="btn btn-outline" href="cli.html">CLI Guide</a>
+          <a class="btn btn-outline" href="changelog.html">Changelog</a>
           <a class="btn btn-outline" href="support.html">Support</a>
         </div>
       </div>
@@ -62,25 +63,116 @@
   </section>
 
   <main class="container">
-    <section class="section-card" id="overview">
-      <h2>Overview &amp; Contents</h2>
+    <section class="section-card" id="why-neuralstudio">
+      <h2>Why Neural Studio? (Standard Mode + Advanced Lab in One App)</h2>
       <p>
-        Neural Studio executes every AI operation locally on your own hardware with Air-Gap protection enabled by default. One license key (or offline license file) unlocks both <strong>Neural Studio Desktop</strong> and <strong>Neural CLI</strong>.
+        Most local AI tools either feel too technical for everyday users or hide the deeper inspection controls that AI specialists need. Neural Studio solves that with <strong>two modes inside one app</strong> (same local engine, zero model reload when switching):
       </p>
-      <div class="doc-toc">
-        <a href="#installation">1. Installation &amp; Selectable Components</a>
-        <a href="#model-hub">2. Model Hub, Starter Setup &amp; Zero-Copy Import</a>
-        <a href="#canvas">3. 5-Level Live Graph Workbench (L0&ndash;L4)</a>
-        <a href="#orchestration">4. Hybrid Router, Visual Teams &amp; Parallel DAG</a>
-        <a href="#tools">5. Sandboxed Tools, Air-Gap, Local API &amp; MCP</a>
-        <a href="#probing">6. Probing &amp; Circuit Lab</a>
-        <a href="#compaction">7. Compaction &amp; Safetensors Import</a>
-        <a href="#training">8. Local RAG, LoRA Training &amp; Lineage</a>
-        <a href="#model-picker">9. Model Cheat Sheet &amp; Benchmarks</a>
-        <a href="#workflows">10. Simple Mode, Tagging, Validation &amp; VRAM Controls</a>
-        <a href="#governance">11. Commercial Governance (org-policy.json)</a>
-        <a href="#licensing">12. 6-Plan Licensing &amp; Feature Matrix</a>
+      <ul>
+        <li><strong>Standard Mode (Default):</strong> Clean, task-first screens to pick models that fit your PC, chat offline, add 1-click helper setups, cycle permission levels, undo file edits, and train lightweight task helpers &mdash; with zero live canvas overhead.</li>
+        <li><strong>Advanced Lab (1-Click Toggle or <code>--mode advanced</code>):</strong> Reveals the 5-level visual graph workbench, layer heatmaps, compression calibration, steering controls, model merging, and lineage tree whenever you need deep technical tuning.</li>
+      </ul>
+
+      <div class="video-slot">
+        <span class="video-slot-badge">90-Second Demo Walkthrough Slot</span>
+        <strong>Download a Hardware-Fitted Model &amp; Run Offline in Minutes</strong>
+        <p>Short walkthrough video placeholder: checking hardware fit, downloading with &ldquo;Fits My PC Only&rdquo; enabled, confirming Air-Gap ON offline chat, adding a 1-click helper, and toggling Advanced Lab without reloading.</p>
       </div>
+
+      <h3>3 Real Ways People Use Neural Studio</h3>
+      <div class="usecase-grid">
+        <div class="usecase-card">
+          <h4>1. Private Medical &amp; Policy Document Review</h4>
+          <p>Summarize, organize, and draft notes against sensitive PDFs or policy files locally on your machine with Air-Gap ON.</p>
+          <p class="usecase-note">Important: Private document review &amp; drafting assistance only &mdash; <strong>not medical diagnosis or clinical advice</strong>.</p>
+        </div>
+        <div class="usecase-card">
+          <h4>2. Offline Coding Assistant</h4>
+          <p>Pair a coding model with project instructions, permission presets, turn-based <strong>Undo Edit</strong> checkpoints, and local <strong>Build &amp; Test</strong> verification &mdash; or plug straight into VibeGalaxy over ACP.</p>
+        </div>
+        <div class="usecase-card">
+          <h4>3. Local Business Ops &amp; SOP Automation</h4>
+          <p>Draft repeatable procedures, summarize spreadsheets or meeting notes, and turn reviewed examples into task-focused local helpers without uploading internal records.</p>
+        </div>
+      </div>
+
+      <h3>Guide Map (Start Simple, Go Deep Anytime)</h3>
+      <div class="doc-toc">
+        <a href="#hardware-licenses">Hardware, Disk Space &amp; Model Licenses</a>
+        <a href="#first-success">First-Success Tutorial</a>
+        <a href="#tradeoffs">Compression &amp; Task Training Tradeoffs</a>
+        <a href="#airgap-usb">BYOK Cloud &amp; Air-Gapped USB Transfer</a>
+        <a href="#installation">1. Install &amp; Selectable Components</a>
+        <a href="#model-hub">2. Model Hub &amp; Zero-Copy Import</a>
+        <a href="#canvas">3. Advanced Lab: 5-Level Workbench</a>
+        <a href="#orchestration">4. Hybrid Router &amp; Model Teams</a>
+        <a href="#tools">5. Sandboxed Tools, Air-Gap &amp; MCP</a>
+        <a href="#probing">6. Probing &amp; Circuit Lab</a>
+        <a href="#compaction">7. Compaction &amp; Safetensors</a>
+        <a href="#training">8. Local RAG, LoRA &amp; Lineage</a>
+        <a href="#model-picker">9. Model Cheat Sheet &amp; Benchmarks</a>
+        <a href="#workflows">10. Plain Language, Agent Parity &amp; Controls</a>
+        <a href="#governance">11. Org Governance (org-policy.json)</a>
+        <a href="#licensing">12. Plans &amp; Feature Matrix</a>
+        <a href="#vibegalaxy">13. Connecting with VibeGalaxy</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </section>
+
+    <section class="section-card" id="hardware-licenses">
+      <h2>Hardware, Disk Space &amp; Model License Guide</h2>
+      <p>
+        Open-source model files are downloaded separately from the installer and vary widely in size and license terms. Use this quick table before downloading:
+      </p>
+      <table class="meta-table">
+        <thead><tr><th>Your Computer</th><th>Comfortable Model Size</th><th>Disk Space Tip</th></tr></thead>
+        <tbody>
+          <tr><th>8 GB RAM / Basic Laptop</th><td>Small 1B&ndash;3B compressed models</td><td>Keep at least 5&ndash;10 GB free for downloads &amp; workspace history.</td></tr>
+          <tr><th>16 GB RAM or 6&ndash;8 GB GPU</th><td>3B&ndash;7B compressed models (<code>Q4_K_M</code>)</td><td>Keep 15&ndash;25 GB free if downloading 2&ndash;3 helper models.</td></tr>
+          <tr><th>32&ndash;64 GB RAM or 12+ GB GPU</th><td>7B&ndash;14B comfortably (plus hybrid large MoE)</td><td>Keep 30&ndash;60+ GB free; SSD strongly recommended for fast loads.</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Check Model Licenses:</strong> Model cards display license badges (such as Apache 2.0, MIT, Llama Community, or Gemma). Always confirm the upstream model&rsquo;s terms allow your intended personal or commercial use &mdash; Neural Studio does not grant separate rights over third-party model weights.</li>
+        <li><strong>Snapdragon / ARM64 Windows Note:</strong> Windows builds currently ship <code>win-x64</code> (running under Prism emulation on ARM64, roughly 2&ndash;3&times; slower without Adreno GPU support). Stick to 1B&ndash;3B models until native ARM64 builds ship.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="first-success">
+      <h2>First-Success Tutorial (10 Minutes, Completely Offline)</h2>
+      <div class="checklist-box">
+        <h3>Run Your First Private Local AI Task</h3>
+        <ol>
+          <li>Launch <strong>Neural Studio</strong> &mdash; it opens automatically in <strong>Standard Mode</strong> with <strong>Air-Gap ON</strong>.</li>
+          <li>Open <strong>Model Hub</strong> and keep <strong>&ldquo;&#10003; Fits My PC Only&rdquo;</strong> enabled. Check your free disk space badge, then click <strong>Download</strong> on a recommended starter (or import existing Ollama / LM Studio files zero-copy).</li>
+          <li>Click <strong>Use Model</strong> to load it. Confirm the header still shows <strong>Air-Gap ON</strong>, then send a short test prompt offline to verify local speed.</li>
+          <li>Open <strong>Orchestration &rarr; Quick-Add Helpers (1-Click)</strong> to add a preset helper (such as a smart router, <code>agy</code>, Coding Helper, Business Ops Helper, or Medical &amp; Policy Document Review &mdash; <em>non-diagnostic document review only</em>).</li>
+          <li>Run a bounded task in chat, approve any file edit using the <strong>Permissions</strong> pill, and try the <strong>&#8630; Undo</strong> button once so you know how easy it is to roll back changes.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-card" id="tradeoffs">
+      <h2>Compression &amp; Task Training Tradeoffs (Plain English)</h2>
+      <ul>
+        <li><strong>Compression (Quantization):</strong> Smaller files load faster and fit smaller GPUs. Standard <code>Q4_K_M</code> usually hits the best everyday balance between speed and accuracy; ultra-small sizes (<code>IQ2_XXS</code>) save lots of memory but can miss subtle instructions or math.</li>
+        <li><strong>Task Training (Supervised Feedback &rarr; LoRA):</strong> Neural Studio does <em>not</em> use cloud RLHF. Instead, it turns your reviewed examples (<code>datasets/reviewed.jsonl</code>) into a small local LoRA add-on and compares <strong>Base vs. Adapted</strong> answers before you keep it. Start with 20&ndash;50 clean examples for consistent formatting or policy tone.</li>
+      </ul>
+      <p class="plain-tip"><strong>Unfamiliar term?</strong> Open the <a href="../glossary.html">Plain-Language Glossary</a> anytime.</p>
+    </section>
+
+    <section class="section-card" id="airgap-usb">
+      <h2>Opt-In Cloud Fallback (BYOK) &amp; Full Air-Gapped USB Transfer Guide</h2>
+      <ul>
+        <li><strong>Optional Cloud Fallback (Pro+, Air-Gap OFF):</strong> You can optionally add your own API keys (OpenAI, Anthropic, Google Gemini, or compatible endpoints) inside the OS-protected Vault. <strong>Those providers bill you separately</strong>; Neural Studio adds zero markup and keeps cloud bridges blocked whenever Air-Gap is ON.</li>
+        <li><strong>Moving Models to an Offline PC via USB:</strong>
+          <ol>
+            <li>On an internet-connected machine, download the <strong>Offline Installer</strong> (<code>.exe</code> or <code>.run</code>) and any needed <code>.gguf</code> models inside Model Hub (plus your offline license file if using a paid plan).</li>
+            <li>Copy the installer, license file, and model files from <code>%LOCALAPPDATA%\NeuralStudio\models</code> (Windows) or <code>~/.local/share/NeuralStudio/models</code> (Linux) onto an encrypted USB drive.</li>
+            <li>On the air-gapped PC, run the Offline Installer, copy models into the matching <code>models</code> folder, activate your offline license file via <code>neural license activate &lt;file&gt;</code> (or in-app <strong>License &amp; Plan</strong>), and keep <strong>Air-Gap ON</strong>.</li>
+          </ol>
+        </li>
+      </ul>
     </section>
 
     <section class="section-card" id="installation">
@@ -174,18 +266,18 @@
     <section class="section-card" id="orchestration">
       <h2>4. Hybrid Model Router, Visual Model Teams &amp; Parallel DAG (Pro)</h2>
       <p>
-        Load an embedding model (<code>nomic-embed-text-v1.5</code>) as the Stage-1 semantic router, then switch the bottom console to <strong>Parallel DAG</strong>. Prompts fan out concurrently across local multi-LoRA workers, MoE routing profiles, heterogeneous GPU+CPU secondary workers (<code>exec-config</code>), and optional BYOK cloud models (Gemini, OpenAI, Anthropic) or external CLI agents (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>). The Arbiter Synthesizer merges responses with automatic contradiction detection.
+        Load an embedding model (<code>nomic-embed-text-v1.5</code>) as the Stage-1 semantic router, then switch the bottom console to <strong>Parallel DAG</strong>. Prompts fan out concurrently across local multi-LoRA workers, MoE routing profiles, heterogeneous GPU+CPU secondary workers (<code>exec-config</code>), and optional BYOK cloud models (OpenAI, Gemini, Anthropic, or custom OpenAI-compatible endpoints) or external CLI agents (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code> &mdash; Windows <code>.cmd</code>/<code>.bat</code> supported, piped via stdin). The Arbiter Synthesizer merges responses with automatic contradiction detection.
       </p>
       <ul>
         <li><strong>Stitching General + Coding Models:</strong> Download <code>qwen25-coder-7b-q4</code>, <code>llama32-3b-q4</code>, and <code>nomic-embed-v15-q8</code>. Tag <code>Qwen2.5-Coder-7B</code> as <code>Coding,ToolUse,Reasoning</code> and <code>Llama-3.2-3B</code> as <code>General,Writing,Chat</code>, send both to the Router, and run in <strong>Auto</strong> mode &mdash; coding prompts route to Qwen (~78 tok/s), writing prompts route to Llama-3.2-3B (~182 tok/s), and mixed prompts split into parallel branches combined by the Arbiter (~10 ms routing latency in our tests).</li>
-        <li><strong>Visual Model Teams:</strong> Drag model cards and wire edges directly on the <strong>Graph Workbench</strong> canvas to save repeatable 2-wave teams (for example, <code>Qwen Coder &rarr; Llama Reviewer</code>, completed in 4.05 s with automatic upstream context forwarding) and run them from the GUI or via <code>neural dag --team &lt;team-id&gt;</code>.</li>
+        <li><strong>Visual &amp; Hybrid Model Teams:</strong> Drag model cards, add <strong>+ CLI Agent</strong> or <strong>+ Cloud</strong> nodes (inspect to pick an installed CLI, cloud provider, model override, or endpoint URL), and wire conditional edges on the <strong>Graph Workbench</strong> canvas. Run saved teams from Studio, the <strong>Neural Chat</strong> team picker, CLI (<code>/team</code> with <code>/airgap off</code>), or <code>neural dag --team &lt;team-id&gt; --allow-cloud</code>. Manage BYOK keys securely via <strong>BYOK Vault</strong>, <code>/vault</code>, or <code>neural vault</code> (Pro+, Air-Gap OFF).</li>
       </ul>
     </section>
 
     <section class="section-card" id="tools">
       <h2>5. Sandboxed Tools, Air-Gap, Local API &amp; MCP</h2>
       <p>
-        <strong>Air-Gap Local-Only Lock</strong> is ON by default and blocks outbound HTTP requests, web tools, and cloud APIs. All 14 built-in tools run inside a 3-tier sandbox:
+        <strong>Air-Gap Local-Only Lock</strong> is ON by default and blocks outbound HTTP requests, web tools, HTTP MCP servers, external CLI agent bridges, and BYOK cloud APIs. All 14 built-in tools run inside a 3-tier sandbox:
       </p>
       <ul>
         <li><strong>Tier 1 (Auto):</strong> Read-only workspace inspection (<code>fs_list</code>, <code>fs_read</code>, <code>code_search</code>, <code>git_status</code>, <code>git_diff</code>, <code>sys_info</code>, <code>clipboard_read</code>).</li>
@@ -251,6 +343,8 @@
     <section class="section-card" id="workflows">
       <h2>10. Simple Mode, Tagging, Validation Loops &amp; VRAM Controls</h2>
       <ul>
+        <li><strong>Plain Language Default &amp; Use Advanced Language:</strong> Every screen across Neural Studio, Neural Chat, and Neural CLI starts in friendly, jargon-free language with contextual <strong>?</strong> help buttons (<code>neural explain</code> / <code>/explain</code>). Toggle <strong>Use Advanced Language</strong> anytime (or <code>/language advanced</code>) for technical ML labels (<code>GGUF</code>, <code>VRAM</code>, <code>KV cache</code>, <code>LoRA</code>, <code>Imatrix</code>, <code>DAG</code>, <code>RAG</code>).</li>
+        <li><strong>Copilot / Antigravity Agent Parity:</strong> Auto-discover project custom instructions (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>.github/copilot-instructions.md</code>, <code>.github/instructions/*.instructions.md</code> via <code>/instructions</code>), roll back AI file edits with turn-based checkpoints (<code>/undo</code> / <code>/rewind</code> / <strong>&#8630; Undo Edit</strong>), choose permission presets (<code>balanced</code>, <code>auto-edit</code>, <code>strict</code> via <code>/permissions</code> or <code>--approval-mode</code>), mention live Git state and clipboard (<code>@git:diff</code>, <code>@git:staged</code>, <code>@git:log</code>, <code>@clipboard</code>), and run <code>/web &lt;query&gt;</code> &amp; <code>/fetch &lt;url&gt;</code> with Tier-3 approval when Online.</li>
         <li><strong>Simple vs. Advanced Mode:</strong> Toggle <strong>Simple / Advanced</strong> in the top bar to switch between guided, streamlined defaults (Simple) and fine-grained controls in Compaction, Subdivision, and Training (Advanced).</li>
         <li><strong>Specialty Tagging (<code>Tags</code> / <code>Probe</code>):</strong> Model cards in Model Hub show specialty pills (<code>Coding</code>, <code>General</code>, <code>Writing</code>, <code>Fast</code>, <code>MoE</code>). Click <strong>Tags</strong> to edit labels manually (<code>neural label &lt;id&gt;</code>) or <strong>Probe</strong> to benchmark domain scores and <code>tok/s</code> automatically (<code>neural probe-label &lt;id&gt;</code>).</li>
         <li><strong>Low-VRAM Controls (<code>Free Idle VRAM</code>, <code>neural memory</code>, <code>neural fit</code>):</strong> Click <strong>Free Idle VRAM</strong> in Studio (or run <code>neural memory evict</code>) to unload idle pooled models immediately. Run <code>neural memory</code> to inspect VRAM/RAM pool residency and <code>neural fit &lt;model-id&gt; [--apply]</code> to preview recommended GPU layers, KV cache type, and MoE selective RAM offload before loading.</li>
@@ -290,12 +384,61 @@
         Personal plans cover individuals and micro-indie builders with <strong>fewer than 5 employees/developers AND under $1M ARR</strong> (up to <strong>3 personal machines</strong> on paid personal plans). Commercial plans support <strong>1&ndash;200 seats</strong> with <strong>3 activations per seat</strong>. Licenses support up to a <strong>30-day offline grace window</strong> before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid subscriptions include a <strong>14-day refund window</strong> (<a href="https://www.honeadevwrx.com/refunds">honeadevwrx.com/refunds</a>).
       </p>
     </section>
+    <section class="section-card" id="vibegalaxy">
+      <h2>13. Connecting &amp; Using with VibeGalaxy</h2>
+      <p>
+        Pair <strong>Neural Studio</strong> with <a href="../vibegalaxy/index.html"><strong>VibeGalaxy</strong></a> using the dual-version <strong>ACP v2 / v1</strong> stdio bridge, the local loopback HTTP/MCP server, or shared local CLI agents in hybrid Model Teams. See <a href="cli.html#vibegalaxy">CLI Guide &rarr; VibeGalaxy (ACP)</a> for the full JSON-RPC method list and smoke-test command.
+      </p>
+      <table class="meta-table">
+        <thead><tr><th>Integration Path</th><th>Plan</th><th>Key Endpoints / Command</th><th>Security Notes</th></tr></thead>
+        <tbody>
+          <tr>
+            <th>ACP v2 / v1 Coding Agent</th>
+            <td>Basic (standalone ACP) / Pro+ (VibeGalaxy Team MCP)</td>
+            <td><code>neural acp --agent</code> (<code>protocolVersion: 2</code> with v1 fallback, <code>auth/status: not_required</code>)</td>
+            <td>Newline-delimited JSON-RPC 2.0 on stdio (diagnostics on <code>stderr</code>, UTF-8 BOM tolerant). Runs local-only (<code>allowCloud: false</code>); never decrypts or forwards <code>SecretVault</code> keys. VibeGalaxy team collaboration requires Pro+ with Air-Gap OFF (<code>"defaultAirgap": false</code> in <code>install-profile.json</code>) for <code>vibegalaxy_team</code> MCP.</td>
+          </tr>
+          <tr>
+            <th>Loopback HTTP &amp; MCP Server</th>
+            <td>Basic (single-model) / Pro+ (DAG &amp; MCP)</td>
+            <td><code>neural serve --port 11435 [--token &lt;secret&gt;]</code></td>
+            <td><code>GET /health</code>, <code>GET /v1/models</code>, <code>POST /v1/chat/completions</code> free in Basic. Pro+ adds <code>neural-dag-parallel</code> and <code>POST /mcp</code> (never inherits interactive session approvals).</td>
+          </tr>
+          <tr>
+            <th>Hybrid Model Teams</th>
+            <td>Pro / Ultimate (Air-Gap OFF)</td>
+            <td>Graph Workbench &rarr; <strong>+ CLI Agent</strong> / <code>neural dag --team &lt;id&gt; --allow-cloud</code></td>
+            <td>Share local CLI agents (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>) alongside local <code>.gguf</code> specialists inside Studio, Neural Chat, and Neural CLI.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>Automatic Discovery:</strong> VibeGalaxy automatically detects <code>neural</code> from <code>NEURAL_CLI_PATH</code>, <code>PATH</code>, or standard PackWrx install paths when you click <strong>Rescan System</strong>. No provider login is required; VibeGalaxy previews installed chat models via read-only ACP v2 <code>session/options</code> and calls <code>session/close</code> cleanly on session teardown.
+      </div>
+    </section>
+
+    <section class="section-card" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>Is Neural Studio different from &ldquo;Neural Advanced Studio&rdquo;?</strong> No &mdash; both live inside one app. <strong>Standard Mode</strong> opens by default for calm everyday use, and clicking <strong>Advanced Lab</strong> toggles specialist layer visuals inside the same process with zero model reload.</li>
+        <li><strong>Does Neural Studio provide medical diagnosis?</strong> No. Medical &amp; Policy Document Review helper presets are strictly for private document review, organization, and drafting assistance &mdash; not medical diagnosis or clinical advice.</li>
+        <li><strong>Are third-party model weights or cloud APIs included in my plan?</strong> No. Open-source models carry their own upstream licenses, and any optional BYOK cloud API or external CLI subscriptions are billed separately.</li>
+        <li><strong>Do I get Desktop, Neural Chat, and Neural CLI with one license?</strong> Yes &mdash; one <code>NST-...</code> license key (or Free Basic) unlocks them together on your licensed machine.</li>
+      </ul>
+      <div class="link-strip">
+        <a class="primary-link" href="https://www.honeadevwrx.com/downloads#neuralstudio">Download Free Basic</a>
+        <a href="support.html">Support &amp; Troubleshooting</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Plain-Language Glossary</a>
+        <a href="cli.html">CLI Guide</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="cli.html">CLI Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Docs Hub</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="cli.html">CLI Guide</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

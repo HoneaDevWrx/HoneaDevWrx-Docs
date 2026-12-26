@@ -2,6 +2,8 @@
 
 **LedgerStudio** is developed by **HoneaDevWrx** to help small shops, workshops, trades, and independent businesses manage client relationships, quotations, invoices, job time, deductible expenses, business mileage, and tax-ready financial records across **Android** and **Windows 10/11** without the recurring monthly subscription expense of cloud platforms.
 
+> **5-Minute Quick Start:** Install from Microsoft Store or Google Play → try the sample workspace (excluded from your 5 free docs) → set your business profile in **Vault & Tax** → create your first quote or invoice → export PDF or back up via encrypted `.lsvault`. See [Plain-Language Glossary](../glossary.html) and [changelog.html](changelog.html).
+
 ---
 
 ## Contents

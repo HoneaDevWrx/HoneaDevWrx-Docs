@@ -40,8 +40,8 @@
         <a href="index.html">VibeGalaxy Guide</a>
         <a href="cli.html">CLI Guide</a>
         <a class="active" href="support.html">Support</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Glossary</a>
       </nav>
     </div>
   </header>
@@ -72,7 +72,7 @@
             <th>BASIC (Free)</th>
             <td>Docs &amp; Community Only</td>
             <td>Self-service (no direct email queue)</td>
-            <td>Official documentation portal, troubleshooting guides, and public release notes.</td>
+            <td>Official documentation portal, troubleshooting guides, and <a href="changelog.html">public release notes (Changelog)</a>.</td>
           </tr>
           <tr>
             <th>PRO</th>
@@ -113,6 +113,17 @@
       </p>
 
       <h2>Troubleshooting ACP &amp; CLI Discovery</h2>
+      <table class="meta-table">
+        <thead><tr><th>Symptom</th><th>Quick Check &amp; Fix</th></tr></thead>
+        <tbody>
+          <tr><th>AI assistant not detected</th><td>Make sure it is installed and on your <code>PATH</code>, then click <strong>Rescan</strong> in <strong>AI Assistants / Onboarding</strong>. Restart VibeGalaxy after installing a new CLI so updated <code>PATH</code> entries load.</td></tr>
+          <tr><th>Sign-in prompt loops or fails</th><td>Use the in-app sign-in window (shows verification URL and device code) or complete login in your terminal (<code>claude auth login</code>, <code>codex login</code>, <code>copilot login</code>, <code>agy login</code>).</td></tr>
+          <tr><th>&ldquo;Bridge Ready&rdquo; but turn fails with quota/auth error</th><td>Bridge Ready only checks handshake &mdash; it does not spend tokens or confirm paid quota. Check your upstream subscription or run <code>/usage</code> inside Claude Code.</td></tr>
+          <tr><th>Assistant paused in Vacation Oasis</th><td>That provider reached a rate limit or quota ceiling. Wait for cooldown reset, switch active assistant (between sprints on BASIC), or reassign the task on the Work Board.</td></tr>
+          <tr><th>Local <code>neural</code> team tool missing</th><td>Standalone local ACP works on Neural Studio Basic. Multi-member VibeGalaxy Team MCP requires Neural Studio Pro+ with Air-Gap OFF.</td></tr>
+          <tr><th>Create Project Folder button fails</th><td>Verify <code>git</code> is installed (<code>git --version</code>) and that you have write permission to your selected Projects base folder in Settings.</td></tr>
+        </tbody>
+      </table>
       <ul>
         <li><strong>CLI Not Detected or Sign-In Prompted:</strong> Ensure the CLI binary is available in your user <code>PATH</code>. VibeGalaxy runs targeted status checks for <code>agy</code> and <code>copilot</code> so already-authenticated terminals are recognized accurately. Clicking <strong>Sign In</strong> opens the <strong>in-app sign-in window</strong> displaying verification URLs and device codes with one-click copy/open and automatic rescan when complete (an external terminal fallback is also available).</li>
         <li><strong>Claude Code &amp; Codex ACP Adapters:</strong> Claude Code requires <code>claude-agent-acp</code> (<code>npm install -g @agentclientprotocol/claude-agent-acp</code>) and Codex requires <code>codex-acp</code> (<code>npm install -g @agentclientprotocol/codex-acp</code>). GitHub Copilot CLI uses its native <code>copilot --acp --stdio</code> server and requires no external adapter.</li>
@@ -162,7 +173,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="index.html">VibeGalaxy Guide</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Docs Hub</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="index.html">VibeGalaxy Guide</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

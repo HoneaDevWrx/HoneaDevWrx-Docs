@@ -39,9 +39,9 @@
         </div>
         <a class="active" href="index.html">CMakeVis Guide</a>
         <a href="vscode-extension.html">VS Code Extension</a>
-        <a href="support.html">Support &amp; CLI</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Glossary</a>
       </nav>
     </div>
   </header>
@@ -70,12 +70,32 @@
 
   <main class="container">
     <section class="section-card" id="purpose">
-      <h2>Documentation Overview &amp; Contents</h2>
+      <h2>Why CMakeVis? (Plain-Language Overview)</h2>
       <p>
-        <strong>CMakeVis</strong> is a local desktop tool for <strong>Windows 10/11</strong> and <strong>Linux</strong> that parses, visualizes, edits, and builds C/C++ CMake repositories. <strong>CMakeVis Basic (Free)</strong> provides full read-only inspection of dependency graphs, File-API replies, presets, flags, packages, and install layouts; <strong>CMakeVis Pro</strong> ($7.99/mo or $79/yr, personal/solo) and <strong>CMakeVis Commercial</strong> ($12.99/seat/mo or $129/seat/yr, company multi-seat with Priority Support) unlock full editing, surgical/hierarchical export, preset authoring, and live configure/build/install execution.
+        Hand-editing complex C/C++ build scripts is error-prone and hard to picture in your head. <strong>CMakeVis</strong> turns multi-folder CMake projects into a clear visual map on <strong>Windows 10/11</strong> and <strong>Linux</strong>. Start free with <strong>CMakeVis Basic</strong> to inspect graphs, presets, flags, and install layouts; upgrade to <strong>Pro</strong> ($7.99/mo or $79/yr, personal/solo) or <strong>Commercial</strong> ($12.99/seat/mo or $129/seat/yr, company multi-seat with Priority Support) to edit visually, export targeted updates, and run builds directly.
       </p>
 
-      <h3>Documentation Contents</h3>
+      <div class="video-slot">
+        <span class="video-slot-badge">90-Second Demo Walkthrough Slot</span>
+        <strong>Open Any CMake Project &amp; Trace Dependencies Visually</strong>
+        <p>Walkthrough video placeholder: opening a multi-folder repo, tracing dependency chains, checking Presets inheritance, inspecting an install preview, and jumping to errors in VS Code.</p>
+      </div>
+
+      <h3>3 Real Ways Developers Use CMakeVis</h3>
+      <div class="usecase-grid">
+        <div class="usecase-card"><h4>1. Onboarding Into Legacy C++ Repos</h4><p>See which executables, libraries, and third-party packages connect together in seconds instead of reading nested <code>CMakeLists.txt</code> files.</p></div>
+        <div class="usecase-card"><h4>2. Fixing Presets &amp; Toolchain Conflicts</h4><p>Visualize <code>CMakePresets.json</code> inheritance with origin badges and chain <code>vcpkg</code> + Conan together without guessing cache flags.</p></div>
+        <div class="usecase-card"><h4>3. Safe Surgical Updates</h4><p>Edit compiler flags or dependencies visually while keeping existing hand-written CMake logic intact inside delimited override blocks.</p></div>
+      </div>
+
+      <h3>Prerequisites &amp; 5-Minute Quick Start</h3>
+      <ul>
+        <li><strong>Prerequisites:</strong> Windows 10/11 (x64) or Linux (x64); CMake 3.24+ recommended if running live builds (read-only inspection works immediately).</li>
+        <li><strong>Quick Start:</strong> Install CMakeVis &rarr; click <strong>Project &rarr; Open Folder</strong> &rarr; select a folder containing <code>CMakeLists.txt</code> &rarr; click any node to inspect links &rarr; double-click to edit (Pro+) or click <strong>Open in VS Code</strong>.</li>
+      </ul>
+      <p class="plain-tip"><strong>Need plain-language build-system terms?</strong> Check the <a href="../glossary.html">Plain-Language Glossary</a> or latest <a href="changelog.html">Changelog</a>.</p>
+
+      <h3>Documentation Contents (How It Works Reference)</h3>
       <div class="doc-toc">
         <a href="#getting-started">1. Projects, Subprojects &amp; Baselines</a>
         <a href="#workspace-layout">2. Workspace Shell &amp; Inspector</a>
@@ -332,7 +352,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Docs Hub</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="vscode-extension.html">VS Code Extension</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

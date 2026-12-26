@@ -38,9 +38,9 @@
           </div>
         </div>
         <a class="active" href="index.html">PkgMan Guide</a>
-        <a href="support.html">Support &amp; CLI</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Glossary</a>
       </nav>
     </div>
   </header>
@@ -51,7 +51,7 @@
         <span class="badge">Software Development Tools &bull; PkgMan &bull; 100% Free</span>
         <h1>PkgMan User Guide &amp; Reference</h1>
         <p>
-          Technical documentation for <strong>PkgMan (Universal Package Manager)</strong> on Windows 10/11 and Linux: managing <code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, <code>NuGet</code>, <code>winget</code>, <code>apt</code>, and <code>yum</code>/<code>dnf</code> from one Obsidian dark-first workspace with isolated app-managed directories and CMake toolchain exports.
+          Technical documentation for <strong>PkgMan (Universal Package Manager)</strong> on Windows 10/11 and Linux: managing <code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, <code>NuGet</code>, <code>winget</code>, <code>apt</code>, and <code>yum</code>/<code>dnf</code> from one modern dark/light workspace with isolated app-managed directories and CMake toolchain exports.
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#pkgman">Download Free</a>
@@ -61,17 +61,21 @@
         </div>
       </div>
       <div>
-        <img class="hero-img" src="../assets/images/pkgman-feature.svg" alt="PkgMan Obsidian Dark Workspace showing Environment Health Ring, 7 package managers, selected dependencies, and CMake Toolchain Bundle preview" />
+        <img class="hero-img" src="../assets/images/pkgman-feature.svg" alt="PkgMan modern dark/light workspace showing Environment Health Ring, 7 package managers, selected dependencies, and CMake Toolchain Bundle preview" />
       </div>
     </div>
   </section>
 
   <main class="container">
     <section class="section-card" id="overview">
-      <h2>Documentation Overview &amp; Contents</h2>
+      <h2>Why PkgMan? (Plain-Language Overview)</h2>
       <p>
-        <strong>PkgMan</strong> is a free, local desktop application for <strong>Windows 10/11</strong> and <strong>Linux</strong> published by <strong>HoneaDevWrx</strong>. It unifies language, C/C++, and OS package management inside a single responsive workspace backed by a local database and direct execution of your native CLI toolchains&mdash;with zero telemetry and no accounts required.
+        Developers often juggle half a dozen separate terminal package tools across C++, Python, .NET, and operating-system installs. <strong>PkgMan</strong> puts all seven inside one clean, free desktop app for <strong>Windows 10/11</strong> and <strong>Linux</strong> &mdash; with safe isolated project folders, zero telemetry, and no accounts required.
       </p>
+      <ul>
+        <li><strong>Prerequisites:</strong> Windows 10/11 (x64) or Linux (x64). No pre-installed package managers are required &mdash; PkgMan can detect existing ones or bootstrap isolated copies for <code>vcpkg</code>, <code>Conan</code>, <code>pip</code>, and <code>NuGet</code>.</li>
+      </ul>
+      <p class="plain-tip"><strong>Unfamiliar term?</strong> See the <a href="../glossary.html#package-manager">Plain-Language Glossary</a> or latest <a href="changelog.html">Changelog</a>.</p>
 
       <div class="callout">
         <strong>Pricing &amp; Licensing &mdash; 100% Free:</strong> PkgMan is completely free for personal, educational, open-source, and commercial use with no accounts, subscriptions, or license keys required.
@@ -84,7 +88,7 @@
         <a href="#managers">3. Supported Package Managers</a>
         <a href="#variants-elevation">4. Multi-Variant C++ Builds &amp; Elevation</a>
         <a href="#cmake-exports">5. Selective Exports &amp; CMake Toolchain Bundles</a>
-        <a href="#theming-cli">6. Obsidian Dark/Light Theme &amp; Auto-Updates</a>
+        <a href="#theming-cli">6. Modern Dark/Light Theme &amp; Auto-Updates</a>
       </div>
     </section>
 
@@ -154,7 +158,7 @@
       <h2>3. Supported Package Managers &amp; Project Scoping</h2>
       <figure class="screenshot-figure">
         <img src="../assets/images/pkgman-pip.png" alt="PkgMan workspace displaying Python pip installed package inventory, Environment Health Ring, periodic update schedule, and connected managers sidebar" />
-        <figcaption>Installed Package Inventory &amp; Update Scheduler &mdash; Filter installed packages per manager, track CLI readiness and update schedules in the sidebar, and switch between Obsidian Dark and Light modes.</figcaption>
+        <figcaption>Installed Package Inventory &amp; Update Scheduler &mdash; Filter installed packages per manager, track CLI readiness and update schedules in the sidebar, and switch between dark and light themes.</figcaption>
       </figure>
       <ul>
         <li><strong>vcpkg:</strong> Inspects classic and manifest-mode ports, supports port feature toggles and custom triplets, detects git registry baselines, and scopes to folders containing <code>vcpkg.json</code>.</li>
@@ -223,9 +227,9 @@
     </section>
 
     <section class="section-card" id="theming-cli">
-      <h2>6. Obsidian Dark/Light Theme, Shortcuts &amp; CLI Flags</h2>
+      <h2>6. Modern Dark/Light Theme, Shortcuts &amp; CLI Flags</h2>
       <ul>
-        <li><strong>Modern Dark-First Theme:</strong> Launches in Obsidian Dark (with matching dark Windows title bar) and supports one-click toggling to Daylight Light mode; all semantic palettes meet WCAG AA contrast targets.</li>
+        <li><strong>Modern Dark/Light Workspace:</strong> Launches in a clean dark theme (matching Windows dark title bar) and toggles to light mode in one click; all semantic palettes meet WCAG AA contrast targets.</li>
         <li><strong>Command-Line Flags:</strong>
           <ul>
             <li><code>--use-fakes</code> &mdash; Opens PkgMan with deterministic demo/in-memory managers so you can explore CMake toolchain exports, Search, Variant Drawers, and 3-mode onboarding without altering host packages.</li>
@@ -248,7 +252,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Documentation Hub</a> &middot; <a href="support.html">Support &amp; CLI</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Docs Hub</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>
