@@ -186,6 +186,29 @@ Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)*
 
 > **Tip for Complex Programs:** Single-shot generation on 3B–7B models runs cleanly without repetition loops, but complex multi-function scripts can still contain subtle logic bugs. Use **iterative multi-turn chat**, `neural agent`, or **Build & Test** (`neural verify`) so tests run and verify the code, pair a **Coder → Reviewer** team, or step up to `qwen25-14b-q4` (`8.37 GiB`).
 
+### No-GPU (CPU-Only) & Dynamic Layer/Expert Streaming Benchmarks
+
+Measured with **GPU forced OFF** (`force_cpu_only = true`, `0 MB` VRAM, `12` CPU threads, AVX2, `Q8_0` KV cache, `n_predict = 32`) using Neural Studio's C++20 `neural_engine_tests "[cpu-streaming-bench]"` harness on **`AMD EPYC 7443P 24-Core / 48-Thread, 64 GB RAM, NVMe SSD`** (note: standard laptops run fewer cores and lower memory bandwidth, so expect proportionally lower speeds; read speeds below include Windows OS page-cache warmth on a 64 GB host):
+
+| Model | File Size | Mode | Load Time | CPU Prefill | CPU Decode | RSS After Load | RSS After Gen | Warm KV Reuse |
+| :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`SmolLM2-360M-Q4_K_M`** | `256.4 MB` | CPU-Only | `208 ms` | `438.1 tok/s` | **`70.3 tok/s`** | `431.9 MB` | `685.3 MB` | `42` toks (`130 ms` vs `567 ms`) |
+| **`Llama-3.2-3B-Q4_K_M`** | `1,918.4 MB` | CPU-Only | `2,567 ms` | `136.2 tok/s` | **`18.6 tok/s`** | `3,171.2 MB` | `3,811.0 MB` | `45` toks (`478 ms` vs `2,096 ms`) |
+| **`OLMoE-1B-7B-Q4_K_M` (MoE)** | `4,016.6 MB` | CPU-Only + Low-RAM | `382–1,656 ms` | `46.1 tok/s` | **`38.6 tok/s`** | **`534.7 MB`** | `4,314.0 MB` | `43` toks (`267 ms` vs `1,878 ms`) |
+| **`Qwen2.5-Coder-7B-Q4_K_M`** | `4,460.4 MB` | CPU-Only + Low-RAM | `3,051 ms` | `40.6 tok/s` | **`9.4 tok/s`** | **`468.5 MB`** | `4,661.1 MB` | `43` toks (`1,056 ms` vs `4,589 ms`) |
+
+**C++20 `StreamingWeightCache` Bounded-RAM Streaming Results** (zero-copy `ggml-cpu` quantized GEMV directly on 64-byte-aligned streamed bytes — no FP32 weight expansion):
+
+| Model | Library / Resident Core | Cache Cap | Peak Cache | Cold Read | Warm Hit Rate (80/20) | Evictions (Cold / Warm) | Quantized GEMV |
+| :--- | :---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| **`Qwen2.5-Coder-7B`** (`84` dense FFN tensors) | `3,293.1 MB` / `1,167.3 MB` | `512 MB` | **`503.8 MB`** | `3.01 GB/s` | **`85.1%`** (`3.13 GB/s`) | `72` / `25` | Verified (`8/8`) |
+| **`OLMoE-1B-7B`** (`3,072` MoE expert slices; `256` sampled = `354 MB`) | `3,720.0 MB` / **`296.6 MB`** (`7.4%`) | `512 MB` | `354.0 MB` | `3.12 GB/s` | `100.0%`* | `0`* / `0`* | Verified (`8/8`) |
+| **`OLMoE-1B-7B`** (`3,072` MoE expert slices; `256` sampled = `354 MB`) | `3,720.0 MB` / **`296.6 MB`** (`7.4%`) | `1,024 MB` | `354.0 MB` | `3.28 GB/s` | `100.0%`* | `0`* / `0`* | Verified (`8/8`) |
+
+*\*In the `OLMoE-1B-7B` streaming microbenchmark, the 256-slice sample (`354 MB`) fit entirely inside the `512 MB` / `1,024 MB` cache caps (hence `0` evictions and `100%` warm hits).*
+
+> **Sparse MoE vs. Dense Streaming Physics:** Turning off `use_extra_bufts` avoids upfront `CPU_REPACK` heap duplication (`468–535 MB` RSS right after load on 4 GB+ models!). Streaming from NVMe SSD is **most effective on Sparse MoE models** (like `OLMoE-1B-7B`, whose resident core is just `296.6 MB` — `7.4%` of the file — and where each token activates only a small slice of experts, giving `38.6 tok/s` on CPU-only, **`4.1×` faster** than dense 7B). **Dense models** must read ~100% of their weights for every token, so streaming a dense model much larger than RAM becomes SSD-bandwidth-bound quickly. Neural Studio's Hardware Fit Advisor therefore shows the **`SSD Streaming (MoE)`** badge only when a sparse MoE's dense core fits comfortably in memory.
+
 ---
 
 ## 10. Plain Language, Agent Parity, Specialty Tagging & Model Teams

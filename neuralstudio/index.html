@@ -232,7 +232,7 @@
         <li><strong>Recommended Starter Setup (<code>&#10022; Starter Setup</code> / <code>neural setup</code>):</strong> On first launch, choose a plain-English goal &mdash; <strong>Fast Everyday Chat</strong>, <strong>Coding Helper</strong>, <strong>Best Quality for Your PC</strong>, or <strong>Dual-Model Team</strong> (Pro+) &mdash; tailored automatically to your detected GPU and RAM. Re-open it anytime from <strong>Model Hub &rarr; &#10022; Starter Setup</strong>, <code>/setup</code>, or <code>neural setup</code>.</li>
         <li><strong>Zero-Copy Ollama &amp; LM Studio Import (<code>import-scan</code>):</strong> Already use Ollama or LM Studio? Click <strong>Scan Ollama / LM Studio</strong> (or run <code>neural import-scan --apply</code> / <code>/import-scan</code> / <code>neural setup --goal import --yes</code>) to register existing <code>.gguf</code> files in place without duplicating gigabytes on disk.</li>
         <li><strong>Curated Catalog &amp; Hugging Face Search:</strong> Browse curated starters (such as <code>SmolLM2-360M-Instruct-Q8_0</code>, <code>nomic-embed-text-v1.5</code>, and <code>OLMoE-1B-7B</code>) or search Hugging Face live with resumable downloads.</li>
-        <li><strong>Hardware Fit Badges &amp; 1-Click GPU-Fit Compression:</strong> Every model shows a fit rating (<code>FullGpu</code>, <code>HybridGpuRam</code>, <code>CompressRecommended</code>, <code>CpuOnly</code>, or <code>TooLarge</code>). If a model is slightly too large for your GPU, Basic includes <strong>1-click standard GPU-fit compression (<code>Q4_K_M</code> / <code>Q3_K_M</code>)</strong> right out of the box.</li>
+        <li><strong>Hardware Fit Badges &amp; 1-Click GPU-Fit Compression:</strong> Every model shows a fit rating (<code>FullGpu</code>, <code>HybridGpuRam</code>, <code>CompressRecommended</code>, <code>CpuOnly</code>, <code>DiskStreaming</code> for oversized sparse MoE models, or <code>TooLarge</code>). If a model is slightly too large for your GPU, Basic includes <strong>1-click standard GPU-fit compression (<code>Q4_K_M</code> / <code>Q3_K_M</code>)</strong> right out of the box.</li>
         <li><strong>Presets, Attachments &amp; Local API:</strong> Load models with <code>AutoTune</code>, <code>MaxSpeed</code>, <code>LowVram</code>, or <code>Benchmark</code> presets. Attach up to <strong>5 individual documents</strong> in chat for local grounding, and serve your active model on the <strong>single-model loopback OpenAI-compatible API</strong> (<code>127.0.0.1:11435</code>: <code>/health</code>, <code>/v1/models</code>, <code>/v1/chat/completions</code>) for VS Code, Cursor, Continue, or LangChain &mdash; all free in Basic.</li>
       </ul>
     </section>
@@ -338,6 +338,31 @@
         <li>Compressing an oversized <strong>14.62 GiB</strong> <code>Qwen2.5-Coder-14B-Q8_0</code> (4.2 tok/s spillover) inside Neural Studio delivered: <strong><code>IQ4_XS</code></strong> (7.56 GiB, &minus;48.3%): <strong>42.6 tok/s (10.1&times;)</strong>, +0.003 held-out &Delta;PPL; <strong><code>IQ3_XS</code></strong> (5.94 GiB, &minus;59.3%): <strong>48.2 tok/s (11.5&times;)</strong>, +0.132 &Delta;PPL; <strong><code>IQ2_XXS</code></strong> (4.02 GiB, &minus;72.5%): <strong>60.9 tok/s (14.5&times;)</strong>, +0.923 &Delta;PPL.</li>
         <li><strong>Large 40B&ndash;80B Models (12 GiB VRAM + 64 GiB RAM):</strong> <code>Llama-3.3-Nemotron-Super-49B-IQ2_XXS</code> (12.72 GiB, 3.9 tok/s) and <code>Llama-3.3-70B-IQ2_XXS</code> (17.79 GiB, 2.7 tok/s) run in hybrid mode; sparse MoE <strong><code>Qwen3-Next-80B-A3B-UD-IQ2_XXS</code></strong> (24.41 GiB, 512 experts / 10 active) reaches <strong>10.4 tok/s avg (16.5 tok/s peak)</strong> with GPU attention + CPU expert RAM offload.</li>
       </ul>
+
+      <h3 id="cpu-streaming-benchmarks">No-GPU (CPU-Only) &amp; Dynamic Layer/Expert Streaming Benchmarks</h3>
+      <p>
+        Measured with <strong>GPU forced OFF</strong> (<code>force_cpu_only = true</code>, <code>0 MB</code> VRAM, <code>12</code> CPU threads, AVX2, <code>Q8_0</code> KV cache, <code>n_predict = 32</code>) by Neural Studio&rsquo;s C++20 <code>neural_engine_tests &quot;[cpu-streaming-bench]&quot;</code> harness on <strong>AMD EPYC 7443P (24-Core / 48-Thread), 64 GB RAM, NVMe SSD</strong> (thin-and-light laptops have fewer cores and lower memory bandwidth, so expect proportionally lower speeds; read throughput includes OS page-cache warmth on a 64 GB host):
+      </p>
+      <table class="meta-table">
+        <thead><tr><th>Model</th><th>File Size</th><th>Mode</th><th>Load Time</th><th>Prefill</th><th>CPU Decode</th><th>RSS Load / Gen</th><th>Warm KV Reuse</th></tr></thead>
+        <tbody>
+          <tr><th><code>SmolLM2-360M-Q4_K_M</code></th><td>256.4 MB</td><td>CPU-Only</td><td>208 ms</td><td>438.1 tok/s</td><td><strong>70.3 tok/s</strong></td><td>431.9 / 685.3 MB</td><td>42 toks (130 ms vs 567 ms)</td></tr>
+          <tr><th><code>Llama-3.2-3B-Q4_K_M</code></th><td>1,918.4 MB</td><td>CPU-Only</td><td>2,567 ms</td><td>136.2 tok/s</td><td><strong>18.6 tok/s</strong></td><td>3,171.2 / 3,811.0 MB</td><td>45 toks (478 ms vs 2,096 ms)</td></tr>
+          <tr><th><code>OLMoE-1B-7B-Q4_K_M</code> (MoE)</th><td>4,016.6 MB</td><td>CPU-Only + Low-RAM</td><td>382&ndash;1,656 ms</td><td>46.1 tok/s</td><td><strong>38.6 tok/s</strong></td><td><strong>534.7</strong> / 4,314.0 MB</td><td>43 toks (267 ms vs 1,878 ms)</td></tr>
+          <tr><th><code>Qwen2.5-Coder-7B-Q4_K_M</code></th><td>4,460.4 MB</td><td>CPU-Only + Low-RAM</td><td>3,051 ms</td><td>40.6 tok/s</td><td><strong>9.4 tok/s</strong></td><td><strong>468.5</strong> / 4,661.1 MB</td><td>43 toks (1,056 ms vs 4,589 ms)</td></tr>
+        </tbody>
+      </table>
+      <table class="meta-table">
+        <thead><tr><th><code>StreamingWeightCache</code> Check</th><th>Library / Resident Core</th><th>Cache Cap</th><th>Peak Cache</th><th>Cold Read</th><th>Warm Hit Rate (80/20)</th><th>Evictions (Cold / Warm)</th><th>Quantized GEMV</th></tr></thead>
+        <tbody>
+          <tr><th><code>Qwen2.5-Coder-7B</code> (84 dense FFN)</th><td>3,293.1 / 1,167.3 MB</td><td>512 MB</td><td><strong>503.8 MB</strong></td><td>3.01 GB/s</td><td><strong>85.1%</strong> (3.13 GB/s)</td><td>72 / 25</td><td>Verified (8/8)</td></tr>
+          <tr><th><code>OLMoE-1B-7B</code> (256 of 3,072 slices = 354 MB)</th><td>3,720.0 / <strong>296.6 MB</strong> (7.4%)</td><td>512 MB</td><td>354.0 MB</td><td>3.12 GB/s</td><td>100.0%*</td><td>0* / 0*</td><td>Verified (8/8)</td></tr>
+          <tr><th><code>OLMoE-1B-7B</code> (256 of 3,072 slices = 354 MB)</th><td>3,720.0 / <strong>296.6 MB</strong> (7.4%)</td><td>1,024 MB</td><td>354.0 MB</td><td>3.28 GB/s</td><td>100.0%*</td><td>0* / 0*</td><td>Verified (8/8)</td></tr>
+        </tbody>
+      </table>
+      <p class="plain-tip">
+        <strong>*Note &amp; Streaming Physics:</strong> In the <code>OLMoE-1B-7B</code> microbenchmark, the 256-slice sample (354 MB) fit inside both 512 MB and 1,024 MB caps (zero evictions). Dynamic SSD streaming excels on <strong>Sparse MoE</strong> models where only a small subset of experts activates per token (keeping resident memory low &mdash; just 296.6 MB for OLMoE &mdash; and running <strong>4.1&times; faster</strong> than dense 7B on CPU-only). Dense models must read ~100% of weights per token, so streaming dense models larger than RAM quickly becomes SSD-bandwidth-bound.
+      </p>
     </section>
 
     <section class="section-card" id="workflows">
