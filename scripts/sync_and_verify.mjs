@@ -1,32 +1,50 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency maintenance & verification script for HoneaDevWrx-Docs.
+ * Zero-dependency maintenance, asset sync & verification script for HoneaDevWrx-Docs.
  * Checks:
- *  1. Every local href/src points to an existing file on disk.
+ *  1. Every local href/src in Docs HTML points to an existing file on disk.
  *  2. Every #anchor in local HTML links matches an id="..." in the target HTML.
  *  3. Every HTML page links to glossary.html (or ../glossary.html).
  *  4. Every ledgerstudio/*.html page places Support before Privacy Policy in topbar.
+ *  5. (When ../honeadevwrx-site exists)
+ *     - Optionally copies assets/images/* -> ../honeadevwrx-site/public/images/* (--sync-site).
+ *     - Verifies every /images/* reference in ../honeadevwrx-site/src/**\/*.{ts,tsx} exists
+ *       in ../honeadevwrx-site/public/images/ AND matches SHA-256 of Docs assets/images/.
+ *     - Reports any orphaned image file in assets/images/ not referenced by Docs or Site.
  *
- * Usage: node scripts/sync_and_verify.mjs
+ * Usage:
+ *   node scripts/sync_and_verify.mjs
+ *   node scripts/sync_and_verify.mjs --sync-site
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
+const docsImagesDir = path.join(rootDir, "assets", "images");
+const siteDir = path.resolve(rootDir, "..", "honeadevwrx-site");
+const sitePublicImagesDir = path.join(siteDir, "public", "images");
+const siteSrcDir = path.join(siteDir, "src");
+const syncSite = process.argv.includes("--sync-site");
 
-function walkHtml(dir, out = []) {
+function walkFiles(dir, exts, out = []) {
+  if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "scripts") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === ".next" || entry.name === "scripts") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      walkHtml(full, out);
-    } else if (entry.name.toLowerCase().endsWith(".html")) {
+      walkFiles(full, exts, out);
+    } else if (exts.some((e) => entry.name.toLowerCase().endsWith(e))) {
       out.push(full);
     }
   }
   return out;
+}
+
+function sha256(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 
 function collectIds(html) {
@@ -39,7 +57,24 @@ function collectIds(html) {
   return ids;
 }
 
-const htmlFiles = walkHtml(rootDir).sort();
+const errors = [];
+let copiedCount = 0;
+
+if (syncSite && fs.existsSync(siteDir)) {
+  fs.mkdirSync(sitePublicImagesDir, { recursive: true });
+  for (const entry of fs.readdirSync(docsImagesDir, { withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const src = path.join(docsImagesDir, entry.name);
+    const dst = path.join(sitePublicImagesDir, entry.name);
+    if (!fs.existsSync(dst) || sha256(src) !== sha256(dst)) {
+      fs.copyFileSync(src, dst);
+      copiedCount++;
+    }
+  }
+  console.log(`Synced ${copiedCount} updated/new asset(s) from Docs assets/images -> honeadevwrx-site/public/images.`);
+}
+
+const htmlFiles = walkFiles(rootDir, [".html"]).sort();
 const fileContents = new Map();
 const fileIds = new Map();
 for (const f of htmlFiles) {
@@ -48,9 +83,8 @@ for (const f of htmlFiles) {
   fileIds.set(f, collectIds(text));
 }
 
-const errors = [];
+const referencedImages = new Set();
 let checkedRefs = 0;
-
 const attrRe = /\b(?:href|src)\s*=\s*["']([^"']+)["']/gi;
 const ignoredSchemes = /^(?:https?:|mailto:|tel:|data:|javascript:)/i;
 
@@ -58,8 +92,6 @@ for (const file of htmlFiles) {
   const rel = path.relative(rootDir, file).replace(/\\/g, "/");
   const html = fileContents.get(file);
   const dir = path.dirname(file);
-
-  // Strip HTML comments before checking links
   const cleanHtml = html.replace(/<!--[\s\S]*?-->/g, "");
 
   let hasGlossaryLink = false;
@@ -85,6 +117,10 @@ for (const file of htmlFiles) {
       continue;
     }
 
+    if (targetFile.startsWith(docsImagesDir + path.sep)) {
+      referencedImages.add(path.basename(targetFile));
+    }
+
     if (anchorPart && targetFile.toLowerCase().endsWith(".html")) {
       const targetIds = fileIds.get(targetFile) ?? collectIds(fs.readFileSync(targetFile, "utf8"));
       if (!targetIds.has(anchorPart)) {
@@ -97,7 +133,6 @@ for (const file of htmlFiles) {
     errors.push(`${rel}: missing link to glossary.html`);
   }
 
-  // Check consistent topbar nav order for ledgerstudio/*.html (Support before Privacy Policy)
   if (rel.startsWith("ledgerstudio/")) {
     const navMatch = cleanHtml.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/i);
     if (navMatch) {
@@ -111,7 +146,54 @@ for (const file of htmlFiles) {
   }
 }
 
-console.log(`Checked ${htmlFiles.length} HTML files and ${checkedRefs} local href/src references.`);
+let checkedSiteRefs = 0;
+let checkedHashes = 0;
+if (fs.existsSync(siteSrcDir)) {
+  const siteFiles = walkFiles(siteSrcDir, [".ts", ".tsx"]).sort();
+  const imgRe = /\/images\/([A-Za-z0-9._-]+)/g;
+  const siteImageRefs = new Set();
+
+  for (const sf of siteFiles) {
+    const rel = path.relative(siteDir, sf).replace(/\\/g, "/");
+    const content = fs.readFileSync(sf, "utf8");
+    let m;
+    while ((m = imgRe.exec(content)) !== null) {
+      const name = m[1];
+      siteImageRefs.add(name);
+      referencedImages.add(name);
+      checkedSiteRefs++;
+      const sitePath = path.join(sitePublicImagesDir, name);
+      if (!fs.existsSync(sitePath)) {
+        errors.push(`site/${rel}: missing image "/images/${name}"`);
+      }
+    }
+  }
+
+  for (const entry of fs.readdirSync(docsImagesDir, { withFileTypes: true })) {
+    if (!entry.isFile()) continue;
+    const docsPath = path.join(docsImagesDir, entry.name);
+    const sitePath = path.join(sitePublicImagesDir, entry.name);
+    if (!fs.existsSync(sitePath)) {
+      errors.push(`site sync: missing "${entry.name}" in honeadevwrx-site/public/images (run with --sync-site)`);
+    } else {
+      checkedHashes++;
+      if (sha256(docsPath) !== sha256(sitePath)) {
+        errors.push(`site sync: SHA-256 mismatch for "${entry.name}" between Docs and Site (run with --sync-site)`);
+      }
+    }
+  }
+}
+
+const orphaned = [];
+for (const entry of fs.readdirSync(docsImagesDir, { withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  if (!referencedImages.has(entry.name)) {
+    orphaned.push(entry.name);
+    errors.push(`orphan asset: assets/images/${entry.name} is not referenced in Docs HTML or Site src`);
+  }
+}
+
+console.log(`Checked ${htmlFiles.length} HTML files, ${checkedRefs} Docs refs, ${checkedSiteRefs} Site /images/ refs, ${checkedHashes} SHA-256 pairs.`);
 if (errors.length > 0) {
   console.error(`\nFound ${errors.length} issue(s):`);
   for (const err of errors) {
@@ -120,4 +202,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log("OK: 0 broken links, 0 missing anchors, consistent Glossary navigation & topbar ordering.");
+console.log("OK: 0 broken links, 0 missing anchors, 0 missing site images, 0 SHA-256 mismatches, 0 orphaned assets.");
