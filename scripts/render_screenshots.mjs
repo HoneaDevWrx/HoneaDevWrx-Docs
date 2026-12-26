@@ -30,10 +30,16 @@ if (!edgeBin) {
 }
 
 const stagingIdx = process.argv.indexOf("--staging");
-const stagingDir =
+const rawStaging =
   stagingIdx >= 0 && process.argv[stagingIdx + 1]
-    ? path.resolve(process.argv[stagingIdx + 1])
-    : "C:\\Users\\apexuser\\.gemini\\antigravity-cli\\brain\\c43fc890-e9a1-44d6-8d32-41c8eabb262f\\scratch\\screenshots-raw";
+    ? process.argv[stagingIdx + 1]
+    : process.env.HDW_SCREENSHOT_STAGING;
+if (!rawStaging) {
+  console.error("ERROR: Missing required --staging <dir> argument (or HDW_SCREENSHOT_STAGING env var).");
+  console.error("Usage: node scripts/render_screenshots.mjs --staging <dir-with-ns-canvas-and-vg-canvas>");
+  process.exit(1);
+}
+const stagingDir = path.resolve(rawStaging);
 const htmlDir = path.join(stagingDir, "html");
 fs.mkdirSync(htmlDir, { recursive: true });
 fs.mkdirSync(outDir, { recursive: true });
@@ -230,7 +236,7 @@ function vgCliFrame(tabTitle, activeTab, bodyHtml, inputHint = "Check-In · Type
         <div style="color:#e2e8f0">&gt; <span style="color:#6ee7b7">/</span><span style="display:inline-block;width:9px;height:18px;background:#34d399;vertical-align:middle;margin-left:2px"></span></div>
       </div>
     </div>
-    <div class="term-foot">Shift+Tab: Switch Mode &nbsp;|&nbsp; Alt+1..6: Tabs &nbsp;|&nbsp; /profile: Switch Domain &nbsp;|&nbsp; /epic create-folder &nbsp;|&nbsp; /demo: Preview &nbsp;|&nbsp; /help &nbsp;|&nbsp; /quit</div>
+    <div class="term-foot">Shift+Tab: Switch Mode &nbsp;|&nbsp; Alt+1..6: Tabs &nbsp;|&nbsp; /settings profile &nbsp;|&nbsp; /epic create-folder &nbsp;|&nbsp; /demo: Preview &nbsp;|&nbsp; /help &nbsp;|&nbsp; /quit</div>
   </div>`);
 }
 
@@ -724,13 +730,11 @@ const pages = [
           <div class="card-title" style="margin:0">Active Workspace Profile</div>
           <span style="font-size:12px;color:#6ee7b7">Switching updates roles, buttons &amp; review words immediately</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:9px">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
           ${[
             ["Software Development", "Code, build & test", false],
             ["Office & Documents", "Word, PDFs & policies", true],
-            ["Content & Marketing", "Drafts, copy & campaigns", false],
-            ["Research & Analysis", "Notes, citations & briefs", false],
-            ["Operations & Planning", "SOPs, checklists & plans", false],
+            ["Research & Operations", "Briefs, citations & SOPs", false],
             ["General Workspace", "Simple plain-English setup", false],
           ].map(([t, d, on]) => `
             <div style="padding:11px 12px;border-radius:11px;border:1.5px solid ${on ? "#10b981" : "#243554"};background:${on ? "rgba(16,185,129,.12)" : "#121d33"}">
@@ -765,9 +769,9 @@ const pages = [
           <div class="card-title" style="margin:0">One-Click Starter Role Packs</div>
           <div style="font-size:12px;color:#94a3b8">Add a balanced team matched to your chosen Workspace Profile in one click (BASIC keeps up to 4 active teammates).</div>
           ${[
-            ["Office & Document Review Pack", "Lead Coordinator + Document Specialist + Analyst + Reviewer", true],
-            ["Content & Editing Pack", "Managing Editor + Copywriter + SEO Researcher + Proofreader", false],
-            ["Operations & SOP Pack", "Operations Lead + Process Writer + Systems Analyst + QA Checker", false],
+            ["Office & Documents Pack", "Lead Coordinator + Document Specialist + Analyst + Reviewer", true],
+            ["Research & Operations Pack", "Coordinator + Research Analyst + Operations Writer + QA Reviewer", false],
+            ["General Workspace Pack", "Plain-English Coordinator + Writer + Helper + Reviewer", false],
           ].map(([t, d, on]) => `
             <div style="padding:13px;border-radius:11px;background:#121e35;border:1px solid ${on ? "#38bdf8" : "#243556"};display:flex;justify-content:space-between;align-items:center;gap:12px">
               <div><div style="font-size:13px;font-weight:700;color:#f1f5f9">${t}</div><div style="font-size:11.5px;color:#94a3b8;margin-top:3px">${d}</div></div>
@@ -986,7 +990,7 @@ const pages = [
  &lt; ║  ✦✦  ║ &gt; ██║   ██║██║██╔══██╗██╔════╝██╔════╝ ██╔══██╗██║     ██╔══██╗╚██╗██╔╝╚██╗ ██╔╝
    ╚══════╝   ╚██╗ ██╔╝██║██████╔╝█████╗  ██║  ███╗███████║██║     ███████║ ╚███╔╝  ╚████╔╝
      ✦  ✦      ╚████╔╝ ██║██╔══██╗██╔══╝  ██║   ██║██╔══██║██║     ██╔══██║ ██╔██╗   ╚██╔╝
-                ╚═══╝  ╚═╝╚═╝  ╚═╝███████╗╚██████╔╝██║  ██║███████╗██║  ██║██╔╝ ██╗   ██║</div>
+                ╚═══╝  ╚═╝██████╔╝███████╗╚██████╔╝██║  ██║███████╗██║  ██║██╔╝ ██╗   ██║</div>
       <div style="color:#94a3b8;font-size:14.5px;margin-bottom:14px">AI Team &amp; Project Studio · Terminal Companion (<code>vibeglxy</code>) · One license unlocks Desktop + CLI</div>
       <div style="color:#cbd5e1;margin-bottom:12px">
         <span style="color:#34d399;font-weight:700">[10:12] [Sarah · Lead Coordinator]</span><br/>
@@ -997,10 +1001,10 @@ const pages = [
         <div style="color:#7dd3fc;font-weight:700;margin-bottom:6px">Slash Commands (Tab complete · Enter run · ↑/↓ select)</div>
         ${[
           ["▸ /epic create-folder", "Create a safe, version-controlled project folder in one step", true],
-          ["  /profile", "Switch Workspace Profile (Software, Office & Docs, Marketing, Ops…)", false],
+          ["  /settings profile", "Switch Workspace Profile (Software, Office & Docs, Research & Ops, General)", false],
           ["  /prs", "Open Reviews & Previews tab (.docx excerpts & live previews)", false],
           ["  /demo", "Launch a safe preview before accepting changes", false],
-          ["  /team", "Inspect or add teammates & starter role packs", false],
+          ["  /team role-pack", "Apply starter role packs matched to your Workspace Profile", false],
           ["  /engines", "Check connected AI assistants (including local Neural Studio)", false],
           ["  /help", "Show all keyboard shortcuts and slash commands", false],
         ].map(([c, d, sel]) => `<div style="display:flex;gap:28px;${sel ? "color:#6ee7b7;font-weight:700" : "color:#cbd5e1"}"><span style="width:260px">${c}</span><span style="color:${sel ? "#a7f3d0" : "#94a3b8"}">${d}</span></div>`).join("")}
@@ -1041,14 +1045,14 @@ const pages = [
       "Connected AI Assistants",
       2,
       `<div style="color:#7dd3fc;font-weight:700;margin-bottom:12px">CONNECTED AI ASSISTANTS — Auto-discovered (Zero token markup)</div>
-      <div style="border:1px solid #2b3c60;border-radius:8px;padding:14px 18px;background:#0f172b;line-height:2.0">
-        <div style="color:#94a3b8;border-bottom:1px solid #243554;padding-bottom:6px;margin-bottom:8px">  ASSISTANT          STATUS              PROTOCOL   VITALITY / LIMIT</div>
-        <div>  <span style="color:#34d399;font-weight:700">neural (local)</span>     <span style="color:#6ee7b7">● Ready (Offline)</span>   ACP v2     <span style="color:#34d399">██████████</span> Unlimited local</div>
-        <div>  <span style="color:#38bdf8;font-weight:700">agy</span>                <span style="color:#6ee7b7">● Signed In</span>         ACP v2     <span style="color:#38bdf8">█████████░</span> 97% wk / 93% 5h</div>
-        <div>  <span style="color:#c4b5fd;font-weight:700">claude</span>             <span style="color:#6ee7b7">● Signed In</span>         ACP v2     <span style="color:#94a3b8">Check /usage inside Claude</span></div>
-        <div>  <span style="color:#60a5fa;font-weight:700">copilot</span>            <span style="color:#6ee7b7">● Signed In</span>         ACP v2     <span style="color:#60a5fa">███████░░░</span> 68% premium</div>
-        <div>  <span style="color:#6ee7b7;font-weight:700">codex</span>              <span style="color:#6ee7b7">● Signed In</span>         ACP v1/v2  <span style="color:#6ee7b7">████████░░</span> 84% window</div>
-        <div>  <span style="color:#fcd34d;font-weight:700">gemini</span>             <span style="color:#fcd34d">○ Sign In Needed</span>    ACP v1     <span style="color:#64748b">Run /login gemini</span></div>
+      <div style="border:1px solid #2b3c60;border-radius:8px;padding:14px 18px;background:#0f172b;display:grid;grid-template-columns:220px 230px 140px 1fr;row-gap:10px;column-gap:18px;align-items:center">
+        <div style="color:#94a3b8;border-bottom:1px solid #243554;padding-bottom:6px;grid-column:1 / -1;display:grid;grid-template-columns:220px 230px 140px 1fr;column-gap:18px;font-weight:700"><span>ASSISTANT</span><span>STATUS</span><span>PROTOCOL</span><span>VITALITY / LIMIT</span></div>
+        <span style="color:#34d399;font-weight:700">neural (local)</span><span style="color:#6ee7b7">● Ready (Offline)</span><span>ACP v2</span><span><span style="color:#34d399">██████████</span> Unlimited local</span>
+        <span style="color:#38bdf8;font-weight:700">agy</span><span style="color:#6ee7b7">● Signed In</span><span>ACP v2</span><span><span style="color:#38bdf8">█████████░</span> 97% wk / 93% 5h</span>
+        <span style="color:#c4b5fd;font-weight:700">claude</span><span style="color:#6ee7b7">● Signed In</span><span>ACP v2</span><span style="color:#94a3b8">Check /usage inside Claude</span>
+        <span style="color:#60a5fa;font-weight:700">copilot</span><span style="color:#6ee7b7">● Signed In</span><span>ACP v2</span><span><span style="color:#60a5fa">███████░░░</span> 68% premium</span>
+        <span style="color:#6ee7b7;font-weight:700">codex</span><span style="color:#6ee7b7">● Signed In</span><span>ACP v1/v2</span><span><span style="color:#6ee7b7">████████░░</span> 84% window</span>
+        <span style="color:#fcd34d;font-weight:700">gemini</span><span style="color:#fcd34d">○ Sign In Needed</span><span>ACP v1</span><span style="color:#64748b">Run /engine signin gemini</span>
       </div>
       <div style="margin-top:16px;color:#cbd5e1">Local Neural Studio models are detected automatically with zero outbound network access required.</div>`,
       "Assistants · Press [s] to rescan · [l] to sign in",
@@ -1162,7 +1166,7 @@ const pages = [
         </div>
       </div>
       <div class="ns-foot">
-        <span>Standard Mode — Zero live graph overhead · Local workspace encrypted/private</span>
+        <span>Standard Mode — Zero live graph overhead · Local workspace private on your PC · Encrypted SecretVault</span>
         <span>Plan: Basic (Free) · Shared with neural / nstudio CLI</span>
       </div>
     </div>`),
@@ -1198,8 +1202,8 @@ const pages = [
           ${[
             ["Llama 3.2 3B", "1.9 GB · Balanced (Recommended)", "Fits Comfortably", "rgba(16,185,129,.16)", "#6ee7b7", "Llama Community", "Fast everyday chat, emails, summaries & business notes."],
             ["Qwen2.5-Coder 7B", "4.4 GB · Balanced (Recommended)", "Processor Only (Slower)", "rgba(56,189,248,.16)", "#7dd3fc", "Apache 2.0", "Best all-around coding, scripts, SQL & local agent helper."],
-            ["OLMoE-1B-7B (MoE)", "4.0 GB · Balanced (Recommended)", "SSD Streaming (MoE)", "rgba(139,92,246,.2)", "#c4b5fd", "Apache 2.0", "38.6 tok/s CPU decode! Only 297 MB resident core on load."],
-            ["SmolLM2 360M", "256 MB · Ultra Light", "Fits Comfortably", "rgba(16,185,129,.16)", "#6ee7b7", "Apache 2.0", "Instant replies (70.3 tok/s CPU) — ideal for quick testing."],
+            ["OLMoE-1B-7B (MoE)", "4.0 GB · Balanced (Recommended)", "SSD Streaming (MoE)", "rgba(139,92,246,.2)", "#c4b5fd", "Apache 2.0", "Dynamic expert streaming keeps only ~297 MB core resident in RAM."],
+            ["SmolLM2 360M", "256 MB · Ultra Light", "Fits Comfortably", "rgba(16,185,129,.16)", "#6ee7b7", "Apache 2.0", "Fast compact CPU helper — ideal for instant everyday replies & testing."],
           ].map(([name, size, fit, fbg, fcol, lic, desc]) => `
             <div class="ns-card" style="display:flex;flex-direction:column;gap:9px">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
@@ -1290,7 +1294,7 @@ const pages = [
  ██║╚██╗██║██╔══╝  ██║   ██║██╔══██╗██╔══██║██║        ██║     ██║     ██║
  ██║ ╚████║███████╗╚██████╔╝██║  ██║██║  ██║███████╗   ╚██████╗███████╗██║</div>
           <div style="border:1px solid #243658;border-radius:8px;padding:12px 16px;background:#0d1425;margin-bottom:14px;font-size:15px">
-            <span style="color:#6ee7b7;font-weight:700">Engine:</span> C++20 native · <span style="color:#7dd3fc">Resident Core:</span> 296.6 MB (7.4%) · <span style="color:#c4b5fd">StreamingWeightCache:</span> 3.3–3.7 GB/s NVMe · <span style="color:#fcd34d">GEMV:</span> 8/8 verified<br/>
+            <span style="color:#6ee7b7;font-weight:700">Engine:</span> C++20 native · <span style="color:#7dd3fc">Resident Core:</span> 296.6 MB (7.4%) · <span style="color:#c4b5fd">StreamingWeightCache:</span> 3.01–3.28 GB/s NVMe · <span style="color:#fcd34d">GEMV:</span> 8/8 verified<br/>
             <span style="color:#94a3b8">Sparkline: ▁▂▃▄▆▇█▇▆▅▇█▇▆▄▃▅▆▇█ &nbsp;|&nbsp; Permissions: Balanced &nbsp;|&nbsp; Undo checkpoints: 3 saved</span>
           </div>
           <div style="border:1px solid #4f46e5;border-radius:8px;padding:12px 16px;background:#0f162b;width:980px">
@@ -1298,7 +1302,7 @@ const pages = [
             ${[
               ["▸ /setup", "Hardware-fitted Starter Setup wizard (no GPU needed)", true],
               ["  /models", "List local models & zero-copy Ollama / LM Studio imports", false],
-              ["  /fit <model>", "Check GPU/RAM/SSD streaming fit & compression plan", false],
+              ["  /recommend <task>", "Pick the best local model sized for your hardware & goal", false],
               ["  /agent", "Run sandboxed local agent with approval prompts", false],
               ["  /verify", "Build & Test validation loop (write → test → fix)", false],
               ["  /undo", "Roll back file edits from the last agent turn", false],
@@ -1490,7 +1494,7 @@ const pages = [
         <div style="background:#0d1527;border:1px solid #223352;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:8px">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong style="font-size:14.5px;color:#f8fafc">Pre-Flight Install Tree</strong>
-            <span style="font-size:11px;color:#6ee7b7;font-weight:700">install/windows-clang-debug</span>
+            <span style="display:flex;gap:8px;align-items:center"><span style="padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.45)">PLANNED</span><span style="font-size:11px;color:#6ee7b7;font-weight:700">install/windows-clang-debug</span></span>
           </div>
           <div class="mono" style="font-size:12.5px;line-height:1.95;color:#cbd5e1;background:#080e1a;border:1px solid #1e2d48;border-radius:9px;padding:12px 14px;flex:1">
             <div>▾ <span style="color:#7dd3fc">bin/</span></div>
@@ -1705,7 +1709,7 @@ const pages = [
         <div class="ls-card" style="display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong style="font-size:16px">2026 Schedule C Tax Summary</strong>
-            <span class="ls-chip" style="background:#d1fae5;color:#047857">Offline Encrypted</span>
+            <span class="ls-chip" style="background:#e0f2fe;color:#0369a1">Period: 2026 YTD ▾</span>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div style="padding:14px;border-radius:11px;background:#f1f5f9"><div style="font-size:11.5px;color:#64748b;font-weight:700">GROSS REVENUE</div><div style="font-size:24px;font-weight:800;margin-top:4px">$9,405.22</div></div>
@@ -1729,6 +1733,7 @@ const pages = [
           </div>
           <div style="display:flex;flex-direction:column;gap:10px">
             <span class="ls-btn-em" style="text-align:center;padding:12px">Export Encrypted Backup (.lsvault)</span>
+            <span class="ls-btn-line" style="text-align:center;padding:11px">Export P&amp;L Tax PDF (2026 YTD)</span>
             <span class="ls-btn-line" style="text-align:center;padding:11px">Export Accountant CSV Packet (2026)</span>
             <span class="ls-btn-line" style="text-align:center;padding:11px">Verify Vault Integrity</span>
           </div>
@@ -1789,10 +1794,14 @@ const pages = [
             <div><strong style="font-size:20px">Export Cross-Manager Manifest</strong><div style="font-size:12.5px;color:#9aa5c4;margin-top:2px">Preview CMake toolchain, vcpkg.json, Conan &amp; pip lockfiles before writing</div></div>
             <span class="pm-btn pm-btn-s">✕</span>
           </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#9aa5c4">
+            <span>Toolchain filter: <strong style="color:#e2e8f0">All (x64-windows) ▾</strong></span>
+            <span style="padding:3px 10px;border-radius:999px;background:#1e294b;border:1px solid #6366f1;color:#c7d2fe">✓ Selected only</span>
+          </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
-            <div class="pm-card sel" style="padding:11px"><strong>✓ vcpkg.json</strong><div style="font-size:11.5px;color:#9aa5c4">3 packages + features</div></div>
+            <div class="pm-card sel" style="padding:11px"><strong>✓ vcpkg.json</strong><div style="font-size:11.5px;color:#9aa5c4">+ vcpkg-configuration.json</div></div>
+            <div class="pm-card sel" style="padding:11px"><strong>✓ CMakePresets.json</strong><div style="font-size:11.5px;color:#9aa5c4">Configure &amp; toolchain</div></div>
             <div class="pm-card sel" style="padding:11px"><strong>✓ conanfile.txt</strong><div style="font-size:11.5px;color:#9aa5c4">spdlog/1.15.0</div></div>
-            <div class="pm-card" style="padding:11px"><strong>○ requirements.txt</strong><div style="font-size:11.5px;color:#9aa5c4">Optional Python env</div></div>
           </div>
           <div class="mono" style="background:#0a0d1c;border:1px solid #2b325c;border-radius:10px;padding:14px;font-size:12.5px;color:#c7d2fe;line-height:1.6">
             { "name": "signal-studio", "dependencies": [<br/>
@@ -1855,17 +1864,20 @@ const pages = [
             <div><strong style="font-size:20px">Add Package Manager</strong><div style="font-size:12.5px;color:#9aa5c4;margin-top:2px">Connect an existing host tool or bootstrap an isolated app-managed toolchain</div></div>
             <span class="pm-btn pm-btn-s">✕</span>
           </div>
+          <div style="font-size:11.5px;color:#9aa5c4;font-weight:700;letter-spacing:.04em">SUPPORTED PROVIDERS (7)</div>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
-            ${[["winget","Detected",true],["choco","Available",false],["npm","Detected",true],["cargo","Detected",true],["pip","Connected",false],["dotnet","Connected",false],["vcpkg","Connected",false],["conan","Connected",false]].map(([m,s,on])=>`
-              <div class="pm-card ${on?"sel":""}" style="padding:12px;text-align:center">
-                <strong style="font-size:14.5px">${m}</strong>
-                <div style="font-size:11px;color:${s==="Detected"?"#6ee7b7":"#9aa5c4"};margin-top:3px">${s}</div>
+            ${[["vcpkg","Connected",true],["Conan","Connected",false],["pip","Connected",false],["NuGet","Detected",false],["winget","Detected",false],["apt","Linux only",false],["yum/dnf","Linux only",false]].map(([m,s,on])=>`
+              <div class="pm-card ${on?"sel":""}" style="padding:11px;text-align:center">
+                <strong style="font-size:14px">${m}</strong>
+                <div style="font-size:11px;color:${s==="Detected"||s==="Connected"?"#6ee7b7":"#9aa5c4"};margin-top:3px">${s}</div>
               </div>
             `).join("")}
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px">
-            <div style="padding:10px 12px;border-radius:9px;background:#0a0d1c;border:1px solid #2b325c">Executable Path: <span class="mono" style="color:#a5b4fc">auto-detect</span></div>
-            <div style="padding:10px 12px;border-radius:9px;background:#0a0d1c;border:1px solid #2b325c">Scope: <strong>User / Isolated</strong></div>
+          <div style="font-size:11.5px;color:#9aa5c4;font-weight:700;letter-spacing:.04em">ONBOARDING MODE</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px">
+            <div class="pm-card sel" style="padding:10px 12px"><strong>✓ Existing Global</strong><div style="font-size:11px;color:#9aa5c4;margin-top:2px">Reuse installed host tool</div></div>
+            <div class="pm-card" style="padding:10px 12px"><strong>○ Custom Path</strong><div style="font-size:11px;color:#9aa5c4;margin-top:2px">Point to a custom root</div></div>
+            <div class="pm-card" style="padding:10px 12px"><strong>○ App-Managed Dir</strong><div style="font-size:11px;color:#9aa5c4;margin-top:2px">Isolated local install</div></div>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:10px">
             <span class="pm-btn pm-btn-s">Cancel</span>

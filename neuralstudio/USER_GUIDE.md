@@ -72,10 +72,10 @@ Unknown component IDs exit with code `2`. Under WSL2, keep models on native Linu
 2. Keep **✓ Fits My PC Only** enabled to see friendly GB sizes and disk-space tips — **already use Ollama or LM Studio?** Click **`↻ Scan Ollama / LM Studio`** (or run `neural import-scan --apply` / `/import-scan` / `neural setup --goal import --yes`) to register existing `.gguf` files **zero-copy**.
 3. Open **Orchestration → Quick-Add Helpers (1-Click)** to add starter helpers (smart router, `agy`, Coding Helper, Business Ops Helper, or Medical & Policy Document Review — *non-diagnostic document review only*).
 4. In chat, test offline with **Air-Gap ON**, cycle the **Permissions** pill, and try **`↶ Undo`** after any edit. Toggle **`⚗ Advanced Lab`** anytime to switch into the 5-level workbench without reloading your model.
-3. Or browse the curated catalog (e.g., `SmolLM2-360M-Instruct-Q8_0`, `nomic-embed-text-v1.5`, `OLMoE-1B-7B`) or search Hugging Face for any `.gguf` repository.
-4. Check the hardware fit badge (`FullGpu`, `HybridGpuRam`, `CompressRecommended`, `CpuOnly`) and click **Download** (resumable). If a model is slightly too large for your GPU, Basic includes **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**.
-5. Click **Load** on any installed model (choose a preset: `AutoTune`, `MaxSpeed`, `LowVram`, or `Benchmark`).
-6. Return to **Graph Workbench**, type a prompt in the chat pane (attach up to **5 individual documents** free in Basic), and watch live activations stream at 60 FPS with KV Prefix Caching enabled. Basic also includes a **single-model loopback OpenAI-compatible API** on `127.0.0.1:11435` (`/health`, `/v1/models`, `/v1/chat/completions`) for VS Code, Cursor, Continue, or LangChain.
+5. Or browse the curated catalog (e.g., `SmolLM2-360M-Instruct-Q8_0`, `nomic-embed-text-v1.5`, `OLMoE-1B-7B`) or search Hugging Face for any `.gguf` repository.
+6. Check the hardware fit badge (`FullGpu`, `HybridGpuRam`, `CompressRecommended`, `CpuOnly`) and click **Download** (resumable). If a model is slightly too large for your GPU, Basic includes **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**.
+7. Click **Load** on any installed model (choose a preset: `AutoTune`, `MaxSpeed`, `LowVram`, or `Benchmark`).
+8. Return to **Graph Workbench**, type a prompt in the chat pane (attach up to **5 individual documents** free in Basic), and watch live activations stream at 60 FPS with KV Prefix Caching enabled. Basic also includes a **single-model loopback OpenAI-compatible API** on `127.0.0.1:11435` (`/health`, `/v1/models`, `/v1/chat/completions`) for VS Code, Cursor, Continue, or LangChain.
 
 From the CLI:
 ```bash
@@ -219,7 +219,7 @@ Measured with **GPU forced OFF** (`force_cpu_only = true`, `0 MB` VRAM, `12` CPU
   - **Turn-Based File Edit Undo (`/undo` / `/rewind` / Neural Chat `↶ Undo Edit`):** Automatically snapshots workspace files before approved AI writes/patches (up to 30 checkpoints per session) so you can revert edits without Git.
   - **Tool Permission Presets (`/permissions balanced|auto-edit|strict` / `--approval-mode`):** Switch between `Balanced` (ask on edits and shell/web), `Auto-Edit` (auto-save workspace file edits while still asking for shell/web), and `Strict` (always ask per action).
   - **Mentions, Web & Export:** Use `@git:diff`, `@git:staged`, `@git:log`, `@clipboard`, `@skill:<name>`, `/web <query>` & `/fetch <url>` (Tier-3 approval when Online), `/copy`, `/export [path.md]`, terminal bracketed paste, piped `stdin`, plus Neural Chat `/` command autocomplete, live session search, **↻ Regenerate**, and starter prompt chips.
-- **Simple / Advanced Mode Toggle:** Use **`✦ Simple` / `⚙ Advanced`** in the top bar to switch between guided, streamlined workflows (default) and low-level engine knobs in **Compaction**, **Subdivision**, and **Training**.
+- **Standard Mode vs. Advanced Lab Toggle:** Use **`✦ Standard Studio` / `⚗ Advanced Lab`** in the top bar to switch between the streamlined 4-tab layout (Standard Mode, default) and low-level graph, probing, compaction, and surgery controls (Advanced Lab) with zero model reload.
 - **Specialty Tagging & `⚡ Probe`:** In **Model Hub**, each model card displays specialty pills (e.g., `Coding`, `General`, `Writing`, `Fast`, `MoE`). Click **`🏷 Tags`** to assign labels manually (`neural label <id>`) or **`⚡ Probe`** to measure real domain scores and `tok/s` automatically (`neural probe-label <id>`).
 - **Stitching General + Coding Models Behind the Router *(Pro / Ultimate)*:**
   1. Download `qwen25-coder-7b-q4`, `llama32-3b-q4`, and `nomic-embed-v15-q8`.

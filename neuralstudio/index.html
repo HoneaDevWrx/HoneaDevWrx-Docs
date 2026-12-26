@@ -18,13 +18,13 @@
         <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
         <a href="../index.html">Docs Hub</a>
         <div class="nav-dropdown">
-          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a class="nav-dropdown-trigger active" href="../products.html">Solutions <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-dropdown-menu">
             <div class="nav-dropdown-panel">
-              <div class="nav-dropdown-label">Browse by Category</div>
-              <a href="../products.html#business-apps"><strong>Business Applications</strong><span>LedgerStudio</span></a>
-              <a href="../products.html#dev-tools"><strong>Software Development Tools</strong><span>CMakeVis &middot; PkgMan &middot; PackWrx</span></a>
-              <a href="../products.html#agentic-ai"><strong>Agentic AI Tools</strong><span>VibeGalaxy &middot; Neural Studio</span></a>
+              <div class="nav-dropdown-label">Browse by Solution</div>
+              <a href="../products.html#agentic-ai"><strong>AI Development &amp; Private Local AI</strong><span>VibeGalaxy &middot; Neural Studio</span></a>
+              <a href="../products.html#dev-tools"><strong>Developer Tools</strong><span>CMakeVis &middot; PkgMan &middot; PackWrx</span></a>
+              <a href="../products.html#business-apps"><strong>Business Apps</strong><span>LedgerStudio</span></a>
             </div>
           </div>
         </div>
@@ -78,10 +78,9 @@
         <figcaption>Standard Mode (Default) &mdash; Calm 4-tab layout with Air-Gap ON, local file attachments, permission presets, Undo Edit, and one-click switching to Advanced Lab with zero model reload.</figcaption>
       </figure>
 
-      <div class="video-slot">
-        <span class="video-slot-badge">90-Second Demo Walkthrough Slot</span>
-        <strong>Download a Hardware-Fitted Model &amp; Run Offline in Minutes</strong>
-        <p>Short walkthrough video placeholder: checking hardware fit, downloading with &ldquo;Fits My PC Only&rdquo; enabled, confirming Air-Gap ON offline chat, adding a 1-click helper, and toggling Advanced Lab without reloading.</p>
+      <div class="callout">
+        <strong>90-Second Quick Tour &mdash; Start Offline in Minutes:</strong>
+        Open <strong>Model Hub</strong>, keep <strong>Fits My PC Only</strong> enabled, download a compact model (or import existing Ollama/LM Studio files zero-copy), chat with <strong>Air-Gap ON</strong>, add a 1-click helper, and toggle <strong>Advanced Lab</strong> anytime with zero reload.
       </div>
 
       <h3>3 Real Ways People Use Neural Studio</h3>
@@ -375,11 +374,11 @@
     </section>
 
     <section class="section-card" id="workflows">
-      <h2>10. Simple Mode, Tagging, Validation Loops &amp; VRAM Controls</h2>
+      <h2>10. Standard Mode, Tagging, Validation Loops &amp; VRAM Controls</h2>
       <ul>
-        <li><strong>Plain Language Default &amp; Use Advanced Language:</strong> Every screen across Neural Studio, Neural Chat, and Neural CLI starts in friendly, jargon-free language with contextual <strong>?</strong> help buttons (<code>neural explain</code> / <code>/explain</code>). Toggle <strong>Use Advanced Language</strong> anytime (or <code>/language advanced</code>) for technical ML labels (<code>GGUF</code>, <code>VRAM</code>, <code>KV cache</code>, <code>LoRA</code>, <code>Imatrix</code>, <code>DAG</code>, <code>RAG</code>).</li>
+        <li><strong>Plain Language Default &amp; Use Advanced Language:</strong> Every screen across Neural Studio, Neural Chat, and Neural CLI starts in friendly, jargon-free language with contextual <strong>?</strong> help buttons (<code>neural explain</code> / <code>/explain</code>). Toggle <strong>Use Advanced Language</strong> anytime inside <strong>Advanced Lab</strong> (or <code>/language advanced</code>) for technical ML labels (<code>GGUF</code>, <code>VRAM</code>, <code>KV cache</code>, <code>LoRA</code>, <code>Imatrix</code>, <code>DAG</code>, <code>RAG</code>).</li>
         <li><strong>Copilot / Antigravity Agent Parity:</strong> Auto-discover project custom instructions (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>.github/copilot-instructions.md</code>, <code>.github/instructions/*.instructions.md</code> via <code>/instructions</code>), roll back AI file edits with turn-based checkpoints (<code>/undo</code> / <code>/rewind</code> / <strong>&#8630; Undo Edit</strong>), choose permission presets (<code>balanced</code>, <code>auto-edit</code>, <code>strict</code> via <code>/permissions</code> or <code>--approval-mode</code>), mention live Git state and clipboard (<code>@git:diff</code>, <code>@git:staged</code>, <code>@git:log</code>, <code>@clipboard</code>), and run <code>/web &lt;query&gt;</code> &amp; <code>/fetch &lt;url&gt;</code> with Tier-3 approval when Online.</li>
-        <li><strong>Simple vs. Advanced Mode:</strong> Toggle <strong>Simple / Advanced</strong> in the top bar to switch between guided, streamlined defaults (Simple) and fine-grained controls in Compaction, Subdivision, and Training (Advanced).</li>
+        <li><strong>Standard Mode vs. Advanced Lab:</strong> Toggle <strong>Standard / Advanced Lab</strong> in the top bar to switch between the calm 4-tab layout (Standard Mode) and the full 5-level graph workbench, circuit probing, compaction, and surgery controls (Advanced Lab) with zero model reload.</li>
         <li><strong>Specialty Tagging (<code>Tags</code> / <code>Probe</code>):</strong> Model cards in Model Hub show specialty pills (<code>Coding</code>, <code>General</code>, <code>Writing</code>, <code>Fast</code>, <code>MoE</code>). Click <strong>Tags</strong> to edit labels manually (<code>neural label &lt;id&gt;</code>) or <strong>Probe</strong> to benchmark domain scores and <code>tok/s</code> automatically (<code>neural probe-label &lt;id&gt;</code>).</li>
         <li><strong>Low-VRAM Controls (<code>Free Idle VRAM</code>, <code>neural memory</code>, <code>neural fit</code>):</strong> Click <strong>Free Idle VRAM</strong> in Studio (or run <code>neural memory evict</code>) to unload idle pooled models immediately. Run <code>neural memory</code> to inspect VRAM/RAM pool residency and <code>neural fit &lt;model-id&gt; [--apply]</code> to preview recommended GPU layers, KV cache type, and MoE selective RAM offload before loading.</li>
         <li><strong>Build &amp; Test Validation Loops (<code>neural verify</code> / <code>/verify</code>):</strong> Switch the chat mode button to <strong>Build &amp; Test</strong> (or run <code>neural verify --prompt "..." --file app.py</code>) to run an automatic <strong>write &rarr; run tests &rarr; diagnose &rarr; fix</strong> loop with line-numbered error feedback and stuck-echo protection.</li>

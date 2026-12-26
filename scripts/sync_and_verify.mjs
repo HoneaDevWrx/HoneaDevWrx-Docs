@@ -182,6 +182,64 @@ if (fs.existsSync(siteSrcDir)) {
       }
     }
   }
+
+  // Reverse-orphan check: every file in site public/images must exist in Docs assets/images
+  if (fs.existsSync(sitePublicImagesDir)) {
+    for (const entry of fs.readdirSync(sitePublicImagesDir, { withFileTypes: true })) {
+      if (!entry.isFile()) continue;
+      const docsPath = path.join(docsImagesDir, entry.name);
+      if (!fs.existsSync(docsPath)) {
+        errors.push(`reverse orphan: honeadevwrx-site/public/images/${entry.name} does not exist in Docs assets/images`);
+      }
+    }
+  }
+
+  // Internal site #anchor check + JSX hygiene check (literal backticks and escaped \$)
+  const productAnchorRe = /href=["']\/products\/([a-z0-9-]+)#([a-z0-9_-]+)["']/gi;
+  const escapedDollarRe = /\\\$/g;
+  const jsxBacktickRe = /\(`[^`${}\r\n]+`\)/g;
+  for (const sf of siteFiles) {
+    const rel = path.relative(siteDir, sf).replace(/\\/g, "/");
+    const content = fs.readFileSync(sf, "utf8");
+    let am;
+    while ((am = productAnchorRe.exec(content)) !== null) {
+      const [, slug, anchor] = am;
+      const targetPage = path.join(siteSrcDir, "app", "products", slug, "page.tsx");
+      if (!fs.existsSync(targetPage)) {
+        errors.push(`site/${rel}: anchor link "/products/${slug}#${anchor}" targets missing page`);
+        continue;
+      }
+      const targetHtml = fs.readFileSync(targetPage, "utf8");
+      const idRe = new RegExp(`\\bid=["']${anchor}["']`);
+      if (!idRe.test(targetHtml)) {
+        errors.push(`site/${rel}: missing anchor "#${anchor}" in src/app/products/${slug}/page.tsx`);
+      }
+    }
+    if (sf.endsWith(".tsx")) {
+      if (escapedDollarRe.test(content)) {
+        errors.push(`site/${rel}: contains literal escaped "\\$" in JSX/TSX`);
+      }
+      escapedDollarRe.lastIndex = 0;
+      if (jsxBacktickRe.test(content)) {
+        errors.push(`site/${rel}: contains raw Markdown backtick token inside JSX text`);
+      }
+      jsxBacktickRe.lastIndex = 0;
+    }
+  }
+}
+
+// Check Docs scripts/ for hardcoded C:\Users\ paths
+const scriptsDir = path.join(rootDir, "scripts");
+if (fs.existsSync(scriptsDir)) {
+  const localPathRe = /C:\\{1,2}Users\\{1,2}/i;
+  for (const entry of fs.readdirSync(scriptsDir, { withFileTypes: true })) {
+    if (!entry.isFile() || entry.name === "sync_and_verify.mjs") continue;
+    if (!/\.(mjs|js|ps1|py)$/i.test(entry.name)) continue;
+    const text = fs.readFileSync(path.join(scriptsDir, entry.name), "utf8");
+    if (localPathRe.test(text)) {
+      errors.push(`scripts/${entry.name}: contains hardcoded local C:\\Users\\ path`);
+    }
+  }
 }
 
 const orphaned = [];

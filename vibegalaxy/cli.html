@@ -18,22 +18,13 @@
         <a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a>
         <a href="../index.html">Docs Hub</a>
         <div class="nav-dropdown">
-          <a class="nav-dropdown-trigger active" href="../products.html">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a class="nav-dropdown-trigger active" href="../products.html">Solutions <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-dropdown-menu">
             <div class="nav-dropdown-panel">
-              <div class="nav-dropdown-label">Browse by Category</div>
-              <a href="../products.html#business-apps">
-                <strong>Business Applications</strong>
-                <span>LedgerStudio</span>
-              </a>
-              <a href="../products.html#dev-tools">
-                <strong>Software Development Tools</strong>
-                <span>CMakeVis &middot; PkgMan &middot; PackWrx</span>
-              </a>
-              <a href="../products.html#agentic-ai">
-                <strong>Agentic AI Tools</strong>
-                <span>VibeGalaxy &middot; Neural Studio</span>
-              </a>
+              <div class="nav-dropdown-label">Browse by Solution</div>
+              <a href="../products.html#agentic-ai"><strong>AI Development &amp; Private Local AI</strong><span>VibeGalaxy &middot; Neural Studio</span></a>
+              <a href="../products.html#dev-tools"><strong>Developer Tools</strong><span>CMakeVis &middot; PkgMan &middot; PackWrx</span></a>
+              <a href="../products.html#business-apps"><strong>Business Apps</strong><span>LedgerStudio</span></a>
             </div>
           </div>
         </div>
@@ -42,6 +33,8 @@
         <a href="support.html">Support</a>
         <a href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="../glossary.html">Glossary</a>
       </nav>
     </div>
   </header>
@@ -191,7 +184,7 @@
           </tr>
           <tr>
             <th>Team &amp; Memory</th>
-            <td><code>/team [add|edit|recommend|remove|catalog|create|clone|archive|restore|use|fingerprint]</code>, <code>/memory &lt;name|#&gt; [compact|clear]</code></td>
+            <td><code>/team [add|edit|recommend|remove|catalog|create|clone|archive|restore|use|role-pack|fingerprint]</code>, <code>/memory &lt;name|#&gt; [compact|clear]</code></td>
             <td><code>vibeglxy team list</code><br /><code>vibeglxy team add &lt;name&gt;</code></td>
           </tr>
           <tr>
@@ -201,12 +194,12 @@
           </tr>
           <tr>
             <th>Epics, PRs &amp; Sprint</th>
-            <td><code>/epics</code>, <code>/epic add|edit|assign|delete</code>, <code>/story edit</code>, <code>/prs</code>, <code>/pr diff|accept|remediate|demo|push</code>, <code>/sprint start|pause|end-early|cancel|next|status</code>, <code>/wakeup</code>, <code>/reassign</code></td>
+            <td><code>/epics</code>, <code>/epic add|create-folder|edit|assign|delete</code>, <code>/story edit</code>, <code>/prs</code>, <code>/pr diff|accept|remediate|demo|push</code>, <code>/sprint start|pause|end-early|cancel|next|status</code>, <code>/wakeup</code>, <code>/reassign</code></td>
             <td><code>vibeglxy epics list</code><br /><code>vibeglxy epics add &lt;title&gt;</code><br /><code>vibeglxy prs list</code><br /><code>vibeglxy status</code> &middot; <code>vibeglxy history</code></td>
           </tr>
           <tr>
             <th>Blockers, Demos, Updates &amp; Licensing</th>
-            <td><code>/blockers [approve-all]</code>, <code>/blocker approve|allow|deny</code>, <code>/unblock</code>, <code>/demo [list|run &lt;#&gt;]</code>, <code>/demo-mode &lt;on|off|reset&gt;</code>, <code>/settings</code>, <code>/update [check|install]</code>, <code>/license [activate|refresh|deactivate|upgrade|portal]</code></td>
+            <td><code>/blockers [approve-all]</code>, <code>/blocker approve|allow|deny</code>, <code>/unblock</code>, <code>/demo [list|run &lt;#&gt;]</code>, <code>/demo-mode &lt;on|off|reset&gt;</code>, <code>/settings [profile &lt;name&gt;]</code>, <code>/update [check|install]</code>, <code>/license [activate|refresh|deactivate|upgrade|portal]</code></td>
             <td><code>vibeglxy blockers list</code><br /><code>vibeglxy demos list</code> &middot; <code>vibeglxy demo run &lt;#&gt;</code><br /><code>vibeglxy update [check|install]</code><br /><code>vibeglxy settings</code> &middot; <code>vibeglxy license status|activate &lt;license-key-or-file&gt;|refresh|deactivate</code></td>
           </tr>
         </tbody>
