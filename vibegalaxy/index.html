@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="VibeGalaxy user guide for managing virtual AI teams across software, office, and research workspaces with side-by-side reviews." />
   <title>VibeGalaxy — Plain-Language Guide &amp; Reference | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
@@ -90,7 +91,7 @@
         </div>
         <div class="usecase-card">
           <h4>3. Small Team Prototyping</h4>
-          <p>Pair different AI assistants (including free local models from <a href="../neuralstudio/index.html">Neural Studio</a>) so builders draft and reviewers double-check before anything lands in your main folder.</p>
+          <p>Pair different AI assistants (including local models from <a href="../neuralstudio/index.html">Neural Studio</a> with zero per-token cloud fees; requires Neural Studio Pro or Ultimate with Air-Gap OFF) so builders draft and reviewers double-check before anything lands in your main folder.</p>
         </div>
       </div>
 
@@ -124,7 +125,7 @@
       </p>
       <ul>
         <li><strong>Supported Computer:</strong> Windows 10/11 (x64) or Linux (x64). Native <code>git</code> must be installed and available in your system <code>PATH</code>.</li>
-        <li><strong>At Least One AI Assistant:</strong> VibeGalaxy connects to AI tools you already own and sign in to yourself (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, or <code>gemini</code>) &mdash; <strong>or</strong> connect local, offline models free through <a href="../neuralstudio/index.html">Neural Studio</a>.</li>
+        <li><strong>At Least One AI Assistant:</strong> VibeGalaxy connects to AI tools you already own and sign in to yourself (Antigravity <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, or <code>gemini</code>) &mdash; <strong>or</strong> connect local models from <a href="../neuralstudio/index.html">Neural Studio</a> with zero per-token cloud fees (multi-member team MCP collaboration requires Neural Studio Pro or Ultimate with Air-Gap OFF).</li>
         <li><strong>Separate Billing Disclosure:</strong> External AI subscriptions and API usage (Anthropic, OpenAI, GitHub, Google) are <strong>billed separately</strong> by those providers. HoneaDevWrx adds zero markup.</li>
         <li><strong>Parallel Quota Notice:</strong> Running multiple virtual team members at once sends multiple prompts to your chosen provider, which uses your rate limits or token allowance faster than a single chat window. When a provider hits a limit, VibeGalaxy pauses that assistant in the <strong>Vacation Oasis</strong> until quota refills.</li>
       </ul>
@@ -135,6 +136,7 @@
 
     <section class="section-card" id="installation">
       <h2>1. Installation &amp; System Requirements</h2>
+      <div class="table-wrap">
       <table class="meta-table">
         <thead>
           <tr>
@@ -166,6 +168,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <div class="callout">
         <strong>WSL2 Tip:</strong> When running the Linux build inside WSL2, store your Git repositories and VibeGalaxy workspaces on a native Linux path (for example <code>~/src</code>) rather than <code>/mnt/c</code> or <code>/mnt/d</code> for fast, reliable Git worktree performance.
@@ -233,9 +236,10 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/vibegalaxy-ai-engines.png" alt="VibeGalaxy Connected AI Assistants screen showing Neural Studio local offline engine and CLI coding assistants with ACP readiness" />
-        <figcaption>Connected AI Assistants &amp; Discovery &mdash; Connect local offline models free through <strong>Neural Studio (<code>neural</code>)</strong> alongside installed CLI tools (<code>agy</code>, <code>claude</code>, <code>copilot</code>, <code>codex</code>, <code>gemini</code>) with ACP v2/v1 readiness checks.</figcaption>
+        <figcaption>Connected AI Assistants &amp; Discovery &mdash; Connect local models through <strong>Neural Studio (<code>neural</code>)</strong> (zero per-token cloud fees; team collaboration requires Pro/Ultimate with Air-Gap OFF) alongside installed CLI tools (<code>agy</code>, <code>claude</code>, <code>copilot</code>, <code>codex</code>, <code>gemini</code>).</figcaption>
       </figure>
 
+      <div class="table-wrap">
       <table class="meta-table">
         <thead>
           <tr>
@@ -246,9 +250,9 @@
         </thead>
         <tbody>
           <tr>
-            <th>Neural Studio (Local Offline)</th>
-            <td><code>neural acp</code> (zero-markup offline local GGUF engine over ACP v2)</td>
-            <td>None required &mdash; auto-discovered locally with Air-Gap ON</td>
+            <th>Neural Studio (Local Models)</th>
+            <td><code>neural acp</code> (zero-markup local GGUF engine over ACP)</td>
+            <td>Pro or Ultimate with Air-Gap OFF (<code>"defaultAirgap": false</code> in <code>&lt;install-dir&gt;/install-profile.json</code>) required for VibeGalaxy team MCP</td>
           </tr>
           <tr>
             <th>Claude Code</th>
@@ -272,6 +276,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h3>Onboarding, In-App Sign-In &amp; Protocol Compatibility</h3>
       <ul>
@@ -380,6 +385,7 @@
       <p>
         Pricing and full commercial scope are maintained on <a href="https://www.honeadevwrx.com/pricing">www.honeadevwrx.com/pricing</a> and governed by the <a href="terms.html">VibeGalaxy Terms of Use</a>.
       </p>
+      <div class="table-wrap">
       <table class="meta-table">
         <thead>
           <tr>
@@ -456,13 +462,14 @@
           </tr>
           <tr>
             <th>Support Queue</th>
-            <td>Docs &amp; community only</td>
-            <td>Standard Support (Secondary Queue)</td>
-            <td>Priority Support (Primary Queue)</td>
-            <td>Business Priority Support (Top Queue)</td>
+            <td>Docs &amp; self-service</td>
+            <td>Standard Email (3&ndash;5 business days)</td>
+            <td><strong>Priority Support (1&ndash;2 business days)</strong></td>
+            <td><strong>Business Priority (next business day / &le;1 business day)</strong></td>
           </tr>
         </tbody>
       </table>
+      </div>
 
       <div class="callout notice">
         <strong>Always Free Across Every Tier:</strong> Git worktree isolation, remote-push blocking by default, private local team coordination, sandbox permission presets, side-by-side Virtual PR diffs, pre-merge Launch Live Demo, Interactive Demo Mode, OS Auto-Sleep &amp; wake-lock, and automatic broken-model recovery are never paywalled.
@@ -485,7 +492,7 @@
       <h2>Frequently Asked Questions</h2>
       <ul>
         <li><strong>Do I need to pay twice for Desktop Studio and Terminal CLI?</strong> No &mdash; one <code>VGX-...</code> license key (or Free BASIC) unlocks both.</li>
-        <li><strong>Are AI provider subscriptions included?</strong> No. External AI accounts (Claude, Codex, Copilot, Gemini, Antigravity) are billed separately by their providers. You can also run free local models via <a href="../neuralstudio/index.html">Neural Studio</a>.</li>
+        <li><strong>Are AI provider subscriptions included?</strong> No. External AI accounts (Claude, Codex, Copilot, Gemini, Antigravity) are billed separately by their providers. You can also connect local models via <a href="../neuralstudio/index.html">Neural Studio</a> with zero per-token cloud fees (multi-member team MCP requires Neural Studio Pro or Ultimate with Air-Gap OFF).</li>
         <li><strong>Can VibeGalaxy automatically publish to GitHub yet?</strong> Not yet. Today, <strong>+ Create Project Folder</strong> initializes safe local folders on your computer; direct GitHub account publishing is planned for a future release.</li>
         <li><strong>What happens if I cancel a paid plan?</strong> Nothing is deleted. Extra teams and custom profiles stay safely preserved on your bench, and paid features work through your 30-day offline grace window before returning cleanly to BASIC.</li>
       </ul>

@@ -41,16 +41,19 @@ VibeGalaxy includes a built-in, zero-setup **Interactive Demo Mode** backed by a
 
 ---
 
-## 4. Connecting CLI AI Engines (ACP v2 & v1)
+## 4. Connecting AI Assistants (Local Neural Studio & CLI Tools)
 
-VibeGalaxy charges zero API markup — agents run directly under your own locally authenticated CLI subscriptions:
+VibeGalaxy charges zero API markup — assistants run directly on your own hardware or locally authenticated subscriptions:
 
-| Provider | ACP Process / Adapter | Sign-In Command |
+| Provider | ACP Process / Adapter | Sign-In / Requirements |
 | :--- | :--- | :--- |
+| **Neural Studio (Local Models)** | `neural acp --agent` (zero per-token cloud fee) | Multi-member VibeGalaxy Team MCP requires **Neural Studio Pro or Ultimate** with Air-Gap OFF (`"defaultAirgap": false` in `<install-dir>/install-profile.json`) |
 | **Claude Code** | `claude-agent-acp` (npm: `@agentclientprotocol/claude-agent-acp`) | `claude auth login` |
 | **GitHub Copilot CLI** | `copilot --acp --stdio` (built-in; no adapter required) | `copilot login` |
 | **OpenAI Codex** | `codex-acp` (npm: `@agentclientprotocol/codex-acp`) | `codex login` |
 | **Antigravity & Gemini CLI** | `agy` / `gemini` (auto-discovered from `PATH`) | In-app sign-in window (`agy login` / `--no-browser`) or terminal fallback |
+
+- **Workspace Profiles & Word Document Reviews:** Switch anytime among **4 Workspace Profiles** (*Software Development*, *Office & Documents*, *Research & Operations*, *General Workspace*) with matching starter role packs (`/team role-pack`) and read-only Word (`.docx`) review excerpts.
 
 - **In-App Sign-In & Auto-Rescan:** Click **Sign In** in Onboarding to view verification URLs and device codes with one-click open/copy actions; VibeGalaxy rescans automatically when sign-in completes.
 - **Dual ACP v2 & v1 Support:** Automatically negotiates ACP v2 and falls back to ACP v1 for v1-only agents without spending tokens during readiness scans.
@@ -76,7 +79,7 @@ VibeGalaxy charges zero API markup — agents run directly under your own locall
 - **Sprint Cadence:** **BASIC** uses a fixed `1h × 4` virtual-day cadence (`End Sprint Early` is always available). **PRO+** unlocks custom day lengths (`1–8h`), sprint lengths (`1–48h`), and **Scheduled Sleep Windows**.
 - **OS Auto-Sleep & Wake-Lock (Free on All Tiers):** Prevents accidental sleep while coding and pauses/restores sprints cleanly when your machine suspends or wakes.
 - **Git Worktree Isolation & Remote-Push Seclusion:** Every developer works on an isolated branch and worktree under `workspaces/`. Remote pushes by agents are blocked by default.
-- **Virtual PR Peer Review & Launch Live Demo:** Completed tasks open peer-reviewed local Virtual PRs with side-by-side diffs. Click **Launch Live Demo** during Sprint Review to preview peer-approved changes before merging — VibeGalaxy auto-detects Windows .NET apps, single runnable .NET projects, and root npm `start`/`dev` scripts (or lets you enter a custom start command).
+- **Virtual PR Peer Review & Launch Live Demo:** Completed tasks open peer-reviewed local Virtual PRs with side-by-side diffs. Click **Launch Live Demo** during Sprint Review to preview peer-approved changes before accepting — VibeGalaxy auto-detects C++ CMake/MSBuild apps (building automatically in the isolated folder when needed), Windows .NET apps, single runnable .NET projects, document previews, and root npm `start`/`dev` scripts (or lets you enter a custom start command).
 - **Sandbox Guardrails:** Agent file tools can never edit inside `.git`, shell commands outside allowlists require approval, and VibeGalaxy never grants permanent "allow always" approvals that bypass studio policy.
 
 ---
@@ -113,7 +116,7 @@ One `VGX-...` license key unlocks both **VibeGalaxy Studio (GUI)** and **VibeGal
 | **Model Tuning, Pins & Fingerprinting** | — (broken-model recovery included) | — (broken-model recovery included) | Included | Included |
 | **External Integrations** | — | — | Included (*Coming soon*) | Included |
 | **B2B Billing & Governance** | — | — | — | VAT/Tax ID invoices, PO/Net-terms, billing-owner email verification, replacement keys |
-| **Support Queue** | Docs & community | Standard | Priority | Business Priority |
+| **Support Queue** | Docs & self-service | Standard Email (3–5 business days) | **Priority Support (1–2 business days)** | **Business Priority (next business day / ≤1 business day)** |
 
 Manage subscriptions, invoices, machine activations, and replacement keys at [www.honeadevwrx.com/manage](https://www.honeadevwrx.com/manage). Paid subscriptions include a **14-day refund window** ([www.honeadevwrx.com/refunds](https://www.honeadevwrx.com/refunds)).
 

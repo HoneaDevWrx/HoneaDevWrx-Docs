@@ -4,75 +4,52 @@ Official product user guides, CLI and IDE integration references, troubleshootin
 
 ## Products & Portal Structure
 
-- **Root Hub** ([`index.html`](index.html)) — Documentation overview organized by category with quick-reference support &amp; legal index, [www.honeadevwrx.com/downloads](https://www.honeadevwrx.com/downloads), and [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing).
-- **Master Product Index** ([`products.html`](products.html)) — Categorized catalog of all HoneaDevWrx product documentation (`Business Applications`, `Software Development Tools`, `Agentic AI Tools`), targeted by the top-bar **Products** navigation menu.
+- **Root Hub** ([`index.html`](index.html)) — Documentation overview organized by solution with quick-reference support &amp; legal index, [www.honeadevwrx.com/downloads](https://www.honeadevwrx.com/downloads), and [www.honeadevwrx.com/pricing](https://www.honeadevwrx.com/pricing).
+- **Master Product Index** ([`products.html`](products.html)) — Categorized catalog of all HoneaDevWrx product documentation (`AI Development & Private Local AI`, `Developer Tools`, `Business Apps`), targeted by the top-bar **Solutions** navigation menu.
+- **Plain-Language Glossary** ([`glossary.html`](glossary.html)) — Friendly definitions of installers, local AI models, offline privacy, workspaces, and licensing terms.
 - **Global Privacy Policy** ([`privacy-policy.html`](privacy-policy.html)) — Data handling overview covering LedgerStudio, CMakeVis, PkgMan, PackWrx (MIT), VibeGalaxy, Neural Studio, Paddle Billing, and the HoneaDevWrx License API.
 
-### Business Applications ([www.honeadevwrx.com/products/business](https://www.honeadevwrx.com/products/business))
-- **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&L reporting application for Android and Windows 10/11 (Storefront-only via Microsoft Store and Google Play):
-  - User Guide & Reference: [`ledgerstudio/index.html`](ledgerstudio/index.html) ([Markdown](ledgerstudio/USER_GUIDE.md))
-  - Privacy Policy: [`ledgerstudio/privacy-policy.html`](ledgerstudio/privacy-policy.html) ([Markdown](ledgerstudio/PRIVACY_POLICY.md))
-  - Support & FAQ: [`ledgerstudio/support.html`](ledgerstudio/support.html)
-  - Terms of Use: [`ledgerstudio/terms.html`](ledgerstudio/terms.html)
+### AI Development & Private Local AI ([www.honeadevwrx.com/products/agentic-ai](https://www.honeadevwrx.com/products/agentic-ai))
+- **VibeGalaxy (GUI & CLI)** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Virtual AI studio with 4 Workspace Profiles (*Software Development*, *Office & Documents*, *Research & Operations*, *General Workspace*), `.docx` review excerpts, and standalone Interactive CLI (`vibeglxy` / `vibegalaxy`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
+  - User Guide: [`vibegalaxy/index.html`](vibegalaxy/index.html) ([Markdown](vibegalaxy/USER_GUIDE.md))
+  - Interactive CLI Guide: [`vibegalaxy/cli.html`](vibegalaxy/cli.html)
+  - Changelog: [`vibegalaxy/changelog.html`](vibegalaxy/changelog.html)
+  - Support: [`vibegalaxy/support.html`](vibegalaxy/support.html)
+  - Privacy & Terms: [`vibegalaxy/privacy-policy.html`](vibegalaxy/privacy-policy.html) · [`vibegalaxy/terms.html`](vibegalaxy/terms.html)
+- **Neural Studio (Standard Mode + Advanced Lab, Neural Chat & CLI)** ([`neuralstudio/index.html`](neuralstudio/index.html)) — Private local AI studio with No-GPU low-RAM support, dynamic SSD streaming, one-click helpers, standalone **Neural Chat**, specialist **Advanced Lab**, and `neural` / `nstudio` CLI ([Downloads](https://www.honeadevwrx.com/downloads#neuralstudio)):
+  - User Guide: [`neuralstudio/index.html`](neuralstudio/index.html) ([Markdown](neuralstudio/USER_GUIDE.md))
+  - Interactive CLI Guide: [`neuralstudio/cli.html`](neuralstudio/cli.html)
+  - Changelog: [`neuralstudio/changelog.html`](neuralstudio/changelog.html)
+  - Support: [`neuralstudio/support.html`](neuralstudio/support.html)
+  - Privacy & Terms: [`neuralstudio/privacy-policy.html`](neuralstudio/privacy-policy.html) · [`neuralstudio/terms.html`](neuralstudio/terms.html)
 
-### Software Development Tools ([www.honeadevwrx.com/products/dev-tools](https://www.honeadevwrx.com/products/dev-tools))
-- **CMakeVis** ([`cmakevis/index.html`](cmakevis/index.html)) — Visual CMake build-system designer and VS Code companion extension for Windows 10/11 and Linux ([Downloads](https://www.honeadevwrx.com/downloads#cmakevis)):
-  - User Guide & Reference: [`cmakevis/index.html`](cmakevis/index.html) ([Markdown](cmakevis/USER_GUIDE.md))
-  - VS Code Companion Extension Guide: [`cmakevis/vscode-extension.html`](cmakevis/vscode-extension.html) ([Markdown](cmakevis/VSCODE_EXTENSION.md))
-  - Support & CLI Reference: [`cmakevis/support.html`](cmakevis/support.html)
-  - Privacy Policy: [`cmakevis/privacy-policy.html`](cmakevis/privacy-policy.html)
-  - Terms of Use: [`cmakevis/terms.html`](cmakevis/terms.html)
-- **PkgMan** ([`pkgman/index.html`](pkgman/index.html)) — 100% Free Universal Package Manager for Windows 10/11 (Microsoft Store package, Online/Offline `.exe`) and Linux (Online/Offline `.run`) (`vcpkg`, `Conan`, `pip`, `NuGet`, `winget`, `apt`, `yum`) ([Downloads](https://www.honeadevwrx.com/downloads#pkgman)):
-  - User Guide & Reference: [`pkgman/index.html`](pkgman/index.html) ([Markdown](pkgman/USER_GUIDE.md))
-  - Support & CLI Reference: [`pkgman/support.html`](pkgman/support.html)
-  - Privacy Policy: [`pkgman/privacy-policy.html`](pkgman/privacy-policy.html)
-  - Terms of Use: [`pkgman/terms.html`](pkgman/terms.html)
-- **PackWrx** ([`packwrx/index.html`](packwrx/index.html)) — Free & Open Source (**MIT License**) cross-platform installer framework (`HoneaDevWrx/PackWrx`) building Online & Offline Windows (`.exe`) and Linux (`.run`) installers with UAC/global scope and automatic integrity-verified updates ([Downloads](https://www.honeadevwrx.com/downloads#packwrx)):
-  - User Guide & Reference: [`packwrx/index.html`](packwrx/index.html) ([Markdown](packwrx/USER_GUIDE.md))
-  - Support & CLI Reference: [`packwrx/support.html`](packwrx/support.html)
-  - Privacy Policy: [`packwrx/privacy-policy.html`](packwrx/privacy-policy.html)
-  - MIT License & Terms: [`packwrx/terms.html`](packwrx/terms.html)
+### Developer Tools ([www.honeadevwrx.com/products/dev-tools](https://www.honeadevwrx.com/products/dev-tools))
+- **CMakeVis** ([`cmakevis/index.html`](cmakevis/index.html)) — Visual CMake build-system designer and VS Code companion extension ([Downloads](https://www.honeadevwrx.com/downloads#cmakevis)):
+  - User Guide: [`cmakevis/index.html`](cmakevis/index.html) ([Markdown](cmakevis/USER_GUIDE.md)) · VS Code Guide: [`cmakevis/vscode-extension.html`](cmakevis/vscode-extension.html) ([Markdown](cmakevis/VSCODE_EXTENSION.md))
+  - Changelog: [`cmakevis/changelog.html`](cmakevis/changelog.html) · Support: [`cmakevis/support.html`](cmakevis/support.html)
+  - Privacy & Terms: [`cmakevis/privacy-policy.html`](cmakevis/privacy-policy.html) · [`cmakevis/terms.html`](cmakevis/terms.html)
+- **PkgMan** ([`pkgman/index.html`](pkgman/index.html)) — Free Universal Package Manager for Windows and Linux ([Downloads](https://www.honeadevwrx.com/downloads#pkgman)):
+  - User Guide: [`pkgman/index.html`](pkgman/index.html) ([Markdown](pkgman/USER_GUIDE.md))
+  - Changelog: [`pkgman/changelog.html`](pkgman/changelog.html) · Support: [`pkgman/support.html`](pkgman/support.html)
+  - Privacy & Terms: [`pkgman/privacy-policy.html`](pkgman/privacy-policy.html) · [`pkgman/terms.html`](pkgman/terms.html)
+- **PackWrx** ([`packwrx/index.html`](packwrx/index.html)) — Free, open-source (**MIT License**) cross-platform installer framework (`HoneaDevWrx/PackWrx`) ([Downloads](https://www.honeadevwrx.com/downloads#packwrx)):
+  - User Guide: [`packwrx/index.html`](packwrx/index.html) ([Markdown](packwrx/USER_GUIDE.md))
+  - Changelog: [`packwrx/changelog.html`](packwrx/changelog.html) · Support: [`packwrx/support.html`](packwrx/support.html)
+  - Privacy & MIT License: [`packwrx/privacy-policy.html`](packwrx/privacy-policy.html) · [`packwrx/terms.html`](packwrx/terms.html)
 
-### Agentic AI Tools ([www.honeadevwrx.com/products/agentic-ai](https://www.honeadevwrx.com/products/agentic-ai))
-- **VibeGalaxy (GUI & CLI)** ([`vibegalaxy/index.html`](vibegalaxy/index.html)) — Virtual AI software development studio for Windows 10/11 (Microsoft Store package, Online & Offline `.exe`) and Linux (Online & Offline `.run`) plus standalone Interactive CLI (`vibeglxy` / `vibegalaxy`) ([Downloads](https://www.honeadevwrx.com/downloads#vibegalaxy)):
-  - Studio GUI User Guide & Reference: [`vibegalaxy/index.html`](vibegalaxy/index.html) ([Markdown](vibegalaxy/USER_GUIDE.md))
-  - Interactive CLI Guide & Command Reference: [`vibegalaxy/cli.html`](vibegalaxy/cli.html)
-  - Support & Troubleshooting: [`vibegalaxy/support.html`](vibegalaxy/support.html)
-  - Privacy Policy: [`vibegalaxy/privacy-policy.html`](vibegalaxy/privacy-policy.html)
-  - Terms of Use: [`vibegalaxy/terms.html`](vibegalaxy/terms.html)
-- **Neural Studio (GUI & CLI)** ([`neuralstudio/index.html`](neuralstudio/index.html)) — Local-first AI model engineering workbench powered by a high-performance local multi-device AI engine with a 5-level interactive visual graph canvas and interactive `neural` / `nstudio` CLI agent (no Python required, zero telemetry, 1 license unlocks both GUI & CLI):
-  - Studio User Guide & Reference: [`neuralstudio/index.html`](neuralstudio/index.html) ([Markdown](neuralstudio/USER_GUIDE.md))
-  - Interactive CLI Guide & Command Reference: [`neuralstudio/cli.html`](neuralstudio/cli.html)
-  - Support & Troubleshooting: [`neuralstudio/support.html`](neuralstudio/support.html)
-  - Privacy Policy: [`neuralstudio/privacy-policy.html`](neuralstudio/privacy-policy.html)
-  - Terms of Use: [`neuralstudio/terms.html`](neuralstudio/terms.html)
+### Business Apps ([www.honeadevwrx.com/products/business](https://www.honeadevwrx.com/products/business))
+- **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&amp;L reporting app for Windows 10/11 (Microsoft Store) and Android (Google Play — Coming Soon):
+  - User Guide: [`ledgerstudio/index.html`](ledgerstudio/index.html) ([Markdown](ledgerstudio/USER_GUIDE.md))
+  - Changelog: [`ledgerstudio/changelog.html`](ledgerstudio/changelog.html) · Support: [`ledgerstudio/support.html`](ledgerstudio/support.html)
+  - Privacy & Terms: [`ledgerstudio/privacy-policy.html`](ledgerstudio/privacy-policy.html) ([Markdown](ledgerstudio/PRIVACY_POLICY.md)) · [`ledgerstudio/terms.html`](ledgerstudio/terms.html)
 
-## Repository Layout
+## Verification & Asset Sync
 
-- `index.html` — Documentation portal overview
-- `products.html` — Categorized master product documentation index (`Business Applications`, `Software Development Tools`, `Agentic AI Tools`)
-- `privacy-policy.html` — Global privacy policy
-- `assets/css/styles.css` — Shared dark-theme documentation stylesheet
-- `assets/images/` — Brand mark, product icons (`vibegalaxy-icon.svg`, `neuralstudio-icon.svg`, `cmakevis-icon.svg`, `pkgman-icon.svg`, `packwrx-icon.svg`, `ledgerstudio-icon.png`), and screenshots (`packwrx-*.png`, `vibegalaxy-cli-*.png`, studio & app UI captures)
-- `vibegalaxy/`, `neuralstudio/`, `cmakevis/`, `pkgman/`, `packwrx/`, `ledgerstudio/` — Product guides, support pages, privacy policies, and terms of use / MIT license
-
-## Getting Started: Preview, Build & Publish
-
-This portal is pure static HTML5 and CSS served verbatim by GitHub Pages (`.nojekyll`, `CNAME` → `docs.honeadevwrx.com`) — no bundler or build step is required.
-
-### How to Run & Preview Locally
-```powershell
-# Option A: Python built-in HTTP server
-python -m http.server 8080
-
-# Option B: Node.js static server (PowerShell 5.1: use npx.cmd)
-npx.cmd serve -l 8080 .
+```bash
+node scripts/sync_and_verify.mjs --sync-site
 ```
-Open `http://localhost:8080` in a browser to verify pages, CSS, and relative asset paths.
 
-### Exporting & Verifying Package for Publishing
-- GitHub Pages publishes directly from the repository root on pushes to `main` (preserving `.nojekyll` and `CNAME`).
-- Before committing, check that all referenced image files under `assets/images/` exist and relative links between product guides resolve cleanly.
+This zero-dependency script syncs `assets/images/*` into `../honeadevwrx-site/public/images/*` and verifies all local HTML links, anchors, glossary links, SHA-256 asset parity, and orphan checks.
 
 ## Contact
 

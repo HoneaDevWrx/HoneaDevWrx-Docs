@@ -109,7 +109,9 @@ for (const file of htmlFiles) {
     const anchorPart = hashIdx >= 0 ? raw.slice(hashIdx + 1) : "";
 
     const cleanPath = decodeURIComponent(pathPart.split("?")[0]);
-    const targetFile = cleanPath ? path.resolve(dir, cleanPath) : file;
+    const targetFile = cleanPath
+      ? (cleanPath.startsWith("/") ? path.join(rootDir, cleanPath.slice(1)) : path.resolve(dir, cleanPath))
+      : file;
     checkedRefs++;
 
     if (!fs.existsSync(targetFile)) {

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Command reference for the Neural CLI (neural / nstudio) and ACP integration with VibeGalaxy." />
   <title>Neural CLI Guide (neural / nstudio) — HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
@@ -42,7 +43,7 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Agentic AI Tools &bull; Neural CLI</span>
+        <span class="badge">AI Development &amp; Private Local AI &bull; Neural CLI</span>
         <h1>Neural CLI Guide (<code>neural</code> / <code>nstudio</code>)</h1>
         <p>
           Scriptable subcommands and an interactive terminal TUI sharing the exact same local inference engine, Model Hub, local RAG document search index, and <strong>one shared license</strong> with Neural Studio Desktop &mdash; no Python installation required.
@@ -184,10 +185,10 @@ neural</code></pre>
     <section class="section-card" id="vibegalaxy">
       <h2>Connecting &amp; Using with VibeGalaxy (ACP v2 / v1 &amp; Local API)</h2>
       <p>
-        Use <code>neural acp --agent</code> to plug local Neural Studio models directly into <a href="../vibegalaxy/index.html"><strong>VibeGalaxy</strong></a> via <code>VibeGalaxy.Acp.AcpStdioClient</code>. All JSON-RPC 2.0 traffic is newline-delimited on <code>stdin</code>/<code>stdout</code> (UTF-8 BOM tolerant; JSON-RPC <code>-32700</code> Parse Error on invalid JSON); diagnostics write strictly to <code>stderr</code>. Negotiates <strong>ACP v2</strong> by default with automatic <strong>ACP v1</strong> fallback per connection.
+        Use <code>neural acp --agent</code> to plug local Neural Studio models directly into <a href="../vibegalaxy/index.html"><strong>VibeGalaxy</strong></a> via the built-in ACP stdio bridge. All JSON-RPC 2.0 traffic is newline-delimited on <code>stdin</code>/<code>stdout</code> (UTF-8 BOM tolerant; JSON-RPC <code>-32700</code> Parse Error on invalid JSON); diagnostics write strictly to <code>stderr</code>. Negotiates <strong>ACP v2</strong> by default with automatic <strong>ACP v1</strong> fallback per connection.
       </p>
       <div class="callout">
-        <strong>Automatic Discovery &amp; Team MCP:</strong> VibeGalaxy automatically detects <code>neural</code> from <code>NEURAL_CLI_PATH</code>, <code>PATH</code>, or standard PackWrx install paths when you click <strong>Rescan System</strong> &mdash; no provider sign-in required. Team collaboration in VibeGalaxy relies on Team MCP (<code>vibegalaxy_team</code>), which requires <strong>Neural Studio Pro+</strong> with Air-Gap OFF (set <code>"defaultAirgap": false</code> in Neural Studio&rsquo;s <code>install-profile.json</code> and restart the ACP process; organization policy takes precedence).
+        <strong>Automatic Discovery &amp; Team MCP:</strong> VibeGalaxy automatically detects <code>neural</code> from <code>NEURAL_CLI_PATH</code>, <code>PATH</code>, or standard PackWrx install paths when you click <strong>Rescan System</strong> &mdash; no provider sign-in required. Team collaboration in VibeGalaxy relies on Team MCP (<code>vibegalaxy_team</code>), which requires <strong>Neural Studio Pro+</strong> with Air-Gap OFF (set <code>"defaultAirgap": false</code> in <code>&lt;install-dir&gt;/install-profile.json</code>, e.g. <code>%LOCALAPPDATA%\Programs\NeuralStudio\install-profile.json</code>, and restart the ACP process; organization policy takes precedence).
       </div>
       <h3>ACP v2 / v1 Methods &amp; Models</h3>
       <table class="meta-table">
@@ -215,7 +216,7 @@ neural</code></pre>
   <footer class="footer">
     <div class="footer-inner">
       <span>&copy; 2026 HoneaDevWrx. All rights reserved.</span>
-      <span><a href="index.html">Neural Studio Guide</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
+      <span><a href="https://www.honeadevwrx.com">HoneaDevWrx.com</a> &middot; <a href="../index.html">Docs Hub</a> &middot; <a href="index.html">Neural Studio Guide</a> &middot; <a href="changelog.html">Changelog</a> &middot; <a href="../glossary.html">Glossary</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></span>
     </div>
   </footer>
 </body>

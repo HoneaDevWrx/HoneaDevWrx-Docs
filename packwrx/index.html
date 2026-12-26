@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PackWrx guide to building cross-platform Windows (.exe) and Linux (.run) online/offline installers with JSON manifests." />
   <title>PackWrx — User Guide &amp; Installer Framework Docs | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
@@ -39,7 +40,7 @@
   <section class="hero">
     <div class="hero-inner split">
       <div>
-        <span class="badge">Software Development Tools &bull; PackWrx (MIT Open Source)</span>
+        <span class="badge">Developer Tools &bull; PackWrx (MIT Open Source)</span>
         <h1>PackWrx User Guide &amp; Reference</h1>
         <p>
           <strong>PackWrx</strong> is a modern cross-platform Online &amp; Offline installer builder released under the permissive <strong>MIT License</strong>. Package payloads, SVG/ICO branding, custom JSON wizard pages, multi-component selection, dependency probes, UAC/global scope configuration, remote repository transports (HTTPS, Azure Blob, AWS S3, FTP/FTPS, SFTP), automatic integrity-verified updates, and Python hooks into single-file Windows (<code>.exe</code>) and Linux (<code>.run</code>) installers &mdash; powering HoneaDevWrx desktop tools and your own software.
@@ -66,7 +67,7 @@
         Shipping desktop software across Windows and Linux usually means maintaining two completely different installer stacks. <strong>PackWrx</strong> replaces that with one clean JSON file that builds modern Online &amp; Offline installers (<code>.exe</code> / <code>.run</code>) with SSH terminal support, component pickers, Python hooks, and integrity-verified updates &mdash; 100% free and MIT-licensed.
       </p>
       <ul>
-        <li><strong>Prerequisites:</strong> Windows 10/11 (x64) or Linux (x64); Python 3.11+ only when building from source or CI.</li>
+        <li><strong>Prerequisites:</strong> Windows 10/11 (x64) or Linux (x64), and <strong>Python 3.11+</strong> installed on your machine (required on first run to initialize PackWrx&rsquo;s isolated local <code>.venv</code> environment).</li>
         <li><strong>5-Minute Quick Start:</strong> Install PackWrx &rarr; run <code>packwrx init ./my-app</code> &rarr; edit <code>packwrx.json</code> &rarr; run <code>packwrx validate</code> &rarr; run <code>packwrx preview</code> to inspect the wizard &rarr; run <code>packwrx build</code>.</li>
       </ul>
       <p class="plain-tip"><strong>Online vs. Offline installer?</strong> See our <a href="../glossary.html#installer">Plain-Language Glossary</a> or <a href="changelog.html">Changelog</a>.</p>

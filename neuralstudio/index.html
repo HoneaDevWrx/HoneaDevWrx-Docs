@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Neural Studio guide covering Standard Mode, Advanced Lab, No-GPU streaming, model management, and private local AI." />
   <title>Neural Studio — Plain-Language Guide &amp; Reference | HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
@@ -46,10 +47,10 @@
           Run private open-source AI models right on your own computer &mdash; no Python setup, Air-Gap offline safety ON by default, and we never collect your code, prompts, or project files. Start in calm, plain-English <strong>Standard Mode</strong> for everyday tasks, or flip the one-click <strong>Advanced Lab</strong> toggle inside the same app whenever you want specialist layer charts and tuning controls.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#first-success">First Success Guide</a>
-          <a class="btn btn-outline" href="#why-neuralstudio">Why Neural Studio?</a>
+          <a class="btn btn-primary" href="https://www.honeadevwrx.com/downloads#neuralstudio">Download Free Basic</a>
+          <a class="btn btn-outline" href="#first-success">First Success Guide</a>
           <a class="btn btn-outline" href="#hardware-licenses">Hardware &amp; Licenses</a>
-          <a class="btn btn-outline" href="#airgap-usb">Offline USB Guide</a>
+          <a class="btn btn-outline" href="https://www.honeadevwrx.com/pricing?category=agentic-ai">Pricing &amp; Plans</a>
           <a class="btn btn-outline" href="cli.html">CLI Guide</a>
           <a class="btn btn-outline" href="changelog.html">Changelog</a>
           <a class="btn btn-outline" href="support.html">Support</a>
@@ -349,8 +350,9 @@
 
       <h3 id="cpu-streaming-benchmarks">No-GPU (CPU-Only) &amp; Dynamic Layer/Expert Streaming Benchmarks</h3>
       <p>
-        Measured with <strong>GPU forced OFF</strong> (<code>force_cpu_only = true</code>, <code>0 MB</code> VRAM, <code>12</code> CPU threads, AVX2, <code>Q8_0</code> KV cache, <code>n_predict = 32</code>) by Neural Studio&rsquo;s C++20 <code>neural_engine_tests &quot;[cpu-streaming-bench]&quot;</code> harness on <strong>AMD EPYC 7443P (24-Core / 48-Thread), 64 GB RAM, NVMe SSD</strong> (thin-and-light laptops have fewer cores and lower memory bandwidth, so expect proportionally lower speeds; read throughput includes OS page-cache warmth on a 64 GB host):
+        Measured with <strong>GPU forced OFF</strong> (no graphics card, 12 CPU threads, standard memory caching, 32-token replies) using Neural Studio&rsquo;s native C++20 benchmark suite on <strong>AMD EPYC 7443P (24-Core / 48-Thread), 64 GB RAM, NVMe SSD</strong> (thin-and-light laptops have fewer cores and lower memory bandwidth, so expect proportionally lower speeds; read throughput includes OS page-cache warmth on a 64 GB host):
       </p>
+      <div class="table-wrap">
       <table class="meta-table">
         <thead><tr><th>Model</th><th>File Size</th><th>Mode</th><th>Load Time</th><th>Prefill</th><th>CPU Decode</th><th>RSS Load / Gen</th><th>Warm KV Reuse</th></tr></thead>
         <tbody>
@@ -360,14 +362,17 @@
           <tr><th><code>Qwen2.5-Coder-7B-Q4_K_M</code></th><td>4,460.4 MB</td><td>CPU-Only + Low-RAM</td><td>3,051 ms</td><td>40.6 tok/s</td><td><strong>9.4 tok/s</strong></td><td><strong>468.5</strong> / 4,661.1 MB</td><td>43 toks (1,056 ms vs 4,589 ms)</td></tr>
         </tbody>
       </table>
+      </div>
+      <div class="table-wrap">
       <table class="meta-table">
-        <thead><tr><th><code>StreamingWeightCache</code> Check</th><th>Library / Resident Core</th><th>Cache Cap</th><th>Peak Cache</th><th>Cold Read</th><th>Warm Hit Rate (80/20)</th><th>Evictions (Cold / Warm)</th><th>Quantized GEMV</th></tr></thead>
+        <thead><tr><th>Dynamic Streaming Check</th><th>Library / Resident Core</th><th>Cache Cap</th><th>Peak Cache</th><th>Cold Read</th><th>Warm Hit Rate (80/20)</th><th>Evictions (Cold / Warm)</th><th>Quantized Check</th></tr></thead>
         <tbody>
           <tr><th><code>Qwen2.5-Coder-7B</code> (84 dense FFN)</th><td>3,293.1 / 1,167.3 MB</td><td>512 MB</td><td><strong>503.8 MB</strong></td><td>3.01 GB/s</td><td><strong>85.1%</strong> (3.13 GB/s)</td><td>72 / 25</td><td>Verified (8/8)</td></tr>
           <tr><th><code>OLMoE-1B-7B</code> (256 of 3,072 slices = 354 MB)</th><td>3,720.0 / <strong>296.6 MB</strong> (7.4%)</td><td>512 MB</td><td>354.0 MB</td><td>3.12 GB/s</td><td>100.0%*</td><td>0* / 0*</td><td>Verified (8/8)</td></tr>
           <tr><th><code>OLMoE-1B-7B</code> (256 of 3,072 slices = 354 MB)</th><td>3,720.0 / <strong>296.6 MB</strong> (7.4%)</td><td>1,024 MB</td><td>354.0 MB</td><td>3.28 GB/s</td><td>100.0%*</td><td>0* / 0*</td><td>Verified (8/8)</td></tr>
         </tbody>
       </table>
+      </div>
       <p class="plain-tip">
         <strong>*Note &amp; Streaming Physics:</strong> In the <code>OLMoE-1B-7B</code> microbenchmark, the 256-slice sample (354 MB) fit inside both 512 MB and 1,024 MB caps (zero evictions). Dynamic SSD streaming excels on <strong>Sparse MoE</strong> models where only a small subset of experts activates per token (keeping resident memory low &mdash; just 296.6 MB for OLMoE &mdash; and running <strong>4.1&times; faster</strong> than dense 7B on CPU-only). Dense models must read ~100% of weights per token, so streaming dense models larger than RAM quickly becomes SSD-bandwidth-bound.
       </p>
@@ -402,17 +407,19 @@
       <p>
         Click the <strong>Plan: ...</strong> badge in the top-right bar to view your entitlement, paste an <code>NST-...</code> license key (or offline license file), manage seats, or upgrade. One license unlocks both Desktop and CLI.
       </p>
+      <div class="table-wrap">
       <table class="meta-table">
-        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Commercial Rights &amp; Org Policy</th><th>Key Capabilities</th></tr></thead>
+        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Commercial Rights &amp; Support</th><th>Key Capabilities</th></tr></thead>
         <tbody>
-          <tr><th>Basic</th><td>Free</td><td>Free</td><td>Personal only</td><td>Model Hub, zero-copy Ollama/LM Studio import, Starter Setup, single-model inference, KV Prefix Cache, 1-click GPU-fit compression (<code>Q4_K_M</code>/<code>Q3_K_M</code>), up to 5 single-file chat attachments, single-model local OpenAI API (<code>127.0.0.1:11435</code>), CLI agent, 14 tools, <code>verify</code>, read-only L1&ndash;L3, ACP bridge</td></tr>
-          <tr><th>Commercial Basic</th><td>$5.99 / seat</td><td>$59 / seat</td><td>Yes (<code>org-policy.json</code>)</td><td>All Basic capabilities + commercial rights, transferable seats &amp; B2B invoicing</td></tr>
-          <tr><th>Pro</th><td>$5.99</td><td>$59</td><td>Personal only</td><td>+ Cloud/CLI bridges, Hybrid Router, Visual Model Teams, Parallel DAG, GPU+CPU, L0 drag/wire, advanced compression/imatrix/BI/Safetensors, unlimited multi-folder local RAG, <code>/mcp</code> &amp; <code>neural-dag-parallel</code>, custom tool plugins</td></tr>
-          <tr><th>Commercial Pro</th><td>$11.99 / seat</td><td>$119 / seat</td><td>Yes (Priority Support)</td><td>All Pro capabilities + commercial rights, Priority Support, transferable seats &amp; <code>org-policy.json</code></td></tr>
-          <tr><th>Ultimate</th><td>$12.99</td><td>$129</td><td>Personal only (Priority Support)</td><td>+ LoRA/Healing LoRA training &amp; baking, custom trainer plugins, Probing, Circuit Lab, MoE carving, Merging, L4 Lineage</td></tr>
-          <tr><th>Commercial Ultimate</th><td>$24.99 / seat</td><td>$249 / seat</td><td>Yes (Priority Support)</td><td>Complete Ultimate suite + commercial rights, Priority Support, transferable seats &amp; <code>org-policy.json</code></td></tr>
+          <tr><th>Basic</th><td>Free</td><td>Free</td><td>Personal / micro-indie only (&lt;5 devs &amp; &lt;$1M ARR); self-service docs</td><td>Model Hub, zero-copy Ollama/LM Studio import, Starter Setup, single-model inference, KV Prefix Cache, 1-click GPU-fit compression (<code>Q4_K_M</code>/<code>Q3_K_M</code>), up to 5 single-file chat attachments, single-model local OpenAI API (<code>127.0.0.1:11435</code>), Neural Chat, CLI agent, 14 tools, <code>verify</code>, read-only L1&ndash;L3, standalone ACP bridge</td></tr>
+          <tr><th>Commercial Basic</th><td>$5.99 / seat</td><td>$59 / seat</td><td>Yes (<code>org-policy.json</code>) &middot; Standard Email (3&ndash;5 business days)</td><td>All Basic capabilities + commercial rights, transferable seats &amp; B2B invoicing</td></tr>
+          <tr><th>Pro</th><td>$5.99</td><td>$59</td><td>Personal / micro-indie only &middot; Standard Email (3&ndash;5 business days)</td><td>+ Cloud/CLI bridges, Hybrid Router, Visual Model Teams, Parallel DAG, GPU+CPU, L0 drag/wire, advanced compression/imatrix/BI/Safetensors, unlimited multi-folder local RAG, <code>/mcp</code> &amp; <code>neural-dag-parallel</code>, custom tool plugins, VibeGalaxy Team MCP (Air-Gap OFF)</td></tr>
+          <tr><th>Commercial Pro</th><td>$11.99 / seat</td><td>$119 / seat</td><td>Yes &middot; <strong>Priority Support (1&ndash;2 business days)</strong></td><td>All Pro capabilities + commercial rights, transferable seats &amp; <code>org-policy.json</code></td></tr>
+          <tr><th>Ultimate</th><td>$12.99</td><td>$129</td><td>Personal / micro-indie only &middot; <strong>Priority Support (1&ndash;2 business days)</strong></td><td>+ LoRA/Healing LoRA training &amp; baking, custom trainer plugins, Probing, Circuit Lab, MoE carving, Merging, L4 Lineage</td></tr>
+          <tr><th>Commercial Ultimate</th><td>$24.99 / seat</td><td>$249 / seat</td><td>Yes &middot; <strong>Business Priority (next business day / &le;1 business day)</strong></td><td>Complete Ultimate suite + commercial rights, transferable seats &amp; <code>org-policy.json</code></td></tr>
         </tbody>
       </table>
+      </div>
       <p>
         Personal plans cover individuals and micro-indie builders with <strong>fewer than 5 employees/developers AND under $1M ARR</strong> (up to <strong>3 personal machines</strong> on paid personal plans). Commercial plans support <strong>1&ndash;200 seats</strong> with <strong>3 activations per seat</strong>. Licenses support up to a <strong>30-day offline grace window</strong> before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid subscriptions include a <strong>14-day refund window</strong> (<a href="https://www.honeadevwrx.com/refunds">honeadevwrx.com/refunds</a>).
       </p>
@@ -429,7 +436,7 @@
             <th>ACP v2 / v1 Coding Agent</th>
             <td>Basic (standalone ACP) / Pro+ (VibeGalaxy Team MCP)</td>
             <td><code>neural acp --agent</code> (<code>protocolVersion: 2</code> with v1 fallback, <code>auth/status: not_required</code>)</td>
-            <td>Newline-delimited JSON-RPC 2.0 on stdio (diagnostics on <code>stderr</code>, UTF-8 BOM tolerant). Runs local-only (<code>allowCloud: false</code>); never decrypts or forwards <code>SecretVault</code> keys. VibeGalaxy team collaboration requires Pro+ with Air-Gap OFF (<code>"defaultAirgap": false</code> in <code>install-profile.json</code>) for <code>vibegalaxy_team</code> MCP.</td>
+            <td>Newline-delimited JSON-RPC 2.0 on stdio (diagnostics on <code>stderr</code>, UTF-8 BOM tolerant). Runs local-only (<code>allowCloud: false</code>); never decrypts or forwards <code>SecretVault</code> keys. VibeGalaxy team collaboration requires Pro+ with Air-Gap OFF (<code>"defaultAirgap": false</code> in <code>&lt;install-dir&gt;/install-profile.json</code>, e.g. <code>%LOCALAPPDATA%\Programs\NeuralStudio\install-profile.json</code>) for <code>vibegalaxy_team</code> MCP.</td>
           </tr>
           <tr>
             <th>Loopback HTTP &amp; MCP Server</th>
@@ -460,6 +467,9 @@
       </ul>
       <div class="link-strip">
         <a class="primary-link" href="https://www.honeadevwrx.com/downloads#neuralstudio">Download Free Basic</a>
+        <a href="https://www.honeadevwrx.com/products/neuralstudio">Product Page</a>
+        <a href="https://www.honeadevwrx.com/pricing?category=agentic-ai">Compare Plans &amp; Pricing</a>
+        <a href="https://www.honeadevwrx.com/manage/">Manage License</a>
         <a href="support.html">Support &amp; Troubleshooting</a>
         <a href="changelog.html">Changelog</a>
         <a href="../glossary.html">Plain-Language Glossary</a>

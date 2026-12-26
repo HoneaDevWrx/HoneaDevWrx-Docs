@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Release notes and changelog for the MIT-licensed PackWrx installer framework." />
   <title>PackWrx Release Notes &amp; Changelog — HoneaDevWrx</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/honeadevwrx-mark.svg" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
@@ -41,8 +42,20 @@
       <span class="badge">Developer Tools &bull; PackWrx Release Notes (MIT)</span>
       <h1>PackWrx Release Notes &amp; Changelog</h1>
       <p>
-        Release highlights for <strong>PackWrx</strong>, the MIT-licensed cross-platform installer builder. Source and issue tracker live on <a href="https://github.com/HoneaDevWrx/PackWrx">GitHub</a>; installers are hosted at <a href="https://www.honeadevwrx.com/downloads#packwrx">honeadevwrx.com/downloads</a>.
+        Release highlights for <strong>PackWrx</strong>, the MIT-licensed cross-platform installer builder. Source and issue tracker live on <a href="https://github.com/HoneaDevWrx/PackWrx">GitHub</a>; installers are hosted at <a href="https://www.honeadevwrx.com/downloads#packwrx">honeadevwrx.com/downloads</a>. See also <a href="https://www.honeadevwrx.com/releases">all HoneaDevWrx releases</a>.
       </p>
+
+      <article class="changelog-entry">
+        <header>
+          <h2>2026.12.26 &mdash; Maintenance Safety, Version Stamping &amp; Third-Party Notices</h2>
+          <span class="changelog-date">2026-12-26</span>
+        </header>
+        <ul>
+          <li>Protected standalone updaters and headless uninstallers from accidental removal on <code>--help</code>, <code>--version</code>, unknown options, or missing flags; restored Windows console output for status and update commands.</li>
+          <li>Added strict runtime argument validation, process shutdown and Windows <code>PATH</code> refresh broadcasts inside script uninstallers, Linux crontab cleanup, staged release version stamping, and bundled <code>THIRD-PARTY-NOTICES.txt</code>.</li>
+          <li>Clarified Python 3.11+ prerequisite for first-run local <code>.venv</code> initialization.</li>
+        </ul>
+      </article>
 
       <article class="changelog-entry">
         <header>
@@ -68,6 +81,7 @@
 
       <div class="link-strip">
         <a class="primary-link" href="index.html">PackWrx Guide</a>
+        <a href="https://www.honeadevwrx.com/releases">All Releases</a>
         <a href="support.html">Support &amp; Doctor</a>
         <a href="../glossary.html">Plain-Language Glossary</a>
       </div>

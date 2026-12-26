@@ -93,9 +93,9 @@ Rather than exporting every tool or utility in an environment blindly, PkgMan le
 
 ---
 
-## 6. Obsidian Dark/Light Theme, Shortcuts & CLI Flags
+## 6. Modern Dark/Light Theme, Shortcuts & CLI Flags
 
-- **Modern Dark-First Theme:** Launches in Obsidian Dark (with matching dark Windows title bar) and supports one-click toggling to Daylight Light mode; all semantic palettes meet WCAG AA contrast targets.
+- **Modern Dark-First Theme:** Launches in the modern dark workspace (with matching dark Windows title bar) and supports one-click toggling to light mode; all semantic palettes meet WCAG AA contrast targets.
 - **Command-Line Flags:**
   - `--use-fakes` — Opens PkgMan with deterministic demo/in-memory managers so you can explore CMake toolchain exports, Search, Variant Drawers, and 3-mode onboarding without altering host packages.
 

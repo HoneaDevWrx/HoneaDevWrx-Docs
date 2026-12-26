@@ -75,7 +75,9 @@ Unknown component IDs exit with code `2`. Under WSL2, keep models on native Linu
 5. Or browse the curated catalog (e.g., `SmolLM2-360M-Instruct-Q8_0`, `nomic-embed-text-v1.5`, `OLMoE-1B-7B`) or search Hugging Face for any `.gguf` repository.
 6. Check the hardware fit badge (`FullGpu`, `HybridGpuRam`, `CompressRecommended`, `CpuOnly`) and click **Download** (resumable). If a model is slightly too large for your GPU, Basic includes **1-click standard GPU-fit compression (`Q4_K_M` / `Q3_K_M`)**.
 7. Click **Load** on any installed model (choose a preset: `AutoTune`, `MaxSpeed`, `LowVram`, or `Benchmark`).
-8. Return to **Graph Workbench**, type a prompt in the chat pane (attach up to **5 individual documents** free in Basic), and watch live activations stream at 60 FPS with KV Prefix Caching enabled. Basic also includes a **single-model loopback OpenAI-compatible API** on `127.0.0.1:11435` (`/health`, `/v1/models`, `/v1/chat/completions`) for VS Code, Cursor, Continue, or LangChain.
+8. Return to **Chat** (in **Standard Mode**), type a prompt (attach up to **5 individual documents** free in Basic), and start working offline. Toggle **Advanced Lab** anytime to watch live layer activations stream in the visual workbench with KV Prefix Caching enabled. Basic also includes a **single-model loopback OpenAI-compatible API** on `127.0.0.1:11435` (`/health`, `/v1/models`, `/v1/chat/completions`) for VS Code, Cursor, Continue, or LangChain.
+
+> **Quick Links:** [Downloads](https://www.honeadevwrx.com/downloads#neuralstudio) · [Pricing & Plans](https://www.honeadevwrx.com/pricing?category=agentic-ai) · [Manage License](https://www.honeadevwrx.com/manage/)
 
 From the CLI:
 ```bash
@@ -167,7 +169,7 @@ neural license tiers
 neural license features
 neural license activate <license-key-or-file>
 ```
-Personal plans cover individuals and micro-indie builders with **fewer than 5 employees/developers AND under \$1M ARR** (up to **3 personal machines** on paid personal plans). Commercial plans support **1–200 seats** with **3 activations per seat**. **Priority Support** is included on **Commercial Pro**, **Ultimate**, and **Commercial Ultimate** (`Commercial Basic` and `Pro` receive standard support).
+Personal plans cover individuals and micro-indie builders with **fewer than 5 employees/developers AND under \$1M ARR** (up to **3 personal machines** on paid personal plans). Commercial plans support **1–200 seats** with **3 activations per seat**. **Support SLAs:** Basic is self-service docs; **Pro** and **Commercial Basic** receive Standard Email Support (**3–5 business days**); **Ultimate** and **Commercial Pro** receive **Priority Support (1–2 business days)**; **Commercial Ultimate** receives **Business Priority Support (next business day / ≤1 business day)**.
 
 Licenses include a **30-day offline grace window** before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid plans carry a **14-day refund window** ([honeadevwrx.com/refunds](https://www.honeadevwrx.com/refunds)).
 
@@ -188,7 +190,7 @@ Measured on an **RTX 4070 Ti (12 GiB VRAM, `Q8_0` KV cache, Flash Attention ON)*
 
 ### No-GPU (CPU-Only) & Dynamic Layer/Expert Streaming Benchmarks
 
-Measured with **GPU forced OFF** (`force_cpu_only = true`, `0 MB` VRAM, `12` CPU threads, AVX2, `Q8_0` KV cache, `n_predict = 32`) using Neural Studio's C++20 `neural_engine_tests "[cpu-streaming-bench]"` harness on **`AMD EPYC 7443P 24-Core / 48-Thread, 64 GB RAM, NVMe SSD`** (note: standard laptops run fewer cores and lower memory bandwidth, so expect proportionally lower speeds; read speeds below include Windows OS page-cache warmth on a 64 GB host):
+Measured with **GPU forced OFF** (no graphics card, `12` CPU threads, AVX2, `Q8_0` KV cache, `32`-token replies) using Neural Studio's native C++20 benchmark suite on **`AMD EPYC 7443P 24-Core / 48-Thread, 64 GB RAM, NVMe SSD`** (note: standard laptops run fewer cores and lower memory bandwidth, so expect proportionally lower speeds; read speeds below include Windows OS page-cache warmth on a 64 GB host):
 
 | Model | File Size | Mode | Load Time | CPU Prefill | CPU Decode | RSS After Load | RSS After Gen | Warm KV Reuse |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -237,7 +239,7 @@ Measured with **GPU forced OFF** (`force_cpu_only = true`, `0 MB` VRAM, `12` CPU
   - **`IQ4_XS` (`7.56 GiB`, `-48.3%`)**: **`42.6 tok/s` (`10.1×`)**, **`+0.003` held-out ΔPPL** (`3.601 → 3.604`).
   - **`IQ3_XS` (`5.94 GiB`, `-59.3%`)**: **`48.2 tok/s` (`11.5×`)**, `+0.132` held-out ΔPPL (`3.733`), fits `8–10 GiB` GPUs.
   - **`IQ2_XXS` (`4.02 GiB`, `-72.5%`)**: **`60.9 tok/s` (`14.5×`)**, `+0.923` held-out ΔPPL (`4.524`), fits `6–8 GiB` GPUs.
-- **Large 40B–80B Models on `12 GiB` VRAM + `64 GiB` RAM:** `Llama-3.3-Nemotron-Super-49B-IQ2_XXS` (`12.72 GiB`, `3.9 tok/s`, `6/6` PASS) and `Llama-3.3-70B-IQ2_XXS` (`17.79 GiB`, `2.7 tok/s`, `6/6` PASS) run cleanly in hybrid mode, while sparse MoE **`Qwen3-Next-80B-A3B-UD-IQ2_XXS`** (`24.41 GiB`, 512 experts / 10 active) hits **`10.4 tok/s` avg (`16.5 tok/s` peak, `5/6` PASS)** with GPU attention + CPU expert RAM offload.
+- **Large 40B–80B Models on `12 GiB` VRAM + `64 GiB` RAM:** `Llama-3.3-Nemotron-Super-49B-IQ2_XXS` (`12.72 GiB`, `3.9 tok/s`) and `Llama-3.3-70B-IQ2_XXS` (`17.79 GiB`, `2.7 tok/s`) run cleanly in hybrid mode, while sparse MoE **`Qwen3-Next-80B-A3B-UD-IQ2_XXS`** (`24.41 GiB`, 512 experts / 10 active) hits **`10.4 tok/s` avg (`16.5 tok/s` peak)** with GPU attention + CPU expert RAM offload.
 - **Laptop & Microsoft Surface Laptop Guidance:** Windows releases currently ship `win-x64` (optional CUDA; no native `win-arm64` build yet). **`8 GiB` laptops:** `1B–3B` `Q4_K_M`. **`16 GiB` x64 / Intel Surface Laptop:** `3B–7B` `Q4_K_M` (stretch `14B` `IQ2_XXS`/`IQ3_XS`). **`32–64 GiB` x64 / Intel Surface Laptop:** `14B` `Q4_K_M`/`IQ4_XS` (and `80B-A3B` `IQ2_XXS` on `64 GiB`). **Snapdragon Surface Laptop 7 (ARM64 Copilot+ PC):** runs `win-x64` under Prism emulation (~2–3× slower, no Adreno GPU yet) — stick to `1B–3B` `Q4_K_M` until native `win-arm64` builds ship.
 
 ---
@@ -250,7 +252,7 @@ Neural Studio integrates with **VibeGalaxy** in three complementary ways — loc
 Launch `neural acp --agent` (standalone ACP on **Basic**; VibeGalaxy Team MCP collaboration on **Pro+** with Air-Gap OFF) as a newline-delimited JSON-RPC 2.0 bridge over `stdin`/`stdout` (UTF-8 BOM tolerant; diagnostics stay strictly on `stderr`). Negotiates **ACP v2** by default with automatic **ACP v1** fallback per connection:
 
 - **Automatic Discovery:** VibeGalaxy automatically detects `neural` from `NEURAL_CLI_PATH`, `PATH`, or standard PackWrx install paths when you click **Rescan System**. No provider sign-in is required (`auth/status` returns `not_required`), and discovery previews installed chat models via read-only `session/options` without loading weights.
-- **Supported Methods:** `initialize`, `auth/status`, `session/options`, `session/new` (sets workspace `cwd` + `additionalDirectories` and connects `vibegalaxy_team` MCP on **Pro+** with Air-Gap OFF via `"defaultAirgap": false` in `install-profile.json`), `session/set_config_option` / `session/set_model`, `session/list`, `session/resume`, `session/close` (called cleanly by VibeGalaxy on session teardown), `session/delete`, `session/prompt` (supports `text`, `resource`, and `resource_link` blocks, project instructions, streaming `state_update` / `usage_update`, and real `oldText`/`newText` diff previews), and `session/cancel`.
+- **Supported Methods:** `initialize`, `auth/status`, `session/options`, `session/new` (sets workspace `cwd` + `additionalDirectories` and connects `vibegalaxy_team` MCP on **Pro+** with Air-Gap OFF via `"defaultAirgap": false` in `<install-dir>/install-profile.json`, e.g., `%LOCALAPPDATA%\Programs\NeuralStudio\install-profile.json`), `session/set_config_option` / `session/set_model`, `session/list`, `session/resume`, `session/close` (called cleanly by VibeGalaxy on session teardown), `session/delete`, `session/prompt` (supports `text`, `resource`, and `resource_link` blocks, project instructions, streaming `state_update` / `usage_update`, and real `oldText`/`newText` diff previews), and `session/cancel`.
 - **Local-Only Security Guarantee:** `session/prompt` always runs with `allowCloud: false` — it never decrypts or forwards `SecretVault` BYOK cloud keys over ACP.
 
 Quick smoke test (PowerShell / Bash):
