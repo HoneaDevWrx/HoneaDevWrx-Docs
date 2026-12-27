@@ -9,8 +9,8 @@ Welcome to **Neural Studio** from **HoneaDevWrx** — your local-first AI workst
 ## 1. Installing Neural Studio (Online & Offline Installers)
 
 Download the Windows `.exe` or Linux `.run` installer from HoneaDevWrx:
-- **Offline Installer:** Bundles all components locally for air-gapped or low-bandwidth workstations (`NeuralStudio-Setup-<version>-win-x64.exe` / `neuralstudio-installer-<version>-linux-x64.run`).
-- **Online Installer:** Smaller bootstrap installer that downloads only the components you select (`NeuralStudio-Online-Setup-<version>-win-x64.exe` / `neuralstudio-online-installer-<version>-linux-x64.run`).
+- **Offline Installer:** Bundles all components locally for air-gapped or low-bandwidth workstations (`NeuralStudio-Setup-<version>-win-x64.exe` / `NeuralStudio-Setup-<version>-linux-x64.run`).
+- **Online Installer:** Smaller bootstrap installer that downloads only the components you select (`NeuralStudio-Online-Setup-<version>-win-x64.exe` / `NeuralStudio-Online-Setup-<version>-linux-x64.run`).
 
 ### Selectable Components
 
@@ -49,15 +49,15 @@ Model weights are **never** bundled in the installer so updates stay lightweight
 
 ### Linux `.run` Install & Uninstall
 ```bash
-chmod +x neuralstudio-installer-<version>-linux-x64.run
+chmod +x NeuralStudio-Setup-<version>-linux-x64.run
 
 # Launch interactive installer
-./neuralstudio-installer-<version>-linux-x64.run
+./NeuralStudio-Setup-<version>-linux-x64.run
 
 # Inspect components or install CLI + Core Engine silently
-./neuralstudio-installer-<version>-linux-x64.run --list-components
-./neuralstudio-installer-<version>-linux-x64.run --headless --no-launch
-./neuralstudio-installer-<version>-linux-x64.run --silent --components core-engine,cli-agent --no-launch
+./NeuralStudio-Setup-<version>-linux-x64.run --list-components
+./NeuralStudio-Setup-<version>-linux-x64.run --headless --no-launch
+./NeuralStudio-Setup-<version>-linux-x64.run --silent --components core-engine,cli-agent --no-launch
 
 # Silent uninstall (preserves downloaded models)
 ./uninstall --silent

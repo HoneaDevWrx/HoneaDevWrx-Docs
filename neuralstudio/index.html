@@ -196,8 +196,8 @@
           </tr>
           <tr>
             <th>Linux (x64)</th>
-            <td><code>neuralstudio-installer-&lt;version&gt;-linux-x64.run</code></td>
-            <td><code>neuralstudio-online-installer-&lt;version&gt;-linux-x64.run</code></td>
+            <td><code>NeuralStudio-Setup-&lt;version&gt;-linux-x64.run</code></td>
+            <td><code>NeuralStudio-Online-Setup-&lt;version&gt;-linux-x64.run</code></td>
           </tr>
         </tbody>
       </table>
@@ -215,12 +215,12 @@
         </tbody>
       </table>
       <h3>Linux Quick Install</h3>
-      <pre><code>chmod +x neuralstudio-installer-&lt;version&gt;-linux-x64.run
-./neuralstudio-installer-&lt;version&gt;-linux-x64.run
+      <pre><code>chmod +x NeuralStudio-Setup-&lt;version&gt;-linux-x64.run
+./NeuralStudio-Setup-&lt;version&gt;-linux-x64.run
 
 # Or inspect / select components from a terminal (Windows &amp; Linux)
-./neuralstudio-installer-&lt;version&gt;-linux-x64.run --list-components
-./neuralstudio-installer-&lt;version&gt;-linux-x64.run --silent --components core-engine,cli-agent --no-launch</code></pre>
+./NeuralStudio-Setup-&lt;version&gt;-linux-x64.run --list-components
+./NeuralStudio-Setup-&lt;version&gt;-linux-x64.run --silent --components core-engine,cli-agent --no-launch</code></pre>
       <div class="callout">
         <strong>Terminal Component Selection:</strong> On both Windows and Linux, list components with <code>--list-components</code>, open the interactive terminal menu with <code>--headless</code> (or <code>--tui</code>), or pass <code>--components core-engine,cli-agent</code> (tokens: <code>all</code>, <code>default</code>, <code>minimal</code>, <code>none</code>) and <code>--skip-components &lt;id&gt;</code> for unattended setups. Unknown component IDs exit with code <code>2</code>. Uninstall with <code>uninstall.exe --silent</code> (Windows) or <code>./uninstall --silent</code> (Linux); downloaded models are preserved unless you remove them manually.
       </div>
@@ -422,7 +422,7 @@
       </table>
       </div>
       <p>
-        Personal plans cover individuals and micro-indie builders with <strong>fewer than 5 employees/developers AND under $1M ARR</strong> (up to <strong>3 personal machines</strong> on paid personal plans). Commercial plans support <strong>1&ndash;200 seats</strong> with <strong>3 activations per seat</strong>. Self-service deactivations are limited to your plan&rsquo;s rolling 30-day device-swap allowance (up to <code>maxActivations</code> swaps per 30 days, once per 30 days per machine) and 3 key rotations per 30 days; bulk machine deactivation during key rotation is available on <strong>Commercial</strong> plans only via <a href="https://www.honeadevwrx.com/manage/">www.honeadevwrx.com/manage/</a>. Licenses support up to a <strong>30-day offline grace window</strong> before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid subscriptions include a <strong>14-day refund window</strong> (<a href="https://www.honeadevwrx.com/refunds">honeadevwrx.com/refunds</a>).
+        Personal plans cover individuals and micro-indie builders with <strong>fewer than 5 employees/developers AND under $1M ARR</strong> (up to <strong>3 personal machines</strong> on paid personal plans). Commercial plans support <strong>1&ndash;200 seats</strong> with <strong>3 activations per seat</strong>. Self-service deactivations are limited to your plan&rsquo;s rolling 30-day device-swap allowance (up to 3 total device swaps per 30 days per license regardless of seat count (contact <a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a> for additional resets), once per 30 days per machine) and 3 key rotations per 30 days; bulk machine deactivation during key rotation is available on <strong>Commercial</strong> plans only via <a href="https://www.honeadevwrx.com/manage/">www.honeadevwrx.com/manage/</a>. Licenses support up to a <strong>30-day offline grace window</strong> before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid subscriptions include a <strong>14-day refund window</strong> (<a href="https://www.honeadevwrx.com/refunds">honeadevwrx.com/refunds</a>).
       </p>
     </section>
     <section class="section-card" id="vibegalaxy">
