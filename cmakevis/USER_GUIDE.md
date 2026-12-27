@@ -24,7 +24,7 @@
 
 ## 1. Projects, Subprojects & Baseline Snapshots
 
-Download the latest Windows Online or Offline Installer (`CMakeVis-Online-Setup-*.exe` / `CMakeVis-Setup-*.exe`) or Linux Online or Offline Installer (`.run`) from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis). Installers support Per-User or Global (UAC / `pkexec`) scope, detect and cleanly replace older versions, and schedule automatic integrity-verified updates (also accessible via **Help -> Check for Updates...**); Microsoft Store package installs remain Store-managed.
+Download the latest Windows Online or Offline Installer (`CMakeVis-Online-Setup-*.exe` / `CMakeVis-Setup-*.exe`) or Linux Online or Offline Installer (`.run`) from [www.honeadevwrx.com/downloads#cmakevis](https://www.honeadevwrx.com/downloads#cmakevis). Installers support Per-User or Global (UAC / `pkexec`) scope, detect and cleanly replace older versions, and schedule automatic integrity-verified updates (also accessible via **Help -> Check for Updates...**); Microsoft Store package installs (Coming Soon) remain Store-managed.
 
 - **Clean Startup Canvas:** Launching CMakeVis opens an empty workspace (`UntitledProject`, CMake `3.24`, `C++20`) with generated in-memory system default presets ready for greenfield authoring or opening an existing repository.
 - **New Project:** Select **Project -> New Project** and designate a root directory; CMakeVis initializes the workspace root without writing unsolicited files to disk.
@@ -143,7 +143,7 @@ For VS Code preset synchronization and CLI arguments (`--open` and `--preset`), 
 | --- | --- | --- |
 | **Basic** | **Free forever** | Read-only visual inspection of dependency graphs, File-API replies, presets, flags, packages, and install layouts; PNG dependency graph export; free VS Code extension. |
 | **Pro** | **$7.99/mo** or **$79/yr** | Full visual authoring, surgical/hierarchical export, Presets & dual `vcpkg`/Conan studio, live configure/build/install pipeline, up to **3 personal machines** (Windows & Linux), and **30-day offline grace**. |
-| **Commercial** | **$12.99/seat/mo** or **$129/seat/yr** | Everything in Pro plus organizational rights, **3 activations per seat**, transferable company seats, B2B invoices, and **Priority Support**. |
+| **Commercial** | **$12.99/seat/mo** or **$129/seat/yr** | Everything in Pro plus organizational rights, **3 activations per seat**, transferable company seats, B2B invoices, and **Business Priority Support**. |
 
 ### Activating Your License Key
 
@@ -153,5 +153,5 @@ For VS Code preset synchronization and CLI arguments (`--open` and `--preset`), 
 
 - **30-Day Offline Grace:** Activated Pro and Commercial licenses work offline for up to **30 days** between automatic background refreshes while online.
 - **Self-Service Portal & Commercial Governance:** Manage subscriptions, B2B VAT/Tax ID PDF invoices, activated machines, and replacement keys at [www.honeadevwrx.com/manage/](https://www.honeadevwrx.com/manage/). All Personal and Commercial accounts require purchase-email verification (6-digit one-time code) to access the portal (license keys and offline license files cannot sign into `/manage/`), and reducing Commercial seat counts automatically trims oldest-seen excess activations.
-- **Automatic Updates (Windows & Linux Direct Installs):** Direct installer builds (Windows `.exe` and Linux `.run`) check periodically for newer releases with automatic integrity-verified updates, and **Help -> Check for Updates...** (or the **About** modal) launches the updater without interrupting active builds. Microsoft Store package installs remain managed by the Microsoft Store.
+- **Automatic Updates (Windows & Linux Direct Installs):** Direct installer builds (Windows `.exe` and Linux `.run`) check periodically for newer releases with automatic integrity-verified updates, and **Help -> Check for Updates...** (or the **About** modal) launches the updater without interrupting active builds. Microsoft Store package installs (Coming Soon) remain managed by the Microsoft Store.
 - **Links:** [Software Development Tools](https://www.honeadevwrx.com/products/dev-tools) | [Downloads](https://www.honeadevwrx.com/downloads#cmakevis) | [Pricing](https://www.honeadevwrx.com/pricing?category=dev-tools)

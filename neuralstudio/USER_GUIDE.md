@@ -169,7 +169,7 @@ neural license tiers
 neural license features
 neural license activate <license-key-or-file>
 ```
-Personal plans cover individuals and micro-indie builders with **fewer than 5 employees/developers AND under \$1M ARR** (up to **3 personal machines** on paid personal plans). Commercial plans support **1–200 seats** with **3 activations per seat**. **Support SLAs:** Basic is self-service docs; **Pro** and **Commercial Basic** receive Standard Email Support (**3–5 business days**); **Ultimate** and **Commercial Pro** receive **Priority Support (1–2 business days)**; **Commercial Ultimate** receives **Business Priority Support (next business day / ≤1 business day)**.
+Personal plans cover individuals and micro-indie builders with **fewer than 5 employees/developers AND under $1M ARR** (up to **3 personal machines** on paid personal plans). Commercial plans support **1–200 seats** with **3 activations per seat**. **Support SLAs:** Basic is self-service docs; **Pro** and **Commercial Basic** receive Standard Email Support (**3–5 business days**); **Ultimate** and **Commercial Pro** receive **Priority Support (1–2 business days)**; **Commercial Ultimate** receives **Business Priority Support (next business day / ≤1 business day)**.
 
 Licenses include a **30-day offline grace window** before reverting safely to Basic without deleting any local models, regions, datasets, or adapters. Paid plans carry a **14-day refund window** ([honeadevwrx.com/refunds](https://www.honeadevwrx.com/refunds)).
 

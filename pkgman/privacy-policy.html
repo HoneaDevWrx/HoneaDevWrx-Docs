@@ -51,7 +51,7 @@
       <table class="meta-table">
         <tbody>
           <tr><th>Application</th><td>PkgMan (Universal Package Manager)</td></tr>
-          <tr><th>Supported Platforms</th><td>Windows 10/11 (Microsoft Store package and Online/Offline <code>.exe</code>) and Linux (Online/Offline <code>.run</code>)</td></tr>
+          <tr><th>Supported Platforms</th><td>Windows 10/11 (Microsoft Store package (Coming Soon) and Online/Offline <code>.exe</code>) and Linux (Online/Offline <code>.run</code>)</td></tr>
           <tr><th>Licensing Model</th><td>100% Freeware &bull; No Account Required</td></tr>
           <tr><th>Core Execution Model</th><td>100% Local Execution &bull; Zero Telemetry</td></tr>
           <tr><th>Privacy Inquiries</th><td><a href="mailto:support@honeadevwrx.com">support@honeadevwrx.com</a></td></tr>
@@ -72,7 +72,7 @@
 
       <h2>3. Local CLI Invocation, Registries &amp; Auto-Update Checks</h2>
       <p>
-        When you search, install, bootstrap, or upgrade packages, PkgMan runs the local CLI tools configured on your machine (<code>pip</code>, <code>dotnet</code>/<code>nuget</code>, <code>winget</code>, <code>apt</code>, <code>yum</code>/<code>dnf</code>, <code>vcpkg</code>, <code>conan</code>, <code>git</code>) and queries package metadata directly from upstream registries (such as PyPI's public JSON API) as initiated by you. Any downloads fetched by those upstream package managers occur directly between your machine and those third-party registries under their respective privacy policies. Direct-download installs (Windows <code>.exe</code> and Linux <code>.run</code>) also check periodically (and via manual <strong>Check Updates</strong> triggers) using anonymous read-only requests against <code>https://www.honeadevwrx.com/api/downloads?product=pkgman</code> with automatic integrity-verified updates; Microsoft Store package builds skip update API calls and defer to the Store.
+        When you search, install, bootstrap, or upgrade packages, PkgMan runs the local CLI tools configured on your machine (<code>pip</code>, <code>dotnet</code>/<code>nuget</code>, <code>winget</code>, <code>apt</code>, <code>yum</code>/<code>dnf</code>, <code>vcpkg</code>, <code>conan</code>, <code>git</code>) and queries package metadata directly from upstream registries (such as PyPI's public JSON API) as initiated by you. Any downloads fetched by those upstream package managers occur directly between your machine and those third-party registries under their respective privacy policies. Direct-download installs (Windows <code>.exe</code> and Linux <code>.run</code>) also check periodically (and via manual <strong>Check Updates</strong> triggers) using anonymous read-only requests against <code>https://www.honeadevwrx.com/api/downloads?product=pkgman</code> with automatic integrity-verified updates; Microsoft Store package builds (Coming Soon) skip update API calls and defer to the Store.
       </p>
 
       <h2>4. Support Communications</h2>
