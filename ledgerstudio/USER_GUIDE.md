@@ -128,8 +128,8 @@ LedgerStudio Starter includes full operational tracking at zero cost. LedgerStud
 
 ### Install, Upgrade & Restore Purchase
 
-- **Install on Windows 10/11:** Download LedgerStudio from the [Microsoft Store](https://apps.microsoft.com/detail/9N5J73G62VMV).
-- **Install on Android:** Search for **LedgerStudio** by HoneaDevWrx in **Google Play**.
+- **Install on Windows 10/11:** Find LedgerStudio on the [Microsoft Store (via honeadevwrx.com/products/ledgerstudio)](https://www.honeadevwrx.com/products/ledgerstudio).
+- **Install on Android:** Search for **LedgerStudio** by HoneaDevWrx in **Google Play (Coming Soon)**.
 - **Upgrade to Pro ($24.99 USD One-Time):** Open **Vault & Tax -> Pro Studio** inside the app and complete the one-time storefront purchase. There are no recurring subscription charges.
 - **Restore Store Purchase on a New Device:** Sign in with the same Microsoft Store or Google Play account used for the original purchase, open LedgerStudio, and choose **Vault & Tax -> Pro Studio -> Restore Store Purchase**. Because storefront purchases are managed independently by each platform, Pro licenses restore within the originating storefront platform.
 
