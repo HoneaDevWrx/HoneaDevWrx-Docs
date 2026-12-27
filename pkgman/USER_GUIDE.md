@@ -27,7 +27,7 @@ Download the latest official release directly from [www.honeadevwrx.com/download
 
 - **Windows 10/11 (x64):** Install the **Microsoft Store package (Coming Soon)** or run the Online or Offline installer (`PkgMan-Online-Setup-<version>-win-x64.exe` / `PkgMan-Setup-<version>-win-x64.exe`, supporting Per-User or Global UAC scope and existing-install replacement).
 - **Linux (x64):** Run the Online or Offline installer (`chmod +x pkgman-*installer-<version>-linux-x64.run && ./pkgman-*installer-<version>-linux-x64.run`) for Per-User or Global (`/opt/pkgman` + `pkexec`/`sudo`) installation, XDG menu integration, and CLI symlinks.
-- **Automatic Integrity-Verified Updates:** Direct Windows (`.exe`) and Linux (`.run`) installs schedule automatic periodic update checks and support the top-bar **Check Updates** button, replacing old packages cleanly after verifying download integrity. Microsoft Store package installations defer automatically to Microsoft Store updates.
+- **Automatic Integrity-Verified Updates:** Direct Windows (`.exe`) and Linux (`.run`) installs schedule automatic periodic update checks and support the top-bar **Check Updates** button, replacing old packages cleanly after verifying download integrity. Microsoft Store package installations (Coming Soon) defer automatically to Microsoft Store updates.
 - **Local Database:** PkgMan persists your registered manager instances, build logs, and theme preferences locally in `%LOCALAPPDATA%\HoneaDevWrx\PkgMan\pkgman.db` on Windows (and under `~/.local/share/HoneaDevWrx/PkgMan/pkgman.db` on Linux).
 
 ### Quick Start: Install Your First Package

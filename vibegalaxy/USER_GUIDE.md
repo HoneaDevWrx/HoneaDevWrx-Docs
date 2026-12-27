@@ -114,7 +114,7 @@ One `VGX-...` license key unlocks both **VibeGalaxy Studio (GUI)** and **VibeGal
 | **Sprint Cadence** | Fixed `1h × 4` virtual days | Custom (`1–8h` days, `1–48h` sprints) | Custom | Custom |
 | **Scheduled Sleep Windows** | — (OS Auto-Sleep included) | Included | Included | Included |
 | **Model Tuning, Pins & Fingerprinting** | — (broken-model recovery included) | — (broken-model recovery included) | Included | Included |
-| **External Integrations** | — | — | Included (*Coming soon*) | Included |
+| **External Integrations** | — | — | Included (*Coming Soon*) | Included |
 | **B2B Billing & Governance** | — | — | — | VAT/Tax ID invoices, PO/Net-terms, billing-owner email verification, replacement keys |
 | **Support Queue** | Docs & self-service | Standard Email (3–5 business days) | **Priority Support (1–2 business days)** | **Business Priority (next business day / ≤1 business day)** |
 
