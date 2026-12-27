@@ -2,7 +2,7 @@
 
 **LedgerStudio** is developed by **HoneaDevWrx** to help small shops, workshops, trades, and independent businesses manage client relationships, quotations, invoices, job time, deductible expenses, business mileage, and tax-ready financial records across **Android** and **Windows 10/11** without the recurring monthly subscription expense of cloud platforms.
 
-> **5-Minute Quick Start:** Install from Microsoft Store (or Google Play — coming soon) → try the sample workspace (excluded from your 5 free docs) → set your business profile in **Vault & Tax** → create your first quote or invoice → export PDF (or back up via encrypted `.lsvault` with **LedgerStudio Pro — $24.99 one-time**). See [Plain-Language Glossary](../glossary.html) and [changelog.html](changelog.html).
+> **5-Minute Quick Start:** Install from Microsoft Store (Coming Soon) or Google Play (Coming Soon) → try the sample workspace (excluded from your 5 free docs) → set your business profile in **Vault & Tax** → create your first quote or invoice → export PDF (or back up via encrypted `.lsvault` with **LedgerStudio Pro — $24.99 one-time**). See [Plain-Language Glossary](../glossary.html) and [changelog.html](changelog.html).
 
 ---
 
@@ -128,7 +128,7 @@ LedgerStudio Starter includes full operational tracking at zero cost. LedgerStud
 
 ### Install, Upgrade & Restore Purchase
 
-- **Install on Windows 10/11:** Find LedgerStudio on the [Microsoft Store (via honeadevwrx.com/products/ledgerstudio)](https://www.honeadevwrx.com/products/ledgerstudio).
+- **Install on Windows 10/11:** Find LedgerStudio on the [Microsoft Store — Coming Soon (via honeadevwrx.com/products/ledgerstudio)](https://www.honeadevwrx.com/products/ledgerstudio).
 - **Install on Android:** Search for **LedgerStudio** by HoneaDevWrx in **Google Play (Coming Soon)**.
 - **Upgrade to Pro ($24.99 USD One-Time):** Open **Vault & Tax -> Pro Studio** inside the app and complete the one-time storefront purchase. There are no recurring subscription charges.
 - **Restore Store Purchase on a New Device:** Sign in with the same Microsoft Store or Google Play account used for the original purchase, open LedgerStudio, and choose **Vault & Tax -> Pro Studio -> Restore Store Purchase**. Because storefront purchases are managed independently by each platform, Pro licenses restore within the originating storefront platform.

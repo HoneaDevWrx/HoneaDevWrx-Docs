@@ -10,10 +10,10 @@ Welcome to **VibeGalaxy** from **HoneaDevWrx** — your virtual AI software deve
 
 | Platform & Channel | Format & Notes | Local Data Directory |
 | :--- | :--- | :--- |
-| **Windows 10/11 (Microsoft Store)** | Microsoft Store package with automatic Store updates and host CLI discovery. | `%USERPROFILE%\.vibegalaxy` |
+| **Windows 10/11 (Microsoft Store — Coming Soon)** | Microsoft Store package (Coming Soon) with automatic Store updates and host CLI discovery. | `%USERPROFILE%\.vibegalaxy` |
 | **Windows 10/11 — Studio GUI (Online/Offline Installer)** | Online & Offline `.exe` installers (`VibeGalaxy-Online-Setup-<version>-win-x64.exe` / `VibeGalaxy-Setup-<version>-win-x64.exe`) supporting Per-User or All-Users install and managed updates. | `%LOCALAPPDATA%\VibeGalaxy` |
 | **Linux — Studio GUI (Online/Offline Installer)** | Online & Offline `.run` installers supporting Per-User or Global `/opt` install, desktop launcher, `vibegalaxy-gui`, and managed updates. | `$XDG_DATA_HOME/vibegalaxy` (`~/.local/share/vibegalaxy`) |
-| **VibeGalaxy CLI (`vibeglxy` / `vibegalaxy`)** | Standalone Microsoft Store package or Windows/Linux `.exe` / `.run` installers. No graphical desktop required — ideal for SSH and headless servers. See [cli.html](cli.html). | Shares the matching directory above |
+| **VibeGalaxy CLI (`vibeglxy` / `vibegalaxy`)** | Standalone Microsoft Store package (Coming Soon) or Windows/Linux `.exe` / `.run` installers. No graphical desktop required — ideal for SSH and headless servers. See [cli.html](cli.html). | Shares the matching directory above |
 
 > **WSL2 Tip:** Keep your Git repositories and VibeGalaxy workspaces on a native Linux path (for example `~/src`) rather than `/mnt/c` or `/mnt/d` for fast, reliable Git worktree performance.
 

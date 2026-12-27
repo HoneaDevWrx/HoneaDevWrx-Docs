@@ -38,7 +38,7 @@ Official product user guides, CLI and IDE integration references, troubleshootin
   - Privacy & MIT License: [`packwrx/privacy-policy.html`](packwrx/privacy-policy.html) · [`packwrx/terms.html`](packwrx/terms.html)
 
 ### Business Apps ([www.honeadevwrx.com/products/business](https://www.honeadevwrx.com/products/business))
-- **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&amp;L reporting app for Windows 10/11 (Microsoft Store) and Android (Google Play — Coming Soon):
+- **LedgerStudio** ([`ledgerstudio/index.html`](ledgerstudio/index.html)) — Offline client CRM, invoicing, job timer, expense, mileage, and P&amp;L reporting app for Windows 10/11 (Microsoft Store — Coming Soon) and Android (Google Play — Coming Soon):
   - User Guide: [`ledgerstudio/index.html`](ledgerstudio/index.html) ([Markdown](ledgerstudio/USER_GUIDE.md))
   - Changelog: [`ledgerstudio/changelog.html`](ledgerstudio/changelog.html) · Support: [`ledgerstudio/support.html`](ledgerstudio/support.html)
   - Privacy & Terms: [`ledgerstudio/privacy-policy.html`](ledgerstudio/privacy-policy.html) ([Markdown](ledgerstudio/PRIVACY_POLICY.md)) · [`ledgerstudio/terms.html`](ledgerstudio/terms.html)
