@@ -48,6 +48,18 @@
 
       <article class="changelog-entry">
         <header>
+          <h2>2026.12.27-1 &mdash; Security, Elevation &amp; Updater Hardening</h2>
+          <span class="changelog-date">2026-12-27</span>
+        </header>
+        <ul>
+          <li><strong>Download &amp; Transport Security:</strong> Mandatory SHA-256 verification for remote assets, SFTP <code>known_hosts</code> base64 host-key pinning, and stricter <code>sizeBytes</code> metadata validation.</li>
+          <li><strong>Elevation &amp; Path Safety:</strong> Secret-free UAC/<code>pkexec</code> elevation handoff, hardened Windows user-temp path checks, cleaner Windows <code>PATH</code> removal, and Linux symlink wrapper fixes.</li>
+          <li><strong>Updater &amp; Signing Support:</strong> Lock-free atomic updater state updates and <code>--prebuilt-helper</code> support for code-signing workflows.</li>
+        </ul>
+      </article>
+
+      <article class="changelog-entry">
+        <header>
           <h2>2026.12.26 &mdash; Maintenance Safety, Version Stamping &amp; Third-Party Notices</h2>
           <span class="changelog-date">2026-12-26</span>
         </header>

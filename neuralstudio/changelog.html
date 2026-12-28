@@ -49,6 +49,19 @@
 
       <article class="changelog-entry">
         <header>
+          <h2>2026.12.27-1 &mdash; Multi-Part Split GGUF Support, Updated Engine &amp; Path Hardening</h2>
+          <span class="changelog-date">2026-12-27</span>
+        </header>
+        <ul>
+          <li><strong>Multi-Part Split GGUF Support:</strong> Model Hub (Studio, Neural Chat, and CLI) automatically groups split shards (<code>-0000N-of-0000M</code>) into single entries with combined sizes, hardware-fit ranking, companion <code>mmproj</code>/<code>imatrix</code> indicators, per-part download progress, shard reuse, and SHA-256 verification.</li>
+          <li><strong>CLI &amp; Import Improvements:</strong> <code>neural search owner/repo</code> lists grouped split models with combined sizes and PC fit; <code>neural pull owner/repo model</code> fetches all parts automatically; <code>import-scan</code> reports combined shard sizes.</li>
+          <li><strong>Updated Engine &amp; Default Vulkan:</strong> Updated the bundled <code>llama.cpp</code> runtime with faster direct top-k sampling, and enabled cross-vendor Vulkan GPU acceleration by default in release builds.</li>
+          <li><strong>Agent Path Handling &amp; Release Hardening:</strong> Keeps <code>@</code>-mentioned file and folder paths containing spaces intact, deduplicates touched files across Windows case/drive-letter/8.3 short-name spellings, and hardens licensing revocation, GPU fallback handling, and PackWrx installer checks.</li>
+        </ul>
+      </article>
+
+      <article class="changelog-entry">
+        <header>
           <h2>2026.12.26 &mdash; No-GPU Low-RAM Mode &amp; Dynamic Weight Streaming</h2>
           <span class="changelog-date">2026-12-26</span>
         </header>
