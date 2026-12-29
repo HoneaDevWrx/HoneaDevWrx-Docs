@@ -43,6 +43,10 @@ Model weights are **never** bundled in the installer so updates stay lightweight
 # Silent default install
 .\NeuralStudio-Setup-<version>-win-x64.exe --silent --no-launch --no-add-to-path --dir "C:\Apps\NeuralStudio"
 
+# Open Maintenance Tool to check for updates or add/remove components
+# (Also available via Windows Settings -> Apps -> Modify or the Start Menu shortcut)
+"C:\Apps\NeuralStudio\uninstall.exe" --maintenance
+
 # Silent uninstall (preserves downloaded models)
 "C:\Apps\NeuralStudio\uninstall.exe" --silent
 ```
@@ -58,6 +62,9 @@ chmod +x NeuralStudio-Setup-<version>-linux-x64.run
 ./NeuralStudio-Setup-<version>-linux-x64.run --list-components
 ./NeuralStudio-Setup-<version>-linux-x64.run --headless --no-launch
 ./NeuralStudio-Setup-<version>-linux-x64.run --silent --components core-engine,cli-agent --no-launch
+
+# Open Maintenance Tool (updates, add/remove components, or uninstall)
+./uninstall --maintenance
 
 # Silent uninstall (preserves downloaded models)
 ./uninstall --silent

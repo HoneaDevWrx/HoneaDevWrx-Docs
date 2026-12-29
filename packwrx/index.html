@@ -75,15 +75,15 @@
 
       <figure class="screenshot-figure">
         <img src="../assets/images/packwrx-welcome.png" alt="PackWrx self-installer welcome screen showing modern dark frameless setup wizard" />
-        <figcaption>PackWrx Self-Installer Welcome — Dark frameless setup wizard featuring curated brand accents, step navigation rail, and feature highlight cards.</figcaption>
+        <figcaption>PackWrx Self-Installer Welcome — Dark frameless setup wizard featuring a bespoke hero banner, step navigation rail, and clean metadata strip.</figcaption>
       </figure>
 
       <div class="doc-toc">
         <a href="#installation">1. Installing PackWrx</a>
         <a href="#cli-workflow">2. CLI Commands, Multi-Component &amp; Online Repos</a>
         <a href="#themes-showcase">3. Themes, Manifest Example, Custom Pages &amp; Hooks</a>
-        <a href="#install-receipts">4. Per-User / Global UAC Scope, Replacement &amp; Uninstall</a>
-        <a href="#self-update">5. Automatic Integrity-Verified Updates</a>
+        <a href="#install-receipts">4. Scope, Replacement &amp; Maintenance Tool</a>
+        <a href="#self-update">5. Automatic Updates &amp; Framework Self-Update</a>
       </div>
     </section>
 
@@ -158,7 +158,7 @@
           </tr>
           <tr>
             <th><code>packwrx repo-manifest &lt;assets_dir&gt; --version &lt;ver&gt;</code></th>
-            <td>Generates an integrity-verified <code>latest.json</code> repository manifest for Online installers and periodic updaters.</td>
+            <td>Generates an integrity-verified <code>latest.json</code> repository manifest (including <code>packwrxVersion</code> for installer framework self-updates) for Online installers and periodic updaters.</td>
           </tr>
           <tr>
             <th><code>packwrx update check</code> / <code>install</code></th>
@@ -176,6 +176,8 @@
         <li><code>--components &lt;ids&gt;</code> &mdash; Selects components (<code>all</code>, <code>default</code>, <code>minimal</code>, <code>none</code>, or comma-separated IDs; repeatable).</li>
         <li><code>--skip-components &lt;ids&gt;</code> &mdash; Excludes specific optional components (repeatable).</li>
         <li><code>--headless</code> / <code>--tui</code> &mdash; Runs an interactive terminal installer without a GUI (ideal for SSH and servers).</li>
+        <li><code>--maintenance</code> / <code>--modify-components</code> &mdash; Opens the installed Maintenance Tool (optionally jumping to component selection via <code>--view updates|components|uninstall</code>).</li>
+        <li><code>--update-framework-only</code> / <code>--apply-framework-update</code> &mdash; Updates only the installed PackWrx Maintenance Tool / updater helper in place when a newer <code>packwrxVersion</code> is published.</li>
         <li><code>--remote-user &lt;user&gt;</code> &amp; <code>--remote-pass-env &lt;var&gt;</code> &mdash; Supplies username and password environment variable for authenticated online repositories during unattended runs.</li>
       </ul>
 
@@ -189,7 +191,7 @@
     <section class="section-card" id="themes-showcase">
       <h2>3. Curated Theme Presets, Manifest Example, Custom Pages &amp; Python Hooks</h2>
       <p>
-        Set <code>"theme": { "preset": "..." }</code> in your <code>*.packwrx.json</code> manifest to adopt any curated theme preset (<code>honeadevwrx</code>, <code>vibegalaxy</code>, <code>vibegalaxy-cli</code>, <code>neuralstudio</code>, <code>cmakevis</code>, <code>pkgman</code>, <code>obsidian-dark</code>, or <code>daylight-light</code>), or customize accent colors, surface tones, SVG/ICO icons, and custom wizard pages directly in JSON.
+        Set <code>"theme": { "preset": "..." }</code> in your <code>*.packwrx.json</code> manifest to adopt any curated theme preset (<code>honeadevwrx</code>, <code>vibegalaxy</code>, <code>vibegalaxy-cli</code>, <code>neuralstudio</code>, <code>cmakevis</code>, <code>pkgman</code>, <code>obsidian-dark</code>, or <code>daylight-light</code>), or customize accent colors, surface tones, SVG/ICO icons, bespoke hero banners (<code>branding.hero_banner</code> rendered at aspect-preserving 2&times; HiDPI), and custom wizard pages directly in JSON. All checkboxes, radio buttons, and dropdown chevrons are rendered as crisp anti-aliased vector controls via <code>PackWrxStyle</code>.
       </p>
 
       <h3>Minimal <code>*.packwrx.json</code> Example</h3>
@@ -229,17 +231,22 @@ class MyToolHooks(PackWrxHooks):
 
       <figure class="screenshot-figure">
         <img src="../assets/images/packwrx-theme-vibegalaxy.png" alt="PackWrx VibeGalaxy theme preset installer wizard" />
-        <figcaption>Theme Preset: <code>vibegalaxy</code> — Indigo &amp; sky accents tailored for VibeGalaxy Studio and VibeGalaxy CLI installers.</figcaption>
+        <figcaption>Theme Preset: <code>vibegalaxy</code> — Indigo &amp; sky accents with bespoke hero banner artwork tailored for VibeGalaxy Studio and VibeGalaxy CLI installers.</figcaption>
+      </figure>
+
+      <figure class="screenshot-figure">
+        <img src="../assets/images/packwrx-theme-neuralstudio.png" alt="PackWrx Neural Studio theme preset installer wizard" />
+        <figcaption>Theme Preset: <code>neuralstudio</code> — Emerald-indigo palette with bespoke hero banner artwork matching the Neural Studio local AI workstation.</figcaption>
       </figure>
 
       <figure class="screenshot-figure">
         <img src="../assets/images/packwrx-theme-cmakevis.png" alt="PackWrx CMakeVis theme preset installer wizard" />
-        <figcaption>Theme Preset: <code>cmakevis</code> — Emerald-cyan palette matching the CMakeVis visual CMake build-system designer.</figcaption>
+        <figcaption>Theme Preset: <code>cmakevis</code> — Emerald-cyan palette with bespoke hero banner artwork matching the CMakeVis visual CMake build-system designer.</figcaption>
       </figure>
 
       <figure class="screenshot-figure">
         <img src="../assets/images/packwrx-theme-pkgman.png" alt="PackWrx PkgMan theme preset installer wizard" />
-        <figcaption>Theme Preset: <code>pkgman</code> — Violet developer palette matching the PkgMan Universal Package Manager.</figcaption>
+        <figcaption>Theme Preset: <code>pkgman</code> — Violet developer palette with bespoke hero banner artwork matching the PkgMan Universal Package Manager.</figcaption>
       </figure>
 
       <h3>Supported Dependency Probes &amp; Hook Lifecycle</h3>
@@ -251,19 +258,27 @@ class MyToolHooks(PackWrxHooks):
     </section>
 
     <section class="section-card" id="install-receipts">
-      <h2>4. Per-User / Global UAC Scope, Replacement &amp; Clean Uninstall</h2>
+      <h2>4. Scope, Replacement, Maintenance Tool &amp; Clean Uninstall</h2>
       <ul>
         <li><strong>Per-User or Global UAC / Polkit Elevation:</strong> Choose Per-User installs (no UAC prompt) or Global System installs (<code>Program Files</code> / <code>HKLM</code> / System PATH on Windows via UAC <code>runas</code>; <code>/opt</code> / <code>/usr/local/bin</code> / <code>/etc/profile.d</code> on Linux via <code>pkexec</code>/<code>sudo</code>) configured in the manifest or interactively.</li>
         <li><strong>Existing Installation Detection &amp; Atomic Replacement:</strong> Before extracting files, PackWrx checks existing receipts, OS registries/indexes, and default destinations, notifies you that old packages must be removed and replaced with the new version (<code>replace_existing_policy</code>), stages extraction safely, backs up prior files, and rolls back automatically on failure.</li>
-        <li><strong>Structured <code>.hdw-install.json</code> Receipts &amp; Clean Uninstall:</strong> Records app ID, version, scope (<code>user</code>/<code>machine</code>), install mode (<code>offline-bundled</code>/<code>online</code>/<code>offline</code>/<code>offline-fallback</code>), updater/scheduler metadata, installed files, symlinks, and shortcuts so uninstallers remove scheduler tasks, PATH entries, desktop files, and empty directories cleanly.</li>
+        <li><strong>Built-In Maintenance Tool:</strong> Online-enabled GUI apps register a Windows <em>Modify</em> action (<em>Settings &rarr; Apps &rarr; Installed apps &rarr; Modify</em>) and a Start Menu <strong>&lt;App&gt; Maintenance</strong> shortcut (Linux: <code>uninstall --maintenance</code>). From one window, users can check for updates, add or remove installed components (backed by per-component <code>componentFiles</code> tracking), or uninstall cleanly.</li>
+        <li><strong>Structured <code>.hdw-install.json</code> Receipts &amp; Clean Uninstall:</strong> Records app ID, version, scope (<code>user</code>/<code>machine</code>), install mode (<code>offline-bundled</code>/<code>online</code>/<code>offline</code>/<code>offline-fallback</code>), updater/scheduler metadata, installed files, <code>componentFiles</code>, symlinks, and shortcuts so uninstallers remove scheduler tasks, PATH entries, desktop files, and empty directories cleanly.</li>
       </ul>
     </section>
 
     <section class="section-card" id="self-update">
-      <h2>5. Automatic Integrity-Verified Updates</h2>
+      <h2>5. Automatic Updates &amp; Installer Framework Self-Update</h2>
       <p>
-        When built with <code>online.enabled</code> and <code>online.auto_update</code>, PackWrx installs a unified maintenance/updater runtime (<code>uninstall.exe</code> / <code>uninstall</code> when <code>uninstaller.mode = "gui"</code>, or headless <code>packwrx-updater</code> when <code>uninstaller.mode</code> is <code>"script"</code> or <code>"none"</code>) and registers a background check schedule (Windows Task Scheduler or Linux <code>systemd</code> user/system timers with cron fallback). Updates perform automatic integrity verification, honor running-process deferral, support Skip Version / Check-Only / Notify / Auto modes, and replace old packages in place cleanly. Standalone PackWrx installs also support <code>packwrx update check</code> and <code>packwrx update install</code>.
+        When built with <code>online.enabled</code> and <code>online.auto_update</code>, PackWrx installs a unified Maintenance Tool / updater runtime (<code>uninstall.exe</code> / <code>uninstall</code> when <code>uninstaller.mode = "gui"</code>, or headless <code>packwrx-updater</code> when <code>uninstaller.mode</code> is <code>"script"</code> or <code>"none"</code>) and registers a background check schedule (Windows Task Scheduler or Linux <code>systemd</code> user/system timers with cron fallback). Background Windows update checks run silently with no command prompt window (windowed helper binary plus <code>CREATE_NO_WINDOW</code> subprocess handling).
       </p>
+      <p>
+        When a release publishes a newer <code>packwrxVersion</code> in <code>latest.json</code> than the installed helper, the Maintenance Tool displays an <strong>Installer Framework Update</strong> callout with an <strong>Update Maintenance Tool &amp; Restart</strong> action. Triggering it (or passing <code>--update-framework-only</code>) fetches the newer online installer, verifies integrity, atomically replaces the installed helper binaries in place, and restarts before updating application components. Standalone PackWrx installs also support <code>packwrx update check</code> and <code>packwrx update install</code>.
+      </p>
+      <figure class="screenshot-figure">
+        <img src="../assets/images/packwrx-maintenance.png" alt="PackWrx Maintenance Tool updates view showing Installer Framework Update callout" />
+        <figcaption>Maintenance Tool &amp; Framework Self-Update — Unified window for checking app updates, updating the installer framework in place, modifying components, and uninstalling cleanly.</figcaption>
+      </figure>
     </section>
   </main>
 

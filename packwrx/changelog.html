@@ -48,6 +48,19 @@
 
       <article class="changelog-entry">
         <header>
+          <h2>2026.12.28-2 &mdash; Maintenance Tool, Framework Self-Update &amp; Modern UI Refresh</h2>
+          <span class="changelog-date">2026-12-28</span>
+        </header>
+        <ul>
+          <li><strong>Built-In Maintenance Tool:</strong> Added unified maintenance mode (<code>--maintenance</code>, <code>--modify-components</code>, <code>--view updates|components|uninstall</code>) with Windows <em>Settings &rarr; Apps &rarr; Modify</em> integration, Start Menu <strong>&lt;App&gt; Maintenance</strong> shortcuts, and per-component <code>componentFiles</code> tracking for adding, removing, or repairing components.</li>
+          <li><strong>Installer Framework Self-Update:</strong> <code>packwrx repo-manifest</code> emits <code>packwrxVersion</code> in <code>latest.json</code>; installed Maintenance Tools detect newer PackWrx releases, show an <strong>Update Maintenance Tool &amp; Restart</strong> callout, and atomically upgrade the helper in place via <code>--update-framework-only</code> / <code>--apply-framework-update</code>.</li>
+          <li><strong>Modern Themes &amp; Vector Controls:</strong> Replaced legacy Welcome highlight cards with bespoke aspect-preserving 2&times; HiDPI hero banners (<code>branding.hero_banner</code>) and added crisp anti-aliased vector checkboxes, radio buttons, and dropdown chevrons via <code>PackWrxStyle</code> across all 8 presets.</li>
+          <li><strong>Console-Free Updater &amp; Bug Fixes:</strong> Built Windows <code>packwrx-updater.exe</code> as a windowed binary with <code>CREATE_NO_WINDOW</code> subprocess flags to eliminate command prompt flashes, and fixed all-users install permissions, duplicate completion windows, and Windows uninstaller cleanup.</li>
+        </ul>
+      </article>
+
+      <article class="changelog-entry">
+        <header>
           <h2>2026.12.27-1 &mdash; Security, Elevation &amp; Updater Hardening</h2>
           <span class="changelog-date">2026-12-27</span>
         </header>

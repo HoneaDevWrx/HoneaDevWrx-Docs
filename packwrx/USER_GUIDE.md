@@ -15,8 +15,8 @@
 1. [Installing PackWrx (Windows, Linux & Python)](#1-installing-packwrx-windows-linux--python)
 2. [CLI Commands, Multi-Component & Online Repos](#2-cli-commands-multi-component--online-repos)
 3. [Curated Theme Presets, Manifest Example, Custom Pages & Python Hooks](#3-curated-theme-presets-manifest-example-custom-pages--python-hooks)
-4. [Per-User / Global UAC Scope, Replacement & Clean Uninstall](#4-per-user--global-uac-scope-replacement--clean-uninstall)
-5. [Automatic Integrity-Verified Updates](#5-automatic-integrity-verified-updates)
+4. [Scope, Replacement & Maintenance Tool](#4-scope-replacement-maintenance-tool--clean-uninstall)
+5. [Automatic Updates & Framework Self-Update](#5-automatic-updates--installer-framework-self-update)
 
 ---
 
@@ -42,7 +42,7 @@
 | `packwrx preview <manifest.packwrx.json>` | Opens a live interactive preview of the installer wizard UI (theme, branding, custom pages, and component options) without installing any files. |
 | `packwrx archive <src> <out.7z>` | Packs a staged directory into an internal `.7z` or `.zip` payload archive and prints byte size and integrity checksum. |
 | `packwrx build manifest.packwrx.json [--archive a.7z \| --online]` | Packages an Offline installer (`--archive` / `--source-dir`) or a thin Online installer (`--online`) as a single-file Windows `.exe` or Linux `.run` executable (with `--scope` and `--allow-scope-selection` overrides). |
-| `packwrx repo-manifest <assets_dir> --version <ver>` | Generates an integrity-verified `latest.json` repository manifest for Online installers and periodic updaters. |
+| `packwrx repo-manifest <assets_dir> --version <ver>` | Generates an integrity-verified `latest.json` repository manifest (including `packwrxVersion` for installer framework self-updates) for Online installers and periodic updaters. |
 | `packwrx update check` / `install` | Queries the public HTTPS release feed, compares release version tags, downloads the platform asset, verifies integrity automatically, and stages an in-place upgrade. |
 
 ### Multi-Component Installers & Runtime Selection Flags
@@ -53,6 +53,8 @@ Add an optional `packages` array in your `*.packwrx.json` manifest to let users 
 - `--components <ids>` — Selects components (`all`, `default`, `minimal`, `none`, or comma-separated IDs; repeatable).
 - `--skip-components <ids>` — Excludes specific optional components (repeatable).
 - `--headless` / `--tui` — Runs an interactive terminal installer without a GUI (ideal for SSH and servers).
+- `--maintenance` / `--modify-components` — Opens the installed Maintenance Tool (optionally jumping to component selection via `--view updates|components|uninstall`).
+- `--update-framework-only` / `--apply-framework-update` — Updates only the installed PackWrx Maintenance Tool / updater helper in place when a newer `packwrxVersion` is published.
 - `--remote-user <user>` & `--remote-pass-env <var>` — Supplies username and password environment variable for authenticated online repositories during unattended runs.
 
 ### Online Installer Providers & Credential Handling
@@ -64,7 +66,7 @@ Add an optional `packages` array in your `*.packwrx.json` manifest to let users 
 
 ## 3. Curated Theme Presets, Manifest Example, Custom Pages & Python Hooks
 
-Set `"theme": { "preset": "..." }` in your `*.packwrx.json` manifest to adopt any curated theme preset (`honeadevwrx`, `vibegalaxy`, `vibegalaxy-cli`, `neuralstudio`, `cmakevis`, `pkgman`, `obsidian-dark`, or `daylight-light`), or customize accent colors, surface tones, SVG/ICO icons, and custom wizard pages directly in JSON.
+Set `"theme": { "preset": "..." }` in your `*.packwrx.json` manifest to adopt any curated theme preset (`honeadevwrx`, `vibegalaxy`, `vibegalaxy-cli`, `neuralstudio`, `cmakevis`, `pkgman`, `obsidian-dark`, or `daylight-light`), or customize accent colors, surface tones, SVG/ICO icons, bespoke hero banners (`branding.hero_banner` rendered at aspect-preserving 2x HiDPI), and custom wizard pages directly in JSON. All checkboxes, radio buttons, and dropdown chevrons are rendered as crisp anti-aliased vector controls via `PackWrxStyle`.
 
 ### Minimal `*.packwrx.json` Example
 
@@ -115,17 +117,22 @@ class MyToolHooks(PackWrxHooks):
 
 ---
 
-## 4. Per-User / Global UAC Scope, Replacement & Clean Uninstall
+## 4. Scope, Replacement, Maintenance Tool & Clean Uninstall
 
 - **Per-User or Global UAC / Polkit Elevation:** Choose Per-User installs (no UAC prompt) or Global System installs (`Program Files` / `HKLM` / System PATH on Windows via UAC `runas`; `/opt` / `/usr/local/bin` / `/etc/profile.d` on Linux via `pkexec`/`sudo`) configured in the manifest or interactively.
 - **Existing Installation Detection & Atomic Replacement:** Before extracting files, PackWrx checks existing receipts, OS registries/indexes, and default destinations, notifies you that old packages must be removed and replaced with the new version (`replace_existing_policy`), stages extraction safely, backs up prior files, and rolls back automatically on failure.
-- **Structured `.hdw-install.json` Receipts & Clean Uninstall:** Records app ID, version, scope (`user`/`machine`), install mode (`offline-bundled`/`online`/`offline`/`offline-fallback`), updater/scheduler metadata, installed files, symlinks, and shortcuts so uninstallers remove scheduler tasks, PATH entries, desktop files, and empty directories cleanly.
+- **Built-In Maintenance Tool:** Online-enabled GUI apps register a Windows *Modify* action (*Settings → Apps → Installed apps → Modify*) and a Start Menu **&lt;App&gt; Maintenance** shortcut (Linux: `uninstall --maintenance`). Users can check for updates, add or remove installed components (backed by per-component `componentFiles` tracking), or uninstall cleanly.
+- **Structured `.hdw-install.json` Receipts & Clean Uninstall:** Records app ID, version, scope (`user`/`machine`), install mode (`offline-bundled`/`online`/`offline`/`offline-fallback`), updater/scheduler metadata, installed files, `componentFiles`, symlinks, and shortcuts so uninstallers remove scheduler tasks, PATH entries, desktop files, and empty directories cleanly.
 
 ---
 
-## 5. Automatic Integrity-Verified Updates
+## 5. Automatic Updates & Installer Framework Self-Update
 
-When built with `online.enabled` and `online.auto_update`, PackWrx installs a unified maintenance/updater runtime (`uninstall.exe` / `uninstall` when `uninstaller.mode = "gui"`, or headless `packwrx-updater` when `uninstaller.mode` is `"script"` or `"none"`) and registers a background check schedule (Windows Task Scheduler or Linux `systemd` user/system timers with cron fallback). Updates perform automatic integrity verification, honor running-process deferral, support Skip Version / Check-Only / Notify / Auto modes, and replace old packages in place cleanly. Standalone PackWrx installs also support `packwrx update check` and `packwrx update install`.
+When built with `online.enabled` and `online.auto_update`, PackWrx installs a unified Maintenance Tool / updater runtime (`uninstall.exe` / `uninstall` when `uninstaller.mode = "gui"`, or headless `packwrx-updater` when `uninstaller.mode` is `"script"` or `"none"`) and registers a background check schedule (Windows Task Scheduler or Linux `systemd` user/system timers with cron fallback). Background Windows update checks run silently with no command prompt window (windowed helper binary plus `CREATE_NO_WINDOW` subprocess handling).
+
+When a release publishes a newer `packwrxVersion` in `latest.json` than the installed helper, the Maintenance Tool displays an **Installer Framework Update** callout with an **Update Maintenance Tool & Restart** action. Triggering it (or passing `--update-framework-only`) fetches the newer online installer, verifies integrity, atomically replaces the installed helper binaries in place, and restarts before updating application components. Standalone PackWrx installs also support `packwrx update check` and `packwrx update install`.
+
+![PackWrx Maintenance Tool](../assets/images/packwrx-maintenance.png)
 
 ---
 
